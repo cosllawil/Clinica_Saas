@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
+vendor/
+node_modules/
+Thumbs.db
+.DS_Store

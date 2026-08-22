@@ -1,0 +1,140 @@
+<?php declare(strict_types=1); ?>
+<?php
+$step = $view['step'];
+$data = $view['data'];
+$errors = $view['errors'];
+$complete = $view['complete'];
+?>
+
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CliniSaaS | Sistema Clínico</title>
+    <link rel="icon" href="/Clinica_Saas/public/assets/img/favicon.png">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/login.css?v=3">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/icons.css?v=3">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/particles.css?v=3">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/register-wizard.css?v=3">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/auth-form.css?v=6">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/register-layout-fix.css?v=1">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/page-loader.css">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/ruc-lookup.css?v=2">
+    <script defer src="/Clinica_Saas/public/assets/js/register-wizard.js?v=151"></script>
+</head>
+
+<body>
+    <div id="page-loader" role="status" aria-live="polite" aria-label="Cargando página">
+        <div class="page-loader-card">
+            <svg class="page-loader-spinner" aria-hidden="true" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="spinner-track" d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4011 91.5091 50 91.5091C72.5989 91.5091 90.9186 73.1895 90.9186 50.5908C90.9186 27.9925 72.5989 9.67256 50 9.67256C27.4011 9.67256 9.08144 27.9925 9.08144 50.5908Z" />
+                <path class="spinner-value" d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.293 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8828 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 .367541 46.6976 .446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z" />
+            </svg>
+            <span>Cargando...</span>
+        </div>
+    </div>
+    <canvas id="particles-background" aria-hidden="true"></canvas>
+    <main class="login-shell wizard-shell">
+        <section class="login-card wizard-card">
+            <nav class="wizard-steps">
+                <?php foreach (['Crear cuenta', 'Verificar correo', 'Registrar clínica', 'Activar Trial'] as $number => $label): ?>
+                    <span class="<?= $step === $number + 1 ? 'active' : ($step > $number + 1 ? 'done' : '') ?>">
+                        <b><?= $number + 1 ?></b>
+                        <?= $label ?>
+                    </span>
+                <?php endforeach; ?>
+            </nav>
+            <?php if ($complete): ?>
+                <div class="success-state">
+                    <div class="success-icon">✓</div>
+                    <h1>¡Tu clínica ha sido creada!</h1>
+                    <p>Tu prueba gratuita de 15 días está activa.</p>
+                    <a class="wizard-button" href="/Clinica_Saas/">Ir al inicio de sesión</a>
+                </div>
+            <?php else: ?>
+                <h1><?= ['Crear cuenta', 'Verifica tu correo electrónico', 'Registrar clínica', 'Activar Trial'][$step - 1] ?></h1>
+                <p class="wizard-subtitle"><?= $step === 2 ? 'Hemos enviado un código de verificación de 6 dígitos a <strong>' . htmlspecialchars($data['email'] ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</strong>' : ['Comienza a gestionar tu clínica.', '', 'Completa los datos generales de tu clínica.', 'Confirma tu prueba gratuita de 15 días'][$step - 1] ?></p>
+                <?php if ($errors): ?>
+                    <div class="alert">Revisa los datos ingresados para continuar.</div>
+                <?php endif; ?>
+
+                <form class="auth-form step-<?= $step ?>" method="post" autocomplete="off">
+                    <input type="hidden" name="step" value="<?= $step ?>">
+                    <?php if ($step === 1): ?>
+                        <div class="wizard-grid">
+                            <label>Nombres
+                                <input name="nombres" value="<?= htmlspecialchars($data['nombres'] ?? '') ?>" placeholder="Ingresa tus nombres" required>
+                            </label>
+                            <label>Apellidos
+                                <input name="apellidos" value="<?= htmlspecialchars($data['apellidos'] ?? '') ?>" placeholder="Ingresa tus apellidos" required>
+                            </label>
+                        </div>
+                        <label>Correo electrónico
+                            <input type="email" name="email" value="<?= htmlspecialchars($data['email'] ?? '') ?>" placeholder="Ingresa tu correo electrónico" required>
+                        </label>
+                        <label>Teléfono
+                            <input type="tel" name="telefono" inputmode="numeric" maxlength="9" pattern="[0-9]{9}" value="<?= htmlspecialchars($data['telefono'] ?? '') ?>" placeholder="Ingresa tu teléfono" required>
+                        </label>
+                        <div class="wizard-grid">
+                            <label>Contraseña
+                                <input type="password" name="password" placeholder="Ingresa tu contraseña" required>
+                            </label>
+                            <label>Confirmar contraseña
+                                <input type="password" name="password_confirmation" placeholder="Confirma tu contraseña" required>
+                            </label>
+                        </div>
+                    <?php elseif ($step === 2): ?>
+                        <div class="step-icon">✉</div>
+                        <label>Código de verificación
+                            <input class="code-input" name="verification_code" maxlength="6" inputmode="numeric" placeholder="000000" required>
+                        </label>
+                    <?php elseif ($step === 3): ?>
+                        <label>RUC
+                            <input name="ruc" value="<?= htmlspecialchars($data['ruc'] ?? '') ?>" placeholder="Ingresa el ruc" required>
+                        </label>
+                        <label>Razón social
+                            <input name="razon_social" value="<?= htmlspecialchars($data['razon_social'] ?? '') ?>" placeholder="Ingresa la razón social" required>
+                        </label>
+                        <label>Nombre comercial
+                            <input name="nombre_comercial" value="<?= htmlspecialchars($data['nombre_comercial'] ?? '') ?>" placeholder="Ingresa el nombre comercial" required>
+                        </label>
+                        <div class="wizard-grid">
+                            <label>Teléfono
+                                <input name="clinica_telefono" value="<?= htmlspecialchars($data['clinica_telefono'] ?? '') ?>" placeholder="Ingresa el teléfono" required>
+                            </label>
+                            <label>Correo institucional
+                                <input type="email" name="clinica_email" value="<?= htmlspecialchars($data['clinica_email'] ?? '') ?>" placeholder="Ingresa el correo institucional" required>
+                            </label>
+                        </div>
+                        <label>Dirección
+                            <input name="direccion" value="<?= htmlspecialchars($data['direccion'] ?? '') ?>" placeholder="Ingresa la dirección" required>
+                        </label>
+                    <?php else: ?>
+                        <div class="trial-icon">✦</div>
+                        <h2>Activa tu prueba gratuita</h2>
+                        <p class="trial-copy">Disfruta todas las funcionalidades de CLINEXA durante 15 días.</p>
+                        <div class="trial-box">
+                            <b>Plan Trial</b>
+                            <span>Duración: <strong>15 días</strong></span>
+                            <span>Módulos: <strong>Todos los módulos</strong></span>
+                        </div>
+                    <?php endif; ?>
+
+                    <button class="wizard-button" type="submit">
+                        <?= $step === 4 ? 'Activar prueba gratuita' : 'Continuar' ?>
+                        <span>→</span>
+                    </button>
+                </form>
+            <?php endif; ?>
+        </section>
+        <footer>
+            <small>Copyright © <?= date('Y') ?> | Desarrollado por <a href="https://wcoscol.com/" target="_blank" rel="noopener noreferrer">wcoscol</a></small>
+        </footer>
+    </main>
+    <script src="/Clinica_Saas/public/assets/js/particles.js"></script>
+    <script src="/Clinica_Saas/public/assets/js/page-loader.js"></script>
+</body>
+
+</html>

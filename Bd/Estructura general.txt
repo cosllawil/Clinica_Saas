@@ -1,0 +1,339 @@
+clinexa/
+│
+├── app/
+│   │
+│   ├── Core/
+│   │   ├── Router.php
+│   │   ├── Request.php
+│   │   ├── Response.php
+│   │   ├── Container.php
+│   │   ├── Database.php
+│   │   ├── Session.php
+│   │   ├── Auth.php
+│   │   ├── TenantContext.php
+│   │   ├── Csrf.php
+│   │   ├── RateLimiter.php
+│   │   ├── TransactionManager.php
+│   │   ├── Logger.php
+│   │   └── ExceptionHandler.php
+│   │
+│   ├── Controllers/
+│   ├── Models/
+│   ├── Services/
+│   ├── Validators/
+│   ├── DTO/
+│   ├── Enums/
+│   ├── Helpers/
+│   ├── Exceptions/
+│   │
+│   ├── Repositories/
+│   │   ├── Interfaces/
+│   │   ├── MySQL/
+│   │   └── SQLServer/
+│   │
+│   ├── Middlewares/
+│   │   ├── AuthMiddleware.php
+│   │   ├── TenantMiddleware.php
+│   │   ├── SubscriptionMiddleware.php
+│   │   ├── ModuleMiddleware.php
+│   │   ├── PermissionMiddleware.php
+│   │   ├── CsrfMiddleware.php
+│   │   └── RateLimitMiddleware.php
+│   │
+│   └── Views/
+│
+├── modules/
+│   │
+│   ├── SaaS/
+│   │   ├── Clinicas/
+│   │   ├── Planes/
+│   │   ├── Modulos/
+│   │   ├── Suscripciones/
+│   │   ├── Trials/
+│   │   ├── Pagos/
+│   │   ├── FacturacionSaaS/
+│   │   └── Onboarding/
+│   │
+│   ├── Auth/
+│   │   ├── Login/
+│   │   ├── Logout/
+│   │   ├── Registro/
+│   │   ├── VerificacionEmail/
+│   │   └── RecuperacionPassword/
+│   │
+│   ├── Dashboard/
+│   │
+│   ├── Organizacion/
+│   │   ├── Sedes/
+│   │   ├── Areas/
+│   │   ├── Servicios/
+│   │   └── Consultorios/
+│   │
+│   ├── Seguridad/
+│   │   ├── Usuarios/
+│   │   ├── Roles/
+│   │   ├── Permisos/
+│   │   ├── Sesiones/
+│   │   └── Auditoria/
+│   │
+│   ├── RecursosHumanos/
+│   │   ├── Empleados/
+│   │   ├── Cargos/
+│   │   └── TurnosPersonal/
+│   │
+│   ├── Medicos/
+│   │   ├── Medicos/
+│   │   └── Especialidades/
+│   │
+│   ├── Pacientes/
+│   │   ├── Pacientes/
+│   │   ├── Seguros/
+│   │   ├── Alergias/
+│   │   ├── Antecedentes/
+│   │   └── Vacunas/
+│   │
+│   ├── Agenda/
+│   │   ├── Turnos/
+│   │   ├── ProgramacionMedica/
+│   │   ├── Citas/
+│   │   └── Reprogramaciones/
+│   │
+│   ├── Admision/
+│   │   ├── Atenciones/
+│   │   └── SalaEspera/
+│   │
+│   ├── HistoriaClinica/
+│   │   ├── SignosVitales/
+│   │   ├── Consultas/
+│   │   ├── Diagnosticos/
+│   │   ├── Procedimientos/
+│   │   ├── Evoluciones/
+│   │   ├── Enfermeria/
+│   │   └── OrdenesMedicas/
+│   │
+│   ├── Emergencia/
+│   │   ├── Triaje/
+│   │   └── Observacion/
+│   │
+│   ├── Hospitalizacion/
+│   │   ├── Habitaciones/
+│   │   ├── Camas/
+│   │   ├── Hospitalizaciones/
+│   │   ├── MovimientosCama/
+│   │   └── Interconsultas/
+│   │
+│   ├── Laboratorio/
+│   │   ├── Examenes/
+│   │   ├── Parametros/
+│   │   ├── Referencias/
+│   │   ├── Ordenes/
+│   │   ├── Muestras/
+│   │   └── Resultados/
+│   │
+│   ├── Imagenes/
+│   │   ├── Estudios/
+│   │   ├── Ordenes/
+│   │   └── Resultados/
+│   │
+│   ├── Farmacia/
+│   │   ├── Productos/
+│   │   ├── Recetas/
+│   │   ├── Dispensaciones/
+│   │   └── Catalogos/
+│   │
+│   ├── Inventario/
+│   │   ├── Almacenes/
+│   │   ├── Lotes/
+│   │   ├── Kardex/
+│   │   ├── Movimientos/
+│   │   └── Transferencias/
+│   │
+│   ├── Compras/
+│   │   ├── Proveedores/
+│   │   ├── OrdenesCompra/
+│   │   └── Compras/
+│   │
+│   ├── CentroQuirurgico/
+│   │   ├── Quirofanos/
+│   │   ├── Cirugias/
+│   │   ├── EquipoQuirurgico/
+│   │   ├── NotasOperatorias/
+│   │   └── Insumos/
+│   │
+│   ├── BancoSangre/
+│   │   ├── Donantes/
+│   │   ├── Donaciones/
+│   │   ├── Hemocomponentes/
+│   │   ├── Solicitudes/
+│   │   └── Transfusiones/
+│   │
+│   ├── Nutricion/
+│   │   ├── Dietas/
+│   │   ├── Evaluaciones/
+│   │   ├── Prescripciones/
+│   │   └── Entregas/
+│   │
+│   ├── AnatomiaPatologica/
+│   │   ├── Estudios/
+│   │   ├── Ordenes/
+│   │   ├── Muestras/
+│   │   └── Resultados/
+│   │
+│   ├── Obstetricia/
+│   │   ├── Embarazos/
+│   │   ├── ControlesPrenatales/
+│   │   ├── Partos/
+│   │   └── RecienNacidos/
+│   │
+│   ├── Enfermeria/
+│   │   ├── Programacion/
+│   │   └── CambiosTurno/
+│   │
+│   ├── EquiposBiomedicos/
+│   │   ├── Tipos/
+│   │   ├── Equipos/
+│   │   ├── Mantenimientos/
+│   │   └── Incidentes/
+│   │
+│   ├── Caja/
+│   │   ├── Cajas/
+│   │   ├── AperturaCierre/
+│   │   ├── Comprobantes/
+│   │   └── Pagos/
+│   │
+│   ├── Facturacion/
+│   │   ├── Configuracion/
+│   │   ├── Correlativos/
+│   │   ├── ComprobantesElectronicos/
+│   │   ├── Jobs/
+│   │   └── Sunat/
+│   │
+│   ├── Contabilidad/
+│   │   ├── CuentasContables/
+│   │   ├── Asientos/
+│   │   └── Detalles/
+│   │
+│   ├── Referencias/
+│   │   ├── Referencias/
+│   │   └── Contrarreferencias/
+│   │
+│   ├── DocumentosClinicos/
+│   │   ├── DocumentosPaciente/
+│   │   └── Consentimientos/
+│   │
+│   ├── GestionDocumental/
+│   │   ├── TiposDocumento/
+│   │   ├── Documentos/
+│   │   ├── Derivaciones/
+│   │   ├── Adjuntos/
+│   │   ├── Seguimiento/
+│   │   └── Archivo/
+│   │
+│   ├── Notificaciones/
+│   │   ├── Sistema/
+│   │   ├── Email/
+│   │   ├── SMS/
+│   │   └── WhatsApp/
+│   │
+│   ├── Reportes/
+│   │   ├── Clinicos/
+│   │   ├── Administrativos/
+│   │   ├── Financieros/
+│   │   └── SaaS/
+│   │
+│   └── Integraciones/
+│       ├── SQLServer/
+│       ├── SISGALEN/
+│       ├── REFCON/
+│       ├── LaboratorioExterno/
+│       ├── Sunat/
+│       └── APIs/
+│
+├── config/
+│   ├── app.php
+│   ├── database.php
+│   ├── tenancy.php
+│   ├── security.php
+│   ├── session.php
+│   ├── billing.php
+│   ├── files.php
+│   ├── mail.php
+│   └── integrations.php
+│
+├── database/
+│   ├── migrations/
+│   ├── seeds/
+│   └── sql/
+│       └── clinexa_saas_multiclinica_mysql.sql
+│
+├── routes/
+│   ├── web.php
+│   ├── api.php
+│   ├── saas.php
+│   └── tenant.php
+│
+├── public/
+│   ├── index.php
+│   │
+│   └── assets/
+│       ├── css/
+│       │   ├── app.css
+│       │   ├── tailwind.css
+│       │   └── modules/
+│       │
+│       ├── js/
+│       │   ├── app.js
+│       │   ├── core/
+│       │   │   ├── api.js
+│       │   │   ├── csrf.js
+│       │   │   ├── alerts.js
+│       │   │   ├── validators.js
+│       │   │   ├── forms.js
+│       │   │   ├── tables.js
+│       │   │   └── modals.js
+│       │   │
+│       │   └── modules/
+│       │       ├── auth.js
+│       │       ├── pacientes.js
+│       │       ├── citas.js
+│       │       ├── historia-clinica.js
+│       │       ├── laboratorio.js
+│       │       ├── farmacia.js
+│       │       ├── inventario.js
+│       │       ├── caja.js
+│       │       └── facturacion.js
+│       │
+│       └── img/
+│
+├── storage/
+│   ├── logs/
+│   ├── cache/
+│   │
+│   ├── tenants/
+│   │   └── {clinica_uuid}/
+│   │       ├── documents/
+│   │       ├── medical/
+│   │       ├── laboratory/
+│   │       ├── radiology/
+│   │       ├── invoices/
+│   │       └── temp/
+│   │
+│   └── queue/
+│
+├── tests/
+│   ├── Unit/
+│   ├── Integration/
+│   ├── Feature/
+│   └── Security/
+│
+├── scripts/
+│   ├── queue-worker.php
+│   ├── subscription-check.php
+│   ├── cleanup.php
+│   └── backup.php
+│
+├── .env
+├── .env.example
+├── .gitignore
+├── composer.json
+└── README.md

@@ -1,0 +1,22 @@
+                         CLINEXA SaaS
+                              │
+              ┌───────────────┴────────────────┐
+              │                                │
+        SUPERADMIN SaaS                  CLÍNICA / TENANT
+              │                                │
+       ┌──────┼───────┐                  ┌─────┴─────┐
+       │      │       │                  │           │
+    Planes  Clientes Suscripciones     Sedes      Usuarios
+                                             
+                                              │
+                                      TenantContext
+                                              │
+             ┌────────────────────────────────┼────────────────────────────┐
+             │                                │                            │
+          CLÍNICO                        ADMINISTRATIVO                FINANCIERO
+             │                                │                            │
+      Pacientes/Citas                  Inventario/Compras             Caja
+      HCE/Emergencia                   RRHH/Documentos                Facturación
+      Laboratorio                      Biomédicos                     Contabilidad
+      Farmacia
+      Hospitalización

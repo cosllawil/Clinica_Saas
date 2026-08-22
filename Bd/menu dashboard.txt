@@ -1,0 +1,163 @@
+CLINEXA
+│
+├── Dashboard
+│
+├── Gestión Clínica
+│   ├── Pacientes
+│   ├── Agenda y Citas
+│   ├── Admisión
+│   ├── Sala de Espera
+│   ├── Historia Clínica
+│   ├── Signos Vitales
+│   ├── Diagnósticos
+│   ├── Procedimientos
+│   ├── Recetas Médicas
+│   └── Interconsultas
+│
+├── Servicios Médicos
+│   ├── Consulta Externa
+│   ├── Emergencia
+│   ├── Hospitalización
+│   ├── Laboratorio
+│   ├── Imágenes / Radiología
+│   ├── Centro Quirúrgico
+│   ├── Banco de Sangre
+│   ├── Anatomía Patológica
+│   ├── Nutrición
+│   └── Obstetricia
+│
+├── Enfermería
+│   ├── Notas de Enfermería
+│   ├── Programación de Enfermería
+│   ├── Cambios de Turno
+│   └── Seguimiento de Pacientes
+│
+├── Médicos
+│   ├── Médicos
+│   ├── Especialidades
+│   ├── Programación Médica
+│   ├── Turnos
+│   └── Consultorios
+│
+├── Farmacia
+│   ├── Productos
+│   ├── Recetas Pendientes
+│   ├── Dispensación
+│   ├── Lotes
+│   └── Vencimientos
+│
+├── Inventario
+│   ├── Almacenes
+│   ├── Stock
+│   ├── Kardex
+│   ├── Movimientos
+│   ├── Transferencias
+│   ├── Stock Bajo
+│   └── Próximos a Vencer
+│
+├── Compras
+│   ├── Proveedores
+│   ├── Órdenes de Compra
+│   ├── Recepciones
+│   └── Compras
+│
+├── Caja y Facturación
+│   ├── Caja
+│   ├── Apertura / Cierre
+│   ├── Cobros
+│   ├── Pagos
+│   ├── Comprobantes
+│   ├── Facturación Electrónica
+│   ├── Notas de Crédito
+│   └── Notas de Débito
+│
+├── Contabilidad
+│   ├── Plan Contable
+│   ├── Asientos Contables
+│   ├── Libro Diario
+│   ├── Ingresos
+│   └── Gastos
+│
+├── Seguros
+│   ├── Financiadores
+│   ├── SIS
+│   ├── EPS
+│   ├── SOAT
+│   └── Seguros Privados
+│
+├── Referencias
+│   ├── Referencias
+│   ├── Contrarreferencias
+│   └── Seguimiento
+│
+├── Documentos
+│   ├── Documentos Clínicos
+│   ├── Consentimientos
+│   └── Archivos del Paciente
+│
+├── Gestión Documental
+│   ├── Documentos
+│   ├── Recepción
+│   ├── Derivaciones
+│   ├── Seguimiento
+│   └── Archivo
+│
+├── Equipos Biomédicos
+│   ├── Equipos
+│   ├── Mantenimiento
+│   ├── Calibraciones
+│   └── Incidentes
+│
+├── Recursos Humanos
+│   ├── Empleados
+│   ├── Cargos
+│   ├── Áreas
+│   └── Turnos del Personal
+│
+├── Reportes
+│   ├── Reportes Clínicos
+│   ├── Reportes Médicos
+│   ├── Reportes de Citas
+│   ├── Reportes de Farmacia
+│   ├── Reportes de Inventario
+│   ├── Reportes Financieros
+│   └── Indicadores
+│
+├── Notificaciones
+│   ├── Notificaciones Internas
+│   ├── Email
+│   ├── SMS
+│   └── WhatsApp
+│
+├── Administración
+│   ├── Sedes
+│   ├── Áreas
+│   ├── Servicios
+│   ├── Consultorios
+│   ├── Tarifario
+│   └── Configuración Clínica
+│
+├── Usuarios y Seguridad
+│   ├── Usuarios
+│   ├── Roles
+│   ├── Permisos
+│   ├── Sesiones
+│   └── Auditoría
+│
+├── Integraciones
+│   ├── APIs
+│   ├── SQL Server
+│   ├── SISGALEN
+│   ├── REFCON
+│   └── Servicios Externos
+│
+└── Configuración
+    ├── Datos de la Clínica
+    ├── Datos Tributarios
+    ├── Facturación
+    ├── Series y Correlativos
+    ├── Logo
+    ├── Plantillas
+    ├── Correo
+    ├── Notificaciones
+    └── Seguridad

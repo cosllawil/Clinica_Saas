@@ -1,0 +1,69 @@
+FASE 1 — NÚCLEO SaaS
+1. Core MVC
+2. Configuración .env / PDO
+3. Router / Request / Response
+4. Sesiones
+5. Auth
+6. CSRF
+7. Rate Limit
+8. Auditoría
+9. TenantContext
+10. Middlewares
+
+FASE 2 — REGISTRO SaaS
+11. Crear cuenta
+12. Verificar correo
+13. Registrar clínica
+14. Vincular propietario
+15. Crear rol propietario
+16. Activar Trial
+17. Crear onboarding
+18. Dashboard inicial
+
+FASE 3 — AUTORIZACIÓN
+19. Selección de clínica
+20. Selección de sede
+21. PlanMiddleware
+22. ModuleMiddleware
+23. PermissionMiddleware
+24. Generación dinámica del menú
+
+FASE 4 — CONFIGURACIÓN CLÍNICA
+25. Datos clínica
+26. Sede principal
+27. Servicios
+28. Especialidades
+29. Consultorios
+30. Médicos
+31. Horarios
+32. Facturación
+
+FASE 5 — OPERACIÓN
+33. Pacientes
+34. Agenda y citas
+35. Admisión
+36. Historia Clínica
+37. Signos vitales
+38. Diagnósticos
+39. Recetas
+
+FASE 6 — MÓDULOS AVANZADOS
+Laboratorio
+Imágenes
+Farmacia
+Inventario
+Compras
+Emergencia
+Hospitalización
+Centro Quirúrgico
+Banco de Sangre
+Patología
+Nutrición
+Obstetricia
+Caja
+Facturación Electrónica
+Contabilidad
+Gestión Documental
+Equipos Biomédicos
+Reportes
+Integraciones

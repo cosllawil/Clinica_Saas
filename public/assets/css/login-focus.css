@@ -1,0 +1,18 @@
+.login-card .input-wrap:focus-within {
+    border-color: #1765c0 !important;
+    box-shadow: 0 0 0 3px rgba(23, 101, 192, 0.16) !important;
+}
+
+.login-card .input-wrap:focus-within .input-icon,
+.login-card .input-wrap:focus-within .toggle-password {
+    color: #1765c0 !important;
+}
+
+.login-card .input-wrap input:focus {
+    outline: none !important;
+}
+.login-subtitle {
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    color: #63748e !important;
+}

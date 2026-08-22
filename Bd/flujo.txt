@@ -1,0 +1,22 @@
+Crear cuenta
+   ↓
+Verificar correo
+   ↓
+Registrar clínica
+   ↓
+usuarios_clinicas
+es_propietario = 1
+   ↓
+Asignar rol PROPIETARIO
+   ↓
+Crear suscripción TRIAL
+   ↓
+Trial = 15 días
+   ↓
+Crear onboarding
+   ↓
+Dashboard
+   ↓
+¿Configuración mínima completa?
+   ├── NO → modo configuración
+   └── SÍ → sistema operativo
