@@ -1,0 +1,75 @@
+.validation-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(31, 41, 55, .50);
+}
+
+.validation-modal.is-visible { display: flex; }
+
+.validation-modal__dialog {
+    width: 100%;
+    max-width: 432px;
+    overflow: hidden;
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, .18), 0 8px 10px -6px rgba(0, 0, 0, .16);
+}
+
+.validation-modal__body {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    min-height: 124px;
+    padding: 28px 24px 22px;
+}
+
+.validation-modal__icon {
+    display: flex;
+    flex: 0 0 44px;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: #fee2e2;
+    color: #ef1d2d;
+}
+
+.validation-modal__icon svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.validation-modal__icon-mark { stroke-width: 2; }
+
+.validation-modal__content { min-width: 0; }
+.validation-modal__content h2 { margin: 1px 0 5px; color: #111827; font-size: 20px; line-height: 28px; font-weight: 700; }
+.validation-modal__content p { margin: 0; color: #52627a; font-size: 16px; line-height: 24px; font-weight: 400; }
+
+.validation-modal__footer {
+    display: flex;
+    justify-content: flex-end;
+    min-height: 56px;
+    padding: 10px 24px;
+    border-top: 1px solid #edf0f4;
+    background: #f9fafb;
+}
+
+.validation-modal__footer button {
+    height: 38px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 8px;
+    background: #e9232a;
+    color: #fff;
+    font: 600 16px/38px Arial, sans-serif;
+    cursor: pointer;
+}
+
+.validation-modal__footer button:hover { background: #c91820; }
+
+@media (max-width: 500px) {
+    .validation-modal__body { gap: 14px; padding: 24px 20px 20px; }
+    .validation-modal__footer { padding-right: 20px; }
+}

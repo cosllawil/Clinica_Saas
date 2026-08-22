@@ -1,4 +1,6 @@
-<?php declare(strict_types=1); ?>
+<?php
+
+declare(strict_types=1); ?>
 <?php
 $step = $view['step'];
 $data = $view['data'];
@@ -17,12 +19,15 @@ $complete = $view['complete'];
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/login.css?v=3">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/icons.css?v=3">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/particles.css?v=3">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/register-wizard.css?v=3">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/register-wizard.css?v=9">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/auth-form.css?v=6">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/register-layout-fix.css?v=1">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/page-loader.css">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/ruc-lookup.css?v=2">
-    <script defer src="/Clinica_Saas/public/assets/js/register-wizard.js?v=151"></script>
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/validation-modal.css?v=1">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/autofill-fix.css?v=1">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="/Clinica_Saas/public/assets/js/register-wizard.js?v=213"></script>
 </head>
 
 <body>
@@ -54,13 +59,13 @@ $complete = $view['complete'];
                     <a class="wizard-button" href="/Clinica_Saas/">Ir al inicio de sesión</a>
                 </div>
             <?php else: ?>
-                <h1><?= ['Crear cuenta', 'Verifica tu correo electrónico', 'Registrar clínica', 'Activar Trial'][$step - 1] ?></h1>
+                <h1 class="mb-1 font-semibold text-gray-800 text-title-xm dark:text-white/90 sm:text-title-md"><?= ['Crear cuenta', 'Verifica tu correo electrónico', 'Registrar clínica', 'Activar Trial'][$step - 1] ?></h1>
                 <p class="wizard-subtitle"><?= $step === 2 ? 'Hemos enviado un código de verificación de 6 dígitos a <strong>' . htmlspecialchars($data['email'] ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</strong>' : ['Comienza a gestionar tu clínica.', '', 'Completa los datos generales de tu clínica.', 'Confirma tu prueba gratuita de 15 días'][$step - 1] ?></p>
                 <?php if ($errors): ?>
                     <div class="alert">Revisa los datos ingresados para continuar.</div>
                 <?php endif; ?>
 
-                <form class="auth-form step-<?= $step ?>" method="post" autocomplete="off">
+                <form class="auth-form step-<?= $step ?>" method="post" autocomplete="off" data-register-form>
                     <input type="hidden" name="step" value="<?= $step ?>">
                     <?php if ($step === 1): ?>
                         <div class="wizard-grid">
@@ -112,7 +117,6 @@ $complete = $view['complete'];
                             <input name="direccion" value="<?= htmlspecialchars($data['direccion'] ?? '') ?>" placeholder="Ingresa la dirección" required>
                         </label>
                     <?php else: ?>
-                        <div class="trial-icon">✦</div>
                         <h2>Activa tu prueba gratuita</h2>
                         <p class="trial-copy">Disfruta todas las funcionalidades de CLINEXA durante 15 días.</p>
                         <div class="trial-box">
@@ -133,6 +137,25 @@ $complete = $view['complete'];
             <small>Copyright © <?= date('Y') ?> | Desarrollado por <a href="https://wcoscol.com/" target="_blank" rel="noopener noreferrer">wcoscol</a></small>
         </footer>
     </main>
+    <div id="validation-modal" class="validation-modal" role="dialog" aria-modal="true" aria-labelledby="validation-modal-title" aria-describedby="validation-modal-message">
+        <div class="validation-modal__dialog">
+            <div class="validation-modal__body">
+                <div class="validation-modal__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false">
+                        <path d="M10.3 3.7 2.2 18a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3L13.7 3.7a2 2 0 0 0-3.4 0Z" />
+                        <path class="validation-modal__icon-mark" d="M12 9v4.5M12 17h.01" />
+                    </svg>
+                </div>
+                <div class="validation-modal__content">
+                    <h2 id="validation-modal-title">Validación</h2>
+                    <p id="validation-modal-message"></p>
+                </div>
+            </div>
+            <div class="validation-modal__footer">
+                <button type="button" id="validation-modal-close">✓&nbsp; Entendido</button>
+            </div>
+        </div>
+    </div>
     <script src="/Clinica_Saas/public/assets/js/particles.js"></script>
     <script src="/Clinica_Saas/public/assets/js/page-loader.js"></script>
 </body>

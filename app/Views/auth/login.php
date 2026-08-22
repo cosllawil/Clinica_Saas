@@ -19,7 +19,8 @@
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/login-focus.css?v=2">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/register-prompt.css">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/page-loader.css">
-
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/validation-modal.css?v=1">
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
 <body>
@@ -81,7 +82,7 @@
                 </button>
                 <p class="register-prompt">
                     ¿No tienes cuenta aquí?
-                    <a href="/Clinica_Saas/register?fresh=1">Registrate ahora mismo.</a>
+                    <a href="/Clinica_Saas/register?fresh=1">Registrate ahora mismo</a>
                 </p>
             </form>
         </section>
@@ -89,6 +90,25 @@
             <small>Copyright © <?= date('Y') ?> | Desarrollado por <a href="https://wcoscol.com/" target="_blank" rel="noopener noreferrer">wcoscol</a></small>
         </footer>
     </main>
+    <div id="validation-modal" class="validation-modal" role="dialog" aria-modal="true" aria-labelledby="validation-modal-title" aria-describedby="validation-modal-message">
+        <div class="validation-modal__dialog">
+            <div class="validation-modal__body">
+                <div class="validation-modal__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false">
+                        <path d="M10.3 3.7 2.2 18a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3L13.7 3.7a2 2 0 0 0-3.4 0Z" />
+                        <path class="validation-modal__icon-mark" d="M12 9v4.5M12 17h.01" />
+                    </svg>
+                </div>
+                <div class="validation-modal__content">
+                    <h2 id="validation-modal-title">Validación</h2>
+                    <p id="validation-modal-message"></p>
+                </div>
+            </div>
+            <div class="validation-modal__footer">
+                <button type="button" id="validation-modal-close">✓&nbsp; Entendido</button>
+            </div>
+        </div>
+    </div>
     <script src="/Clinica_Saas/public/assets/js/login.js?v=2"></script>
     <script src="/Clinica_Saas/public/assets/js/particles.js"></script>
     <script src="/Clinica_Saas/public/assets/js/page-loader.js"></script>

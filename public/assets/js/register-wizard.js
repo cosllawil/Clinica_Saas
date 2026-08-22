@@ -134,10 +134,16 @@ const noScrollStyles = document.createElement('style');
 noScrollStyles.textContent = 'html,body{height:100%;overflow:hidden!important}.wizard-shell{height:100dvh;min-height:100dvh;box-sizing:border-box;overflow:hidden!important;padding:18px 15px!important}.wizard-card{max-height:calc(100dvh - 36px);box-sizing:border-box;overflow:hidden!important}';
 noScrollStyles.textContent += '@media(max-width:600px){html,body{overflow-y:auto!important}.wizard-shell{height:auto;min-height:100dvh;overflow:visible!important}.wizard-card{max-height:none;overflow:visible!important}}';
 noScrollStyles.textContent += 'html,body,.wizard-shell,.wizard-card,.wizard-card .auth-form{overflow-x:hidden!important;max-width:100%!important}';
+noScrollStyles.textContent += '.wizard-card:has(.auth-form.step-1),.wizard-card:has(.auth-form.step-2){max-height:none!important;overflow:visible!important;padding-bottom:12px!important}';
+noScrollStyles.textContent += '.wizard-card:has(.auth-form.step-3){padding-bottom:12px!important}';
+noScrollStyles.textContent += '.wizard-card:has(.auth-form.step-1)>.auth-form{transform:translateY(-22px)!important}';
+noScrollStyles.textContent += 'body:has(.auth-form.step-1),.wizard-shell:has(.auth-form.step-1){height:auto!important;min-height:100dvh!important;overflow-y:auto!important;overflow-x:hidden!important}';
+
+noScrollStyles.textContent += '.wizard-shell:has(.auth-form.step-1)>.wizard-card{transform:translateY(-4px)!important}';
+noScrollStyles.textContent += '.wizard-card:has(.auth-form.step-3)>h1,.wizard-card:has(.auth-form.step-3)>.wizard-subtitle,.wizard-card:has(.auth-form.step-3)>.auth-form{transform:translateY(-10px)!important}';
+noScrollStyles.textContent += '.wizard-shell{justify-content:flex-start!important;padding-top:24px!important}.wizard-shell>.wizard-card{transform:none!important}';
 document.head.appendChild(noScrollStyles);
-const footerStyles = document.createElement('style');
-footerStyles.textContent = '.wizard-shell>footer{display:flex!important;justify-content:center;align-items:center;margin-top:28px!important;color:#fff!important;font-size:14px;font-weight:600}.wizard-shell>footer small{width:100%;text-align:center;margin-top:4px!important;font-size:13px!important;font-weight:400}.wizard-shell>footer a{color:#fff!important;font-weight:800!important;text-decoration:none!important}';
-document.head.appendChild(footerStyles);
+
 const cardPositionStyles = document.createElement('style');
 cardPositionStyles.textContent = '.wizard-shell>.wizard-card{transform:translateY(12px)}';
 document.head.appendChild(cardPositionStyles);
@@ -154,16 +160,7 @@ if (firstStepForm) {
         if (!groupedFields.children.length) groupedFields.remove();
     }
     const firstStepFields = [...firstStepForm.querySelectorAll('input:not([type="hidden"])')];
-    const firstStepButton = firstStepForm.querySelector('.wizard-button');
     firstStepFields[0]?.focus();
-    firstStepFields.forEach((field, index) => {
-        field.addEventListener('keydown', (event) => {
-            if (event.key !== 'Enter') return;
-            event.preventDefault();
-            const nextField = firstStepFields[index + 1];
-            (nextField || firstStepButton)?.focus();
-        });
-    });
 }
 const trialNoteStyles = document.createElement('style');
 trialNoteStyles.textContent = '.wizard-card .trial-card-note{margin:10px 0 0;color:#63748e;font-size:12px;text-align:left}';
@@ -220,10 +217,13 @@ document.head.appendChild(verificationLayoutStyles);
 
 document.querySelectorAll('input:not([type="hidden"])').forEach((input) => {
     input.setAttribute('autocomplete', input.type === 'password' ? 'new-password' : 'off');
+    input.setAttribute('spellcheck', 'false');
+    input.setAttribute('data-lpignore', 'true');
 });
 document.querySelector('input[name="verification_code"]')?.addEventListener('input', (event) => {
     event.target.value = event.target.value.replace(/\D/g, '').slice(0, 6);
 });
+
 const verificationInput = document.querySelector('input[name="verification_code"]');
 if (verificationInput) {
     const digitGroup = document.createElement('div');
@@ -307,19 +307,7 @@ const wizardForm = document.querySelector('.auth-form');
 document.querySelector('.portal-link')?.remove();
 const currentStep = Number(wizardForm?.querySelector('input[name="step"]')?.value || 1);
 if (wizardForm) wizardForm.noValidate = true;
-document.addEventListener('keydown', (event) => {
-    const field = event.target;
-    if (event.key !== 'Enter' || !(field instanceof HTMLInputElement) || !field.form?.classList.contains('step-3')) return;
-    event.preventDefault();
-    const fieldOrder = ['ruc', 'razon_social', 'nombre_comercial', 'clinica_telefono', 'clinica_email', 'direccion'];
-    const fields = fieldOrder
-        .map((name) => field.form.querySelector('input[name="' + name + '"]'))
-        .filter(Boolean);
-    const index = fields.indexOf(field);
-    const nextField = fields[index + 1];
-    const button = field.form.querySelector('.wizard-button');
-    (nextField || button)?.focus();
-});
+
 if (currentStep === 3 && wizardForm) {
     wizardForm.enctype = 'multipart/form-data';
     const csrfField = wizardForm.querySelector('input[name="_csrf"]');
@@ -347,6 +335,7 @@ if (currentStep === 3 && wizardForm) {
         if (name === 'clinica_telefono') {
             input.type = 'tel';
             input.inputMode = 'numeric';
+            input.minLength = 9;
             input.maxLength = 9;
             input.pattern = '\\d{9}';
         }
@@ -431,19 +420,136 @@ if (currentStep === 4) {
     const trialBox = wizardCard?.querySelector('.trial-box');
     if (title) title.textContent = '\u00a1Tu cl\u00ednica ha sido creada!';
     if (copy) copy.textContent = 'Tienes 15 d\u00edas de prueba GRATIS para explorar todas las funcionalidades.';
-    if (trialBox) trialBox.innerHTML = '<b>Plan de Prueba</b><span>Duraci\u00f3n: <strong>15 d\u00edas</strong></span><span>Inicio: <strong>18/08/2026</strong></span><span>Vencimiento: <strong>02/09/2026</strong></span><span>M\u00f3dulos: <strong>Todos los m\u00f3dulos</strong></span>';
+    if (trialBox) {
+        const today = new Date();
+        const endDate = new Date(today);
+        endDate.setDate(today.getDate() + 15);
+        const format = (date) => `${date.getDate().toString().padStart(2, '0')}/${(date.getMonth() + 1).toString().padStart(2, '0')}/${date.getFullYear()}`;
+        const startStr = format(today);
+        const endStr = format(endDate);
+        
+        trialBox.className = 'trial-premium-box';
+        trialBox.innerHTML = `<div class="trial-premium-main"><div class="trial-premium-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#08a7b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><rect x="7" y="13" width="2" height="2" fill="#08a7b4" stroke="none"></rect><rect x="11" y="13" width="2" height="2" fill="#08a7b4" stroke="none"></rect><rect x="15" y="13" width="2" height="2" fill="#08a7b4" stroke="none"></rect><rect x="7" y="17" width="2" height="2" fill="#08a7b4" stroke="none"></rect><rect x="11" y="17" width="2" height="2" fill="#08a7b4" stroke="none"></rect><rect x="15" y="17" width="2" height="2" fill="#08a7b4" stroke="none"></rect></svg><div class="clock-badge"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" stroke="#08a7b4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div></div><div class="trial-premium-info"><h3 class="trial-title">Plan de Prueba</h3><h2 class="trial-days">15 días restantes</h2><p class="trial-desc">Disfruta de todas las funcionalidades de CliniSaaS</p><div class="trial-progress-wrapper"><div class="trial-progress-track"><div class="trial-progress-fill" style="width: 0%;"></div></div><span class="trial-progress-text">0% utilizado</span></div></div></div><div class="trial-premium-footer"><div class="trial-detail-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#08a7b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg><div><small>Inicio</small><strong>${startStr}</strong></div></div><div class="trial-detail-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#08a7b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg><div><small>Vencimiento</small><strong>${endStr}</strong></div></div><div class="trial-detail-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#08a7b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg><div><small>Acceso</small><strong>Todos los módulos</strong></div></div></div>`;
+    }
     wizardCard?.querySelector('.trial-icon')?.remove();
     wizardCard?.querySelector('h2')?.remove();
     wizardCard?.querySelector('.trial-copy')?.remove();
 }
 const continueButton = wizardForm?.querySelector('.wizard-button');
+const fieldLabels = {
+    nombres: 'Nombres',
+    apellidos: 'Apellidos',
+    email: 'Correo electrónico',
+    telefono: 'Teléfono',
+    password: 'Contraseña',
+    password_confirmation: 'Confirmar contraseña',
+    ruc: 'RUC',
+    razon_social: 'Razón social',
+    nombre_comercial: 'Nombre comercial',
+    clinica_telefono: 'Teléfono',
+    clinica_email: 'Correo institucional',
+    direccion: 'Dirección',
+};
+const validationModal = document.querySelector('#validation-modal');
+const validationModalMessage = document.querySelector('#validation-modal-message');
+const closeValidationModal = () => {
+    validationModal?.classList.remove('is-visible');
+};
+document.querySelector('#validation-modal-close')?.addEventListener('click', closeValidationModal);
+validationModal?.addEventListener('click', (event) => {
+    if (event.target === validationModal) closeValidationModal();
+});
+const showEmptyFieldsModal = (fields) => {
+    const field = fields[0];
+    if (!validationModal || !validationModalMessage || !field) return;
+    const fieldLabel = fieldLabels[field.name] || field.name;
+    validationModalMessage.textContent = `Por favor, ingresa el campo de ${fieldLabel.toLowerCase()}.`;
+    validationModal.classList.add('is-visible');
+    document.querySelector(`[name="${fields[0].name}"]`)?.focus();
+};
+const showValidationMessage = (message, fieldName = null) => {
+    if (!validationModal || !validationModalMessage) return;
+    validationModalMessage.textContent = message;
+    validationModal.classList.add('is-visible');
+    document.querySelector(`[name="${fieldName}"]`)?.focus();
+};
+const validateRequiredFields = () => {
+    const stepThreeOrder = ['ruc', 'razon_social', 'nombre_comercial', 'clinica_telefono', 'clinica_email', 'direccion'];
+    const requiredFields = currentStep === 3
+        ? stepThreeOrder.map((name) => wizardForm?.querySelector(`[name="${name}"]`)).filter(Boolean)
+        : [...(wizardForm?.querySelectorAll('input[required]:not([type="hidden"])') || [])];
+    const emptyFields = requiredFields.filter((field) => !String(field.value || '').trim());
+    if (emptyFields.length) {
+        showEmptyFieldsModal(emptyFields);
+        return false;
+    }
+    return true;
+};
 if (currentStep >= 1 && continueButton) {
     if (currentStep === 1 || currentStep === 2 || currentStep === 3) {
-        continueButton.addEventListener('click', (event) => {
+        wizardForm.addEventListener('submit', (event) => {
             event.preventDefault();
-            const email = currentStep === 1 ? wizardForm.querySelector('input[name="email"]')?.value.trim() : '';
-            const emailQuery = email ? '&email=' + encodeURIComponent(email) : '';
-            window.location.href = '/Clinica_Saas/register?step=' + (currentStep + 1) + emailQuery;
+
+            if (currentStep === 1) {
+                const stepOneFields = ['nombres', 'apellidos', 'email', 'telefono', 'password', 'password_confirmation'];
+                for (const name of stepOneFields) {
+                    const el = wizardForm.querySelector(`[name="${name}"]`);
+                    const val = el?.value.trim() || '';
+                    if (!val) {
+                        const label = fieldLabels[name] || name;
+                        showValidationMessage(`Por favor, ingresa el campo de ${label.toLowerCase()}.`, name);
+                        return;
+                    }
+                    if (name === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
+                        showValidationMessage('Por favor, incluye el signo "@" y un dominio para un correo válido.', 'email');
+                        return;
+                    }
+                    if (name === 'telefono' && !/^\d{9}$/.test(val)) {
+                        showValidationMessage('Por favor, ingresa un teléfono de 9 dígitos.', 'telefono');
+                        return;
+                    }
+                    if (name === 'password_confirmation') {
+                        const pwd = wizardForm.querySelector('[name="password"]')?.value || '';
+                        if (pwd !== val) {
+                            showValidationMessage('Las contraseñas no coinciden.', 'password_confirmation');
+                            return;
+                        }
+                    }
+                }
+            } else if (currentStep === 2) {
+                const name = 'verification_code';
+                const el = wizardForm.querySelector(`[name="${name}"]`);
+                const val = el?.value.trim() || '';
+                if (!val || !/^\d{6}$/.test(val)) {
+                    showValidationMessage('Por favor, ingresa el código de verificación de 6 dígitos.', 'verification_code_display');
+                    return;
+                }
+            } else if (currentStep === 3 || wizardForm.classList.contains('step-3')) {
+                const stepThreeFields = ['ruc', 'razon_social', 'nombre_comercial', 'clinica_telefono', 'clinica_email', 'direccion'];
+                for (const name of stepThreeFields) {
+                    const el = wizardForm.querySelector(`[name="${name}"]`);
+                    const val = el?.value.trim() || '';
+                    if (!val) {
+                        const label = fieldLabels[name] || name;
+                        showValidationMessage(`Por favor, ingresa el campo de ${label.toLowerCase()}.`, name);
+                        return;
+                    }
+                    if (name === 'ruc' && !/^\d{11}$/.test(val)) {
+                        showValidationMessage('Por favor, ingresa un RUC válido de 11 dígitos.', 'ruc');
+                        return;
+                    }
+                    if (name === 'clinica_telefono' && !/^\d{9}$/.test(val)) {
+                        showValidationMessage('Por favor, ingresa un teléfono de 9 dígitos.', 'clinica_telefono');
+                        return;
+                    }
+                    if (name === 'clinica_email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
+                        showValidationMessage('Por favor, incluye el signo "@" y un dominio para un correo válido.', 'clinica_email');
+                        return;
+                    }
+                }
+            }
+
+            wizardForm.submit();
         });
     }
     wizardForm.style.setProperty('overflow-x', 'hidden', 'important');
@@ -489,3 +595,39 @@ if (currentStep >= 1 && continueButton) {
     continueButton.style.cssText += ';float:none!important;width:auto!important;margin:0!important;flex:1 1 0!important;min-width:0!important';
     wizardForm.style.setProperty('overflow-x', 'hidden', 'important');
 }
+if (document.querySelector('.auth-form.step-1')) {
+    document.querySelector('.auth-form.step-1').style.setProperty('transform', 'translateY(-22px)', 'important');
+    document.querySelector('.wizard-card h1')?.style.setProperty('transform', 'translateY(-22px)', 'important');
+    document.querySelector('.wizard-card .wizard-subtitle')?.style.setProperty('transform', 'translateY(-22px)', 'important');
+}
+if (document.querySelector('.auth-form.step-2')) {
+    document.querySelector('.auth-form.step-2').style.setProperty('transform', 'translateY(-22px)', 'important');
+    document.querySelector('.wizard-card h1')?.style.setProperty('transform', 'translateY(-22px)', 'important');
+    document.querySelector('.wizard-card .wizard-subtitle')?.style.setProperty('transform', 'translateY(-22px)', 'important');
+}
+
+if (document.querySelector('.auth-form.step-3')) {
+    const stepThreeCard = document.querySelector('.wizard-shell > .wizard-card');
+    stepThreeCard?.style.setProperty('max-height', 'none', 'important');
+    stepThreeCard?.style.setProperty('min-height', 'calc(100dvh - 90px)', 'important');
+    stepThreeCard?.style.setProperty('padding-bottom', '18px', 'important');
+    document.querySelector('.auth-form.step-3').style.setProperty('transform', 'translateY(-22px)', 'important');
+    document.querySelector('.wizard-card h1')?.style.setProperty('transform', 'translateY(-22px)', 'important');
+    document.querySelector('.wizard-card .wizard-subtitle')?.style.setProperty('transform', 'translateY(-22px)', 'important');
+}
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+        const target = event.target;
+        if (target.matches('.auth-form input:not([type="hidden"]), .auth-form select')) {
+            event.preventDefault();
+            const form = target.closest('form');
+            if (!form) return;
+            const focusableElements = Array.from(form.querySelectorAll('input:not([type="hidden"]):not([disabled]):not([readonly]), select:not([disabled]), .wizard-button'));
+            const index = focusableElements.indexOf(target);
+            if (index > -1 && index < focusableElements.length - 1) {
+                focusableElements[index + 1].focus();
+            }
+        }
+    }
+});
