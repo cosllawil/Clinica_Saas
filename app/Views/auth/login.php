@@ -6,10 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/png" href="/Clinica_Saas/public/assets/img/favicon.png">
     <title>CliniSaaS | Sistema Clínico</title>
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/login.css">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/login.css?v=8">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/icons.css?v=3">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/login-icon-match.css?v=1">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/security-card.css">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/security-card.css?v=8">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/font-sizes.css">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/goodhope-style.css">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/reference-compact.css">

@@ -1,1 +1,28 @@
-.wizard-card label{font-weight:500!important}.wizard-card .auth-form input[name="email"],.wizard-card .auth-form input[name="clinica_email"]{background:#fff url('../img/icon-email.svg') 15px center/22px no-repeat!important;padding-left:45px!important}.wizard-card .auth-form input[name="telefono"],.wizard-card .auth-form input[name="clinica_telefono"]{background:#fff url('../img/icon-phone.svg') 15px center/22px no-repeat!important;padding-left:45px!important}.wizard-card .step-1 label:has(input[name="email"]),.wizard-card .step-1 label:has(input[name="telefono"]){display:inline-block!important;vertical-align:top}.wizard-card .step-1 label:has(input[name="email"]){width:calc(65% - 8px)!important;margin-right:12px}.wizard-card .step-1 label:has(input[name="telefono"]){width:calc(35% - 8px)!important}.wizard-button{transition:transform .2s ease,box-shadow .2s ease,filter .2s ease!important}.wizard-button span{display:inline-block;transition:transform .2s ease!important}.wizard-button:hover{transform:translateY(-2px)!important;box-shadow:0 10px 20px rgba(0,0,0,.18)!important;filter:brightness(1.05)!important}.wizard-button:hover span{transform:translateX(6px)}.wizard-button:active{transform:translateY(0)!important;box-shadow:0 4px 8px rgba(0,0,0,.14)!important}.wizard-back{display:inline-flex;align-items:center;justify-content:center;width:calc(35% - 6px);height:45px;margin:8px 8px 0 0;border:1px solid #dc2626;border-radius:9px;background:#fff;color:#dc2626;text-decoration:none;font:500 14px Inter;transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease,filter .2s ease}.wizard-card .wizard-back+.wizard-button{display:inline-flex;width:calc(65% - 6px);vertical-align:top}.wizard-back:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(220,38,38,.2);background:#fff5f5;filter:brightness(1.03)}.wizard-back:active{transform:translateY(0);box-shadow:0 4px 8px rgba(220,38,38,.14)}.portal-link{display:inline-flex;align-items:center;justify-content:center;gap:5px;margin:12px auto 0;padding:6px 10px;border:1px solid #dfe3e8;border-radius:14px;background:#f7f8f9;color:#20252b!important;text-decoration:none!important;font-size:13px!important;font-weight:500}.portal-link:hover{background:#eef1f4}.wizard-steps b{width:30px!important;height:30px!important;line-height:30px!important;font-size:14px!important}.wizard-steps span{font-size:11px!important}
+.wizard-card label { font-weight: 500 !important; }
+.wizard-card .auth-form input[name="email"], .wizard-card .auth-form input[name="clinica_email"] { background: #fff url('../img/icon-email.svg') 15px center/22px no-repeat !important; padding-left: 45px !important; }
+.wizard-card .auth-form input[name="telefono"], .wizard-card .auth-form input[name="clinica_telefono"] { background: #fff url('../img/icon-phone.svg') 15px center/22px no-repeat !important; padding-left: 45px !important; }
+.wizard-card .step-1 label:has(input[name="email"]), .wizard-card .step-1 label:has(input[name="telefono"]) { display: inline-block !important; vertical-align: top; }
+.wizard-card .step-1 label:has(input[name="email"]) { width: calc(65% - 8px) !important; margin-right: 12px; }
+.wizard-card .step-1 label:has(input[name="telefono"]) { width: calc(35% - 8px) !important; }
+.wizard-button { transition: transform .2s ease, box-shadow .2s ease, filter .2s ease !important; }
+.wizard-button span { display: inline-block; transition: transform .2s ease !important; }
+.wizard-button:hover { transform: translateY(-2px) !important; box-shadow: 0 10px 20px rgba(0,0,0,.18) !important; filter: brightness(1.05) !important; }
+.wizard-button:hover span { transform: translateX(6px); }
+.wizard-button:active { transform: translateY(0) !important; box-shadow: 0 4px 8px rgba(0,0,0,.14) !important; }
+.wizard-back { display: inline-flex; align-items: center; justify-content: center; width: calc(35% - 6px); height: 45px; margin: 8px 8px 0 0; border: 1px solid #dc2626; border-radius: 9px; background: #fff; color: #dc2626; text-decoration: none; font: 500 14px Inter; transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, filter .2s ease; }
+.wizard-card .wizard-back+.wizard-button { display: inline-flex; width: calc(65% - 6px); vertical-align: top; }
+.wizard-back:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(220,38,38,.2); background: #fff5f5; filter: brightness(1.03); }
+.wizard-back:active { transform: translateY(0); box-shadow: 0 4px 8px rgba(220,38,38,.14); }
+.portal-link { display: inline-flex; align-items: center; justify-content: center; gap: 5px; margin: 12px auto 0; padding: 6px 10px; border: 1px solid #dfe3e8; border-radius: 14px; background: #f7f8f9; color: #20252b !important; text-decoration: none !important; font-size: 13px !important; font-weight: 500; }
+.portal-link:hover { background: #eef1f4; }
+.wizard-steps b { width: 30px !important; height: 30px !important; line-height: 30px !important; font-size: 14px !important; }
+.wizard-steps span { font-size: 11px !important; }
+
+@media(max-width:600px) {
+    .wizard-card .step-1 label:has(input[name="email"]),
+    .wizard-card .step-1 label:has(input[name="telefono"]) {
+        display: block !important;
+        width: 100% !important;
+        margin-right: 0 !important;
+    }
+}

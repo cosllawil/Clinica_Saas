@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: localhost
--- Tiempo de generación: 19-08-2026 a las 17:50:23
+-- Tiempo de generación: 23-08-2026 a las 15:51:32
 -- Versión del servidor: 8.0.43
 -- Versión de PHP: 8.3.25
 
@@ -166,7 +166,7 @@ CREATE TABLE `atenciones` (
   `paciente_id` bigint UNSIGNED NOT NULL,
   `cita_id` bigint UNSIGNED DEFAULT NULL,
   `servicio_id` bigint UNSIGNED NOT NULL,
-  `medico_id` bigint UNSIGNED DEFAULT NULL,
+  `profesional_id` bigint UNSIGNED DEFAULT NULL,
   `financiador_id` bigint UNSIGNED DEFAULT NULL,
   `tipo_atencion` enum('CONSULTA_EXTERNA','EMERGENCIA','HOSPITALIZACION','PROCEDIMIENTO') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `fecha_ingreso` datetime NOT NULL,
@@ -675,7 +675,7 @@ CREATE TABLE `consultas_medicas` (
   `clinica_id` bigint UNSIGNED NOT NULL,
   `sede_id` bigint UNSIGNED NOT NULL,
   `atencion_id` bigint UNSIGNED NOT NULL,
-  `medico_id` bigint UNSIGNED NOT NULL,
+  `profesional_id` bigint UNSIGNED NOT NULL,
   `motivo_consulta` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `tiempo_enfermedad` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `enfermedad_actual` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
@@ -1163,7 +1163,7 @@ CREATE TABLE `evoluciones_medicas` (
   `id_evolucion` bigint UNSIGNED NOT NULL,
   `clinica_id` bigint UNSIGNED NOT NULL,
   `atencion_id` bigint UNSIGNED NOT NULL,
-  `medico_id` bigint UNSIGNED NOT NULL,
+  `profesional_id` bigint UNSIGNED NOT NULL,
   `subjetivo` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `objetivo` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `evaluacion` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
@@ -1329,7 +1329,7 @@ CREATE TABLE `imagen_ordenes` (
   `sede_id` bigint UNSIGNED NOT NULL,
   `numero_orden` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `atencion_id` bigint UNSIGNED NOT NULL,
-  `medico_id` bigint UNSIGNED NOT NULL,
+  `profesional_id` bigint UNSIGNED NOT NULL,
   `fecha_orden` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `prioridad` enum('NORMAL','URGENTE','EMERGENCIA') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'NORMAL',
   `estado` enum('SOLICITADA','PROGRAMADA','REALIZADA','INFORMADA','CANCELADA') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'SOLICITADA'
@@ -1480,7 +1480,7 @@ CREATE TABLE `laboratorio_ordenes` (
   `sede_id` bigint UNSIGNED NOT NULL,
   `numero_orden` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `atencion_id` bigint UNSIGNED NOT NULL,
-  `medico_id` bigint UNSIGNED DEFAULT NULL,
+  `profesional_id` bigint UNSIGNED DEFAULT NULL,
   `fecha_orden` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `prioridad` enum('NORMAL','URGENTE','EMERGENCIA') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'NORMAL',
   `estado` enum('SOLICITADA','MUESTRA_TOMADA','PROCESANDO','RESULTADO','VALIDADO','CANCELADO') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'SOLICITADA'
@@ -1595,35 +1595,6 @@ CREATE TABLE `mantenimientos_equipos` (
 -- --------------------------------------------------------
 
 --
--- Estructura de tabla para la tabla `medicos`
---
-
-CREATE TABLE `medicos` (
-  `id_medico` bigint UNSIGNED NOT NULL,
-  `clinica_id` bigint UNSIGNED NOT NULL,
-  `empleado_id` bigint UNSIGNED NOT NULL,
-  `numero_colegiatura` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
-  `rne` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `firma_digital_path` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `estado` tinyint(1) NOT NULL DEFAULT '1'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `medico_especialidad`
---
-
-CREATE TABLE `medico_especialidad` (
-  `clinica_id` bigint UNSIGNED NOT NULL,
-  `medico_id` bigint UNSIGNED NOT NULL,
-  `especialidad_id` bigint UNSIGNED NOT NULL,
-  `principal` tinyint(1) NOT NULL DEFAULT '0'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- --------------------------------------------------------
-
---
 -- Estructura de tabla para la tabla `modulos_saas`
 --
 
@@ -1662,7 +1633,20 @@ INSERT INTO `modulos_saas` (`id_modulo`, `codigo`, `nombre`, `descripcion`, `cat
 (19, 'BIOMEDICOS', 'Equipos Biomédicos', NULL, 'ADMIN', 1),
 (20, 'REPORTES', 'Reportes', NULL, 'ADMIN', 1),
 (21, 'API', 'API', NULL, 'INTEGRACION', 1),
-(22, 'INTEGRACIONES', 'Integraciones', NULL, 'INTEGRACION', 1);
+(22, 'INTEGRACIONES', 'Integraciones', NULL, 'INTEGRACION', 1),
+(23, 'ODONTOLOGIA', 'Odontología', 'Historia odontológica, odontograma y tratamientos dentales', 'CLINICO', 1),
+(24, 'PSICOLOGIA', 'Psicología', 'Historia psicológica, evaluaciones, planes y sesiones', 'CLINICO', 1),
+(25, 'PSIQUIATRIA', 'Psiquiatría', 'Historia psiquiátrica, examen mental y seguimiento', 'CLINICO', 1),
+(26, 'PROFESIONALES', 'Profesionales de Salud', 'Gestión de médicos, odontólogos, psicólogos y otros profesionales', 'ADMIN', 1),
+(27, 'ENFERMERIA', 'Enfermería', 'Notas, programación y seguimiento de enfermería', 'CLINICO', 1),
+(28, 'COMPRAS', 'Compras', 'Proveedores, órdenes, recepciones y compras', 'ADMIN', 1),
+(29, 'SEGUROS', 'Seguros y Financiadores', 'SIS, EPS, SOAT y seguros privados', 'ADMIN', 1),
+(30, 'REFERENCIAS', 'Referencias', 'Referencias, contrarreferencias y seguimiento', 'CLINICO', 1),
+(31, 'DOCUMENTOS_CLINICOS', 'Documentos Clínicos', 'Consentimientos y archivos clínicos del paciente', 'CLINICO', 1),
+(32, 'RRHH', 'Recursos Humanos', 'Empleados, cargos, áreas y turnos del personal', 'ADMIN', 1),
+(33, 'NOTIFICACIONES', 'Notificaciones', 'Notificaciones internas, correo, SMS y WhatsApp', 'ADMIN', 1),
+(34, 'ADMINISTRACION', 'Administración', 'Sedes, áreas, servicios, consultorios y tarifarios', 'ADMIN', 1),
+(35, 'USUARIOS_SEGURIDAD', 'Usuarios y Seguridad', 'Usuarios, roles, permisos, sesiones y auditoría', 'ADMIN', 1);
 
 -- --------------------------------------------------------
 
@@ -1704,6 +1688,116 @@ CREATE TABLE `notificaciones` (
 -- --------------------------------------------------------
 
 --
+-- Estructura de tabla para la tabla `odontogramas`
+--
+
+CREATE TABLE `odontogramas` (
+  `id_odontograma` bigint UNSIGNED NOT NULL,
+  `clinica_id` bigint UNSIGNED NOT NULL,
+  `paciente_id` bigint UNSIGNED NOT NULL,
+  `atencion_id` bigint UNSIGNED DEFAULT NULL,
+  `profesional_id` bigint UNSIGNED NOT NULL,
+  `tipo` enum('INICIAL','EVOLUCION','FINAL') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'INICIAL',
+  `notacion` enum('FDI') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'FDI',
+  `observaciones` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `estado` enum('ACTIVO','CERRADO','ANULADO') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'ACTIVO',
+  `fecha` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `odontograma_piezas`
+--
+
+CREATE TABLE `odontograma_piezas` (
+  `id_odontograma_pieza` bigint UNSIGNED NOT NULL,
+  `clinica_id` bigint UNSIGNED NOT NULL,
+  `odontograma_id` bigint UNSIGNED NOT NULL,
+  `numero_fdi` tinyint UNSIGNED NOT NULL,
+  `tipo_denticion` enum('PERMANENTE','PRIMARIA') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `condicion_general_id` bigint UNSIGNED DEFAULT NULL,
+  `observacion` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `odontograma_superficies`
+--
+
+CREATE TABLE `odontograma_superficies` (
+  `id_odontograma_superficie` bigint UNSIGNED NOT NULL,
+  `clinica_id` bigint UNSIGNED NOT NULL,
+  `odontograma_pieza_id` bigint UNSIGNED NOT NULL,
+  `superficie` enum('VESTIBULAR','LINGUAL_PALATINA','MESIAL','DISTAL','OCLUSAL_INCISAL','CERVICAL','GENERAL') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `condicion_id` bigint UNSIGNED NOT NULL,
+  `observacion` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `odontologia_condiciones_catalogo`
+--
+
+CREATE TABLE `odontologia_condiciones_catalogo` (
+  `id_condicion` bigint UNSIGNED NOT NULL,
+  `codigo` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `nombre` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `categoria` enum('ESTADO','PATOLOGIA','TRATAMIENTO','INDICACION','OTRO') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'ESTADO',
+  `notacion` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `color_hex` char(7) CHARACTER SET ascii COLLATE ascii_general_ci DEFAULT NULL,
+  `estado` tinyint(1) NOT NULL DEFAULT '1'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `odontologia_condiciones_catalogo`
+--
+
+INSERT INTO `odontologia_condiciones_catalogo` (`id_condicion`, `codigo`, `nombre`, `categoria`, `notacion`, `color_hex`, `estado`) VALUES
+(1, 'SANO', 'Sano', 'ESTADO', 'SANO', '#2E7D32', 1),
+(2, 'CARIES', 'Caries', 'PATOLOGIA', 'C', '#D32F2F', 1),
+(3, 'OBTURACION', 'Obturación', 'TRATAMIENTO', 'O', '#1976D2', 1),
+(4, 'CORONA', 'Corona', 'TRATAMIENTO', 'COR', '#F9A825', 1),
+(5, 'ENDODONCIA', 'Endodoncia', 'TRATAMIENTO', 'END', '#7B1FA2', 1),
+(6, 'IMPLANTE', 'Implante', 'TRATAMIENTO', 'IMP', '#455A64', 1),
+(7, 'AUSENTE', 'Ausente', 'ESTADO', 'X', '#616161', 1),
+(8, 'EXTRACCION_INDICADA', 'Extracción indicada', 'INDICACION', 'EX', '#C62828', 1),
+(9, 'FRACTURA', 'Fractura', 'PATOLOGIA', 'FR', '#E64A19', 1),
+(10, 'SELLANTE', 'Sellante', 'TRATAMIENTO', 'S', '#388E3C', 1),
+(11, 'TEMPORAL', 'Temporal', 'ESTADO', 'T', '#5D4037', 1);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `odontologia_consultas`
+--
+
+CREATE TABLE `odontologia_consultas` (
+  `id_consulta_odontologica` bigint UNSIGNED NOT NULL,
+  `clinica_id` bigint UNSIGNED NOT NULL,
+  `sede_id` bigint UNSIGNED NOT NULL,
+  `atencion_id` bigint UNSIGNED NOT NULL,
+  `profesional_id` bigint UNSIGNED NOT NULL,
+  `motivo_consulta` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `anamnesis` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `antecedentes_odontologicos` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `higiene_oral` enum('BUENA','REGULAR','MALA','NO_EVALUADA') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'NO_EVALUADA',
+  `estado_encias` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `oclusion` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `examen_intraoral` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `examen_extraoral` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `diagnostico_preliminar` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `indicaciones` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `fecha_consulta` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `version` smallint UNSIGNED NOT NULL DEFAULT '1'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Estructura de tabla para la tabla `onboarding`
 --
 
@@ -1714,7 +1808,7 @@ CREATE TABLE `onboarding` (
   `completado` tinyint(1) NOT NULL DEFAULT '0',
   `started_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `completed_at` datetime DEFAULT NULL,
-  `estado` enum('PENDIENTE','EN_PROCESO','COMPLETADO') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'PENDIENTE',
+  `estado` enum('PENDIENTE','EN_PROCESO','COMPLETADO') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'PENDIENTE',
   `porcentaje` tinyint UNSIGNED NOT NULL DEFAULT '0'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -1768,7 +1862,7 @@ CREATE TABLE `ordenes_medicas` (
   `clinica_id` bigint UNSIGNED NOT NULL,
   `sede_id` bigint UNSIGNED NOT NULL,
   `atencion_id` bigint UNSIGNED NOT NULL,
-  `medico_id` bigint UNSIGNED NOT NULL,
+  `profesional_id` bigint UNSIGNED NOT NULL,
   `tipo` enum('LABORATORIO','IMAGENES','MEDICAMENTO','PROCEDIMIENTO','INTERCONSULTA','OTRO') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `descripcion` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `prioridad` enum('NORMAL','URGENTE','EMERGENCIA') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'NORMAL',
@@ -1948,7 +2042,7 @@ CREATE TABLE `partos` (
   `fecha_hora` datetime NOT NULL,
   `lugar` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `complicaciones` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
-  `medico_id` bigint UNSIGNED DEFAULT NULL
+  `profesional_id` bigint UNSIGNED DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -1996,7 +2090,7 @@ CREATE TABLE `patologia_ordenes` (
   `sede_id` bigint UNSIGNED NOT NULL,
   `numero_orden` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `atencion_id` bigint UNSIGNED NOT NULL,
-  `medico_id` bigint UNSIGNED NOT NULL,
+  `profesional_id` bigint UNSIGNED NOT NULL,
   `fecha_orden` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `diagnostico_clinico` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `estado` enum('SOLICITADA','MUESTRA_RECIBIDA','PROCESANDO','INFORMADA','CANCELADA') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'SOLICITADA'
@@ -2018,6 +2112,46 @@ CREATE TABLE `patologia_resultados` (
   `observaciones` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `informado_por` bigint UNSIGNED DEFAULT NULL,
   `fecha_informe` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `periodontogramas`
+--
+
+CREATE TABLE `periodontogramas` (
+  `id_periodontograma` bigint UNSIGNED NOT NULL,
+  `clinica_id` bigint UNSIGNED NOT NULL,
+  `paciente_id` bigint UNSIGNED NOT NULL,
+  `atencion_id` bigint UNSIGNED DEFAULT NULL,
+  `profesional_id` bigint UNSIGNED NOT NULL,
+  `indice_placa` decimal(5,2) DEFAULT NULL,
+  `indice_sangrado` decimal(5,2) DEFAULT NULL,
+  `observaciones` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `fecha` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `periodontograma_mediciones`
+--
+
+CREATE TABLE `periodontograma_mediciones` (
+  `id_medicion` bigint UNSIGNED NOT NULL,
+  `clinica_id` bigint UNSIGNED NOT NULL,
+  `periodontograma_id` bigint UNSIGNED NOT NULL,
+  `numero_fdi` tinyint UNSIGNED NOT NULL,
+  `sitio` enum('MV','V','DV','ML_P','L_P','DL_P') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `profundidad_sondaje_mm` tinyint UNSIGNED DEFAULT NULL,
+  `margen_gingival_mm` smallint DEFAULT NULL,
+  `nivel_insercion_mm` smallint DEFAULT NULL,
+  `sangrado` tinyint(1) NOT NULL DEFAULT '0',
+  `placa` tinyint(1) NOT NULL DEFAULT '0',
+  `supuracion` tinyint(1) NOT NULL DEFAULT '0',
+  `movilidad` tinyint UNSIGNED DEFAULT NULL,
+  `furcacion` tinyint UNSIGNED DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -2059,7 +2193,41 @@ INSERT INTO `permisos` (`id_permiso`, `codigo`, `modulo`, `nombre`, `descripcion
 (17, 'facturacion.emitir', 'FACTURACION', 'Emitir comprobantes', NULL, 1),
 (18, 'usuarios.crear', 'USUARIOS', 'Crear usuarios', NULL, 1),
 (19, 'usuarios.editar', 'USUARIOS', 'Editar usuarios', NULL, 1),
-(20, 'auditoria.ver', 'AUDITORIA', 'Ver auditoría', NULL, 1);
+(20, 'auditoria.ver', 'AUDITORIA', 'Ver auditoría', NULL, 1),
+(21, 'profesionales.ver', 'PROFESIONALES', 'Ver profesionales de salud', NULL, 1),
+(22, 'profesionales.crear', 'PROFESIONALES', 'Crear profesionales de salud', NULL, 1),
+(23, 'profesionales.editar', 'PROFESIONALES', 'Editar profesionales de salud', NULL, 1),
+(24, 'odontologia.ver', 'ODONTOLOGIA', 'Ver atención odontológica', NULL, 1),
+(25, 'odontologia.atender', 'ODONTOLOGIA', 'Registrar atención odontológica', NULL, 1),
+(26, 'odontologia.odontograma.editar', 'ODONTOLOGIA', 'Editar odontograma', NULL, 1),
+(27, 'odontologia.periodontograma.editar', 'ODONTOLOGIA', 'Editar periodontograma', NULL, 1),
+(28, 'odontologia.plan_tratamiento', 'ODONTOLOGIA', 'Gestionar plan de tratamiento dental', NULL, 1),
+(29, 'psicologia.ver', 'PSICOLOGIA', 'Ver historia psicológica', NULL, 1),
+(30, 'psicologia.atender', 'PSICOLOGIA', 'Registrar atención psicológica', NULL, 1),
+(31, 'psicologia.evaluaciones', 'PSICOLOGIA', 'Registrar evaluaciones psicológicas', NULL, 1),
+(32, 'psicologia.plan_intervencion', 'PSICOLOGIA', 'Gestionar plan de intervención psicológica', NULL, 1),
+(33, 'psicologia.sesiones', 'PSICOLOGIA', 'Registrar sesiones psicológicas', NULL, 1),
+(34, 'psiquiatria.ver', 'PSIQUIATRIA', 'Ver historia psiquiátrica', NULL, 1),
+(35, 'psiquiatria.atender', 'PSIQUIATRIA', 'Registrar atención psiquiátrica', NULL, 1),
+(36, 'psiquiatria.examen_mental', 'PSIQUIATRIA', 'Registrar examen mental psiquiátrico', NULL, 1),
+(37, 'psiquiatria.prescribir', 'PSIQUIATRIA', 'Registrar tratamiento farmacológico psiquiátrico', NULL, 1),
+(38, 'enfermeria.ver', 'ENFERMERIA', 'Ver módulo de enfermería', NULL, 1),
+(39, 'enfermeria.notas.crear', 'ENFERMERIA', 'Crear notas de enfermería', NULL, 1),
+(40, 'compras.ver', 'COMPRAS', 'Ver compras', NULL, 1),
+(41, 'compras.crear', 'COMPRAS', 'Crear compras', NULL, 1),
+(42, 'compras.aprobar', 'COMPRAS', 'Aprobar órdenes de compra', NULL, 1),
+(43, 'seguros.ver', 'SEGUROS', 'Ver seguros y financiadores', NULL, 1),
+(44, 'referencias.ver', 'REFERENCIAS', 'Ver referencias', NULL, 1),
+(45, 'referencias.crear', 'REFERENCIAS', 'Crear referencias', NULL, 1),
+(46, 'documentos_clinicos.ver', 'DOCUMENTOS_CLINICOS', 'Ver documentos clínicos', NULL, 1),
+(47, 'rrhh.ver', 'RRHH', 'Ver recursos humanos', NULL, 1),
+(48, 'notificaciones.ver', 'NOTIFICACIONES', 'Ver notificaciones', NULL, 1),
+(49, 'configuracion.ver', 'ADMINISTRACION', 'Ver configuración clínica', NULL, 1),
+(50, 'configuracion.editar', 'ADMINISTRACION', 'Editar configuración clínica', NULL, 1),
+(51, 'roles.ver', 'USUARIOS_SEGURIDAD', 'Ver roles', NULL, 1),
+(52, 'roles.crear', 'USUARIOS_SEGURIDAD', 'Crear roles', NULL, 1),
+(53, 'roles.editar', 'USUARIOS_SEGURIDAD', 'Editar roles', NULL, 1),
+(54, 'permisos.asignar', 'USUARIOS_SEGURIDAD', 'Asignar permisos', NULL, 1);
 
 -- --------------------------------------------------------
 
@@ -2071,14 +2239,14 @@ CREATE TABLE `planes` (
   `id_plan` bigint UNSIGNED NOT NULL,
   `codigo` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `nombre` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
-  `tipo` enum('TRIAL','COMERCIAL') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'COMERCIAL',
+  `tipo` enum('TRIAL','COMERCIAL') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'COMERCIAL',
   `visible_publicamente` tinyint(1) NOT NULL DEFAULT '1',
   `descripcion` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `precio_mensual` decimal(12,2) NOT NULL DEFAULT '0.00',
   `precio_anual` decimal(12,2) NOT NULL DEFAULT '0.00',
   `max_sedes` int UNSIGNED DEFAULT NULL,
   `max_usuarios` int UNSIGNED DEFAULT NULL,
-  `max_medicos` int UNSIGNED DEFAULT NULL,
+  `max_profesionales` int UNSIGNED DEFAULT NULL,
   `max_pacientes` bigint UNSIGNED DEFAULT NULL,
   `almacenamiento_gb` decimal(10,2) DEFAULT NULL,
   `permite_api` tinyint(1) NOT NULL DEFAULT '0',
@@ -2092,11 +2260,33 @@ CREATE TABLE `planes` (
 -- Volcado de datos para la tabla `planes`
 --
 
-INSERT INTO `planes` (`id_plan`, `codigo`, `nombre`, `tipo`, `visible_publicamente`, `descripcion`, `precio_mensual`, `precio_anual`, `max_sedes`, `max_usuarios`, `max_medicos`, `max_pacientes`, `almacenamiento_gb`, `permite_api`, `permite_integraciones`, `estado`, `created_at`, `updated_at`) VALUES
+INSERT INTO `planes` (`id_plan`, `codigo`, `nombre`, `tipo`, `visible_publicamente`, `descripcion`, `precio_mensual`, `precio_anual`, `max_sedes`, `max_usuarios`, `max_profesionales`, `max_pacientes`, `almacenamiento_gb`, `permite_api`, `permite_integraciones`, `estado`, `created_at`, `updated_at`) VALUES
 (1, 'BASICO', 'Básico', 'COMERCIAL', 1, 'Plan inicial para consultorios y clínicas pequeñas', 99.00, 990.00, 1, 5, 3, 3000, 5.00, 0, 0, 1, '2026-08-17 11:25:09', '2026-08-17 11:25:09'),
 (2, 'PRO', 'Profesional', 'COMERCIAL', 1, 'Plan para clínicas en crecimiento', 249.00, 2490.00, 3, 20, 15, 20000, 30.00, 0, 1, 1, '2026-08-17 11:25:09', '2026-08-17 11:25:09'),
 (3, 'ENTERPRISE', 'Enterprise', 'COMERCIAL', 1, 'Plan para clínicas y redes de mayor complejidad', 599.00, 5990.00, NULL, NULL, NULL, NULL, 200.00, 1, 1, 1, '2026-08-17 11:25:09', '2026-08-17 11:25:09'),
 (4, 'TRIAL', 'Periodo de Prueba', 'TRIAL', 0, 'Periodo de prueba de CLINEXA', 0.00, 0.00, NULL, NULL, NULL, NULL, NULL, 0, 0, 1, '2026-08-19 12:39:09', '2026-08-19 12:39:09');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `planes_tratamiento_dental`
+--
+
+CREATE TABLE `planes_tratamiento_dental` (
+  `id_plan_dental` bigint UNSIGNED NOT NULL,
+  `clinica_id` bigint UNSIGNED NOT NULL,
+  `paciente_id` bigint UNSIGNED NOT NULL,
+  `atencion_id` bigint UNSIGNED DEFAULT NULL,
+  `profesional_id` bigint UNSIGNED NOT NULL,
+  `codigo` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `descripcion` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `subtotal` decimal(14,2) NOT NULL DEFAULT '0.00',
+  `descuento` decimal(14,2) NOT NULL DEFAULT '0.00',
+  `total` decimal(14,2) NOT NULL DEFAULT '0.00',
+  `estado` enum('BORRADOR','PROPUESTO','ACEPTADO','EN_PROCESO','FINALIZADO','CANCELADO') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'BORRADOR',
+  `aceptado_at` datetime DEFAULT NULL,
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -2122,6 +2312,13 @@ INSERT INTO `plan_modulos` (`id_plan`, `id_modulo`, `habilitado`, `limite_json`)
 (1, 15, 1, NULL),
 (1, 16, 1, NULL),
 (1, 20, 1, NULL),
+(1, 23, 1, NULL),
+(1, 24, 1, NULL),
+(1, 25, 1, NULL),
+(1, 26, 1, NULL),
+(1, 33, 1, NULL),
+(1, 34, 1, NULL),
+(1, 35, 1, NULL),
 (2, 1, 1, NULL),
 (2, 2, 1, NULL),
 (2, 3, 1, NULL),
@@ -2134,6 +2331,19 @@ INSERT INTO `plan_modulos` (`id_plan`, `id_modulo`, `habilitado`, `limite_json`)
 (2, 18, 1, NULL),
 (2, 20, 1, NULL),
 (2, 22, 1, NULL),
+(2, 23, 1, NULL),
+(2, 24, 1, NULL),
+(2, 25, 1, NULL),
+(2, 26, 1, NULL),
+(2, 27, 1, NULL),
+(2, 28, 1, NULL),
+(2, 29, 1, NULL),
+(2, 30, 1, NULL),
+(2, 31, 1, NULL),
+(2, 32, 1, NULL),
+(2, 33, 1, NULL),
+(2, 34, 1, NULL),
+(2, 35, 1, NULL),
 (3, 1, 1, NULL),
 (3, 2, 1, NULL),
 (3, 3, 1, NULL),
@@ -2155,7 +2365,75 @@ INSERT INTO `plan_modulos` (`id_plan`, `id_modulo`, `habilitado`, `limite_json`)
 (3, 19, 1, NULL),
 (3, 20, 1, NULL),
 (3, 21, 1, NULL),
-(3, 22, 1, NULL);
+(3, 22, 1, NULL),
+(3, 23, 1, NULL),
+(3, 24, 1, NULL),
+(3, 25, 1, NULL),
+(3, 26, 1, NULL),
+(3, 27, 1, NULL),
+(3, 28, 1, NULL),
+(3, 29, 1, NULL),
+(3, 30, 1, NULL),
+(3, 31, 1, NULL),
+(3, 32, 1, NULL),
+(3, 33, 1, NULL),
+(3, 34, 1, NULL),
+(3, 35, 1, NULL),
+(4, 1, 1, NULL),
+(4, 2, 1, NULL),
+(4, 3, 1, NULL),
+(4, 4, 1, NULL),
+(4, 5, 1, NULL),
+(4, 6, 1, NULL),
+(4, 7, 1, NULL),
+(4, 8, 1, NULL),
+(4, 9, 1, NULL),
+(4, 10, 1, NULL),
+(4, 11, 1, NULL),
+(4, 12, 1, NULL),
+(4, 13, 1, NULL),
+(4, 14, 1, NULL),
+(4, 15, 1, NULL),
+(4, 16, 1, NULL),
+(4, 17, 1, NULL),
+(4, 18, 1, NULL),
+(4, 19, 1, NULL),
+(4, 20, 1, NULL),
+(4, 21, 1, NULL),
+(4, 22, 1, NULL),
+(4, 23, 1, NULL),
+(4, 24, 1, NULL),
+(4, 25, 1, NULL),
+(4, 26, 1, NULL),
+(4, 27, 1, NULL),
+(4, 28, 1, NULL),
+(4, 29, 1, NULL),
+(4, 30, 1, NULL),
+(4, 31, 1, NULL),
+(4, 32, 1, NULL),
+(4, 33, 1, NULL),
+(4, 34, 1, NULL),
+(4, 35, 1, NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `plan_tratamiento_dental_detalle`
+--
+
+CREATE TABLE `plan_tratamiento_dental_detalle` (
+  `id_detalle_plan_dental` bigint UNSIGNED NOT NULL,
+  `clinica_id` bigint UNSIGNED NOT NULL,
+  `plan_dental_id` bigint UNSIGNED NOT NULL,
+  `numero_fdi` tinyint UNSIGNED DEFAULT NULL,
+  `procedimiento_id` bigint UNSIGNED DEFAULT NULL,
+  `descripcion` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `cantidad` decimal(10,2) NOT NULL DEFAULT '1.00',
+  `precio_unitario` decimal(12,2) NOT NULL DEFAULT '0.00',
+  `descuento` decimal(12,2) NOT NULL DEFAULT '0.00',
+  `subtotal` decimal(14,2) NOT NULL DEFAULT '0.00',
+  `estado` enum('PENDIENTE','EN_PROCESO','REALIZADO','CANCELADO') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'PENDIENTE'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -2237,6 +2515,38 @@ CREATE TABLE `producto_lotes` (
 -- --------------------------------------------------------
 
 --
+-- Estructura de tabla para la tabla `profesionales_salud`
+--
+
+CREATE TABLE `profesionales_salud` (
+  `id_profesional` bigint UNSIGNED NOT NULL,
+  `clinica_id` bigint UNSIGNED NOT NULL,
+  `empleado_id` bigint UNSIGNED NOT NULL,
+  `tipo_profesional` enum('MEDICO','ODONTOLOGO','PSICOLOGO','PSIQUIATRA','OBSTETRA','NUTRICIONISTA','ENFERMERO','OTRO') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'MEDICO',
+  `colegio_profesional` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `numero_colegiatura` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `rne` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `registro_especialidad` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `firma_digital_path` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `estado` tinyint(1) NOT NULL DEFAULT '1'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `profesional_especialidad`
+--
+
+CREATE TABLE `profesional_especialidad` (
+  `clinica_id` bigint UNSIGNED NOT NULL,
+  `profesional_id` bigint UNSIGNED NOT NULL,
+  `especialidad_id` bigint UNSIGNED NOT NULL,
+  `principal` tinyint(1) NOT NULL DEFAULT '0'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Estructura de tabla para la tabla `programacion_enfermeria`
 --
 
@@ -2262,7 +2572,7 @@ CREATE TABLE `programacion_medica` (
   `id_programacion` bigint UNSIGNED NOT NULL,
   `clinica_id` bigint UNSIGNED NOT NULL,
   `sede_id` bigint UNSIGNED NOT NULL,
-  `medico_id` bigint UNSIGNED NOT NULL,
+  `profesional_id` bigint UNSIGNED NOT NULL,
   `especialidad_id` bigint UNSIGNED NOT NULL,
   `servicio_id` bigint UNSIGNED NOT NULL,
   `consultorio_id` bigint UNSIGNED DEFAULT NULL,
@@ -2299,6 +2609,105 @@ CREATE TABLE `proveedores` (
 -- --------------------------------------------------------
 
 --
+-- Estructura de tabla para la tabla `psicologia_consultas`
+--
+
+CREATE TABLE `psicologia_consultas` (
+  `id_consulta_psicologia` bigint UNSIGNED NOT NULL,
+  `clinica_id` bigint UNSIGNED NOT NULL,
+  `sede_id` bigint UNSIGNED NOT NULL,
+  `atencion_id` bigint UNSIGNED NOT NULL,
+  `profesional_id` bigint UNSIGNED NOT NULL,
+  `motivo_consulta` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `problema_actual` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `anamnesis` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `antecedentes_personales` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `antecedentes_familiares` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `dinamica_familiar` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `area_academica_laboral` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `observacion_conducta` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `impresion_diagnostica` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `recomendaciones` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `fecha_consulta` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `version` smallint UNSIGNED NOT NULL DEFAULT '1'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `psicologia_planes_intervencion`
+--
+
+CREATE TABLE `psicologia_planes_intervencion` (
+  `id_plan_intervencion` bigint UNSIGNED NOT NULL,
+  `clinica_id` bigint UNSIGNED NOT NULL,
+  `paciente_id` bigint UNSIGNED NOT NULL,
+  `atencion_origen_id` bigint UNSIGNED NOT NULL,
+  `profesional_id` bigint UNSIGNED NOT NULL,
+  `objetivo_general` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `objetivos_especificos` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `enfoque_intervencion` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `modalidad` enum('INDIVIDUAL','PAREJA','FAMILIAR','GRUPAL','OTRA') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'INDIVIDUAL',
+  `frecuencia` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `sesiones_estimadas` smallint UNSIGNED DEFAULT NULL,
+  `estado` enum('ACTIVO','PAUSADO','FINALIZADO','CANCELADO') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'ACTIVO',
+  `fecha_inicio` date DEFAULT NULL,
+  `fecha_fin` date DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `psicologia_sesiones`
+--
+
+CREATE TABLE `psicologia_sesiones` (
+  `id_sesion_psicologia` bigint UNSIGNED NOT NULL,
+  `clinica_id` bigint UNSIGNED NOT NULL,
+  `plan_intervencion_id` bigint UNSIGNED NOT NULL,
+  `atencion_id` bigint UNSIGNED NOT NULL,
+  `profesional_id` bigint UNSIGNED NOT NULL,
+  `numero_sesion` smallint UNSIGNED NOT NULL,
+  `objetivo_sesion` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `tecnicas_aplicadas` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `desarrollo_sesion` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `respuesta_paciente` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `tareas_acuerdos` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `evolucion` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `proxima_sesion` datetime DEFAULT NULL,
+  `fecha` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `psiquiatria_consultas`
+--
+
+CREATE TABLE `psiquiatria_consultas` (
+  `id_consulta_psiquiatria` bigint UNSIGNED NOT NULL,
+  `clinica_id` bigint UNSIGNED NOT NULL,
+  `sede_id` bigint UNSIGNED NOT NULL,
+  `atencion_id` bigint UNSIGNED NOT NULL,
+  `profesional_id` bigint UNSIGNED NOT NULL,
+  `motivo_consulta` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `historia_enfermedad_actual` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `antecedentes_psiquiatricos` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `antecedentes_medicos` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `antecedentes_familiares` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `consumo_sustancias` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `tratamientos_previos` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `adherencia_tratamiento` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `impresion_clinica` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `plan_terapeutico` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `indicaciones` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `fecha_consulta` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `version` smallint UNSIGNED NOT NULL DEFAULT '1'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Estructura de tabla para la tabla `quirofanos`
 --
 
@@ -2325,7 +2734,7 @@ CREATE TABLE `recetas` (
   `sede_id` bigint UNSIGNED NOT NULL,
   `atencion_id` bigint UNSIGNED NOT NULL,
   `paciente_id` bigint UNSIGNED NOT NULL,
-  `medico_id` bigint UNSIGNED NOT NULL,
+  `profesional_id` bigint UNSIGNED NOT NULL,
   `fecha` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `estado` enum('PENDIENTE','ATENDIDA','PARCIAL','ANULADA') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'PENDIENTE'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -2463,6 +2872,74 @@ INSERT INTO `saas_config` (`id`, `clave`, `valor`, `tipo`, `descripcion`, `updat
 -- --------------------------------------------------------
 
 --
+-- Estructura de tabla para la tabla `salud_mental_aplicaciones`
+--
+
+CREATE TABLE `salud_mental_aplicaciones` (
+  `id_aplicacion` bigint UNSIGNED NOT NULL,
+  `clinica_id` bigint UNSIGNED NOT NULL,
+  `paciente_id` bigint UNSIGNED NOT NULL,
+  `atencion_id` bigint UNSIGNED NOT NULL,
+  `profesional_id` bigint UNSIGNED NOT NULL,
+  `instrumento_id` bigint UNSIGNED NOT NULL,
+  `puntaje` decimal(10,2) DEFAULT NULL,
+  `resultado_texto` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `interpretacion_profesional` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `respuestas_json` json DEFAULT NULL,
+  `fecha` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `salud_mental_examen_mental`
+--
+
+CREATE TABLE `salud_mental_examen_mental` (
+  `id_examen_mental` bigint UNSIGNED NOT NULL,
+  `clinica_id` bigint UNSIGNED NOT NULL,
+  `atencion_id` bigint UNSIGNED NOT NULL,
+  `profesional_id` bigint UNSIGNED NOT NULL,
+  `contexto` enum('PSICOLOGIA','PSIQUIATRIA') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `apariencia` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `actitud_conducta` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `nivel_conciencia` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `orientacion` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `atencion_concentracion` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `memoria` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `lenguaje` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `pensamiento_curso` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `pensamiento_contenido` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `percepcion` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `estado_animo` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `afecto` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `psicomotricidad` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `juicio` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `insight` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `riesgo_suicida` enum('NO_EVALUADO','BAJO','MODERADO','ALTO','INMINENTE') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'NO_EVALUADO',
+  `detalle_riesgo` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `fecha` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `salud_mental_instrumentos`
+--
+
+CREATE TABLE `salud_mental_instrumentos` (
+  `id_instrumento` bigint UNSIGNED NOT NULL,
+  `codigo` varchar(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `nombre` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `version` varchar(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `tipo` enum('PSICOLOGICO','PSIQUIATRICO','AMBOS') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'AMBOS',
+  `descripcion` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `estado` tinyint(1) NOT NULL DEFAULT '1'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Estructura de tabla para la tabla `sedes`
 --
 
@@ -2497,6 +2974,7 @@ CREATE TABLE `servicios` (
   `codigo` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `nombre` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `tipo` enum('CONSULTA_EXTERNA','EMERGENCIA','HOSPITALIZACION','LABORATORIO','FARMACIA','IMAGENES','PROCEDIMIENTO','OTRO') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tipo_formulario_atencion` enum('GENERAL','ODONTOLOGIA','PSICOLOGIA','PSIQUIATRIA') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'GENERAL',
   `estado` tinyint(1) NOT NULL DEFAULT '1',
   `deleted_at` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -2557,7 +3035,7 @@ CREATE TABLE `solicitudes_transfusion` (
   `clinica_id` bigint UNSIGNED NOT NULL,
   `sede_id` bigint UNSIGNED NOT NULL,
   `atencion_id` bigint UNSIGNED NOT NULL,
-  `medico_id` bigint UNSIGNED NOT NULL,
+  `profesional_id` bigint UNSIGNED NOT NULL,
   `tipo_componente` enum('SANGRE_TOTAL','PAQUETE_GLOBULAR','PLASMA','PLAQUETAS','CRIOPRECIPITADO') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `cantidad_unidades` smallint UNSIGNED NOT NULL DEFAULT '1',
   `prioridad` enum('NORMAL','URGENTE','EMERGENCIA') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'NORMAL',
@@ -2600,7 +3078,7 @@ CREATE TABLE `suscripcion_consumos` (
   `suscripcion_id` bigint UNSIGNED NOT NULL,
   `periodo` char(7) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `usuarios` int UNSIGNED NOT NULL DEFAULT '0',
-  `medicos` int UNSIGNED NOT NULL DEFAULT '0',
+  `profesionales_salud` int UNSIGNED NOT NULL DEFAULT '0',
   `pacientes` bigint UNSIGNED NOT NULL DEFAULT '0',
   `sedes` int UNSIGNED NOT NULL DEFAULT '0',
   `almacenamiento_mb` decimal(14,2) NOT NULL DEFAULT '0.00',
@@ -2725,6 +3203,27 @@ CREATE TABLE `transfusiones` (
   `reaccion_adversa` tinyint(1) NOT NULL DEFAULT '0',
   `descripcion_reaccion` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `estado` enum('PROGRAMADA','EN_CURSO','FINALIZADA','SUSPENDIDA') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'PROGRAMADA'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `tratamiento_dental_sesiones`
+--
+
+CREATE TABLE `tratamiento_dental_sesiones` (
+  `id_sesion_dental` bigint UNSIGNED NOT NULL,
+  `clinica_id` bigint UNSIGNED NOT NULL,
+  `plan_dental_id` bigint UNSIGNED NOT NULL,
+  `detalle_plan_dental_id` bigint UNSIGNED DEFAULT NULL,
+  `atencion_id` bigint UNSIGNED NOT NULL,
+  `profesional_id` bigint UNSIGNED NOT NULL,
+  `numero_sesion` smallint UNSIGNED NOT NULL,
+  `procedimiento_realizado` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `evolucion` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `indicaciones` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `proxima_cita` datetime DEFAULT NULL,
+  `fecha` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -2983,7 +3482,7 @@ ALTER TABLE `atenciones`
   ADD KEY `fk_at_pac` (`paciente_id`),
   ADD KEY `fk_at_cita` (`cita_id`),
   ADD KEY `fk_at_serv` (`servicio_id`),
-  ADD KEY `fk_at_med` (`medico_id`),
+  ADD KEY `fk_at_med` (`profesional_id`),
   ADD KEY `fk_at_fin` (`financiador_id`),
   ADD KEY `idx_at_pac_fecha` (`clinica_id`,`paciente_id`,`fecha_ingreso`);
 
@@ -3237,7 +3736,7 @@ ALTER TABLE `consultas_medicas`
   ADD PRIMARY KEY (`id_consulta`),
   ADD KEY `fk_cm_sd` (`sede_id`),
   ADD KEY `fk_cm_at` (`atencion_id`),
-  ADD KEY `fk_cm_md` (`medico_id`),
+  ADD KEY `fk_cm_md` (`profesional_id`),
   ADD KEY `idx_cm_at` (`clinica_id`,`atencion_id`);
 
 --
@@ -3472,7 +3971,7 @@ ALTER TABLE `evoluciones_medicas`
   ADD PRIMARY KEY (`id_evolucion`),
   ADD KEY `fk_ev_clinica` (`clinica_id`),
   ADD KEY `fk_ev_at` (`atencion_id`),
-  ADD KEY `fk_ev_med` (`medico_id`);
+  ADD KEY `fk_ev_med` (`profesional_id`);
 
 --
 -- Indices de la tabla `examenes_laboratorio`
@@ -3549,7 +4048,7 @@ ALTER TABLE `imagen_ordenes`
   ADD UNIQUE KEY `uk_io_num` (`clinica_id`,`numero_orden`),
   ADD KEY `fk_io_sede` (`sede_id`),
   ADD KEY `fk_io_at` (`atencion_id`),
-  ADD KEY `fk_io_med` (`medico_id`);
+  ADD KEY `fk_io_med` (`profesional_id`);
 
 --
 -- Indices de la tabla `imagen_orden_detalle`
@@ -3624,7 +4123,7 @@ ALTER TABLE `laboratorio_ordenes`
   ADD UNIQUE KEY `uk_lo_num` (`clinica_id`,`numero_orden`),
   ADD KEY `fk_lo_sede` (`sede_id`),
   ADD KEY `fk_lo_at` (`atencion_id`),
-  ADD KEY `fk_lo_med` (`medico_id`);
+  ADD KEY `fk_lo_med` (`profesional_id`);
 
 --
 -- Indices de la tabla `laboratorio_orden_detalle`
@@ -3680,22 +4179,6 @@ ALTER TABLE `mantenimientos_equipos`
   ADD KEY `fk_meq_eq` (`equipo_id`);
 
 --
--- Indices de la tabla `medicos`
---
-ALTER TABLE `medicos`
-  ADD PRIMARY KEY (`id_medico`),
-  ADD UNIQUE KEY `uk_med_cmp` (`clinica_id`,`numero_colegiatura`),
-  ADD KEY `fk_med_emp` (`empleado_id`);
-
---
--- Indices de la tabla `medico_especialidad`
---
-ALTER TABLE `medico_especialidad`
-  ADD PRIMARY KEY (`medico_id`,`especialidad_id`),
-  ADD KEY `fk_me_clinica` (`clinica_id`),
-  ADD KEY `fk_me_esp` (`especialidad_id`);
-
---
 -- Indices de la tabla `modulos_saas`
 --
 ALTER TABLE `modulos_saas`
@@ -3719,6 +4202,52 @@ ALTER TABLE `notificaciones`
   ADD KEY `fk_not_clinica` (`clinica_id`),
   ADD KEY `fk_not_usr` (`usuario_id`),
   ADD KEY `fk_not_pac` (`paciente_id`);
+
+--
+-- Indices de la tabla `odontogramas`
+--
+ALTER TABLE `odontogramas`
+  ADD PRIMARY KEY (`id_odontograma`),
+  ADD KEY `idx_odonto_paciente_fecha` (`clinica_id`,`paciente_id`,`fecha`),
+  ADD KEY `fk_odonto_at` (`atencion_id`),
+  ADD KEY `fk_odonto_prof` (`profesional_id`),
+  ADD KEY `fk_odonto_paciente` (`paciente_id`);
+
+--
+-- Indices de la tabla `odontograma_piezas`
+--
+ALTER TABLE `odontograma_piezas`
+  ADD PRIMARY KEY (`id_odontograma_pieza`),
+  ADD UNIQUE KEY `uk_odonto_pieza` (`clinica_id`,`odontograma_id`,`numero_fdi`),
+  ADD KEY `fk_odp_cond` (`condicion_general_id`),
+  ADD KEY `fk_odp_odonto` (`odontograma_id`);
+
+--
+-- Indices de la tabla `odontograma_superficies`
+--
+ALTER TABLE `odontograma_superficies`
+  ADD PRIMARY KEY (`id_odontograma_superficie`),
+  ADD UNIQUE KEY `uk_odonto_sup` (`clinica_id`,`odontograma_pieza_id`,`superficie`,`condicion_id`),
+  ADD KEY `fk_ods_cond` (`condicion_id`),
+  ADD KEY `fk_ods_pieza` (`odontograma_pieza_id`);
+
+--
+-- Indices de la tabla `odontologia_condiciones_catalogo`
+--
+ALTER TABLE `odontologia_condiciones_catalogo`
+  ADD PRIMARY KEY (`id_condicion`),
+  ADD UNIQUE KEY `uk_odonto_cond_codigo` (`codigo`);
+
+--
+-- Indices de la tabla `odontologia_consultas`
+--
+ALTER TABLE `odontologia_consultas`
+  ADD PRIMARY KEY (`id_consulta_odontologica`),
+  ADD UNIQUE KEY `uk_odon_consulta_at` (`clinica_id`,`atencion_id`,`version`),
+  ADD KEY `idx_odon_consulta_prof` (`clinica_id`,`profesional_id`,`fecha_consulta`),
+  ADD KEY `fk_odon_cons_sede` (`sede_id`),
+  ADD KEY `fk_odon_cons_at` (`atencion_id`),
+  ADD KEY `fk_odon_cons_prof` (`profesional_id`);
 
 --
 -- Indices de la tabla `onboarding`
@@ -3753,7 +4282,7 @@ ALTER TABLE `ordenes_medicas`
   ADD KEY `fk_om_clinica` (`clinica_id`),
   ADD KEY `fk_om_sede` (`sede_id`),
   ADD KEY `fk_om_at` (`atencion_id`),
-  ADD KEY `fk_om_med` (`medico_id`);
+  ADD KEY `fk_om_med` (`profesional_id`);
 
 --
 -- Indices de la tabla `orden_compra_detalle`
@@ -3835,7 +4364,7 @@ ALTER TABLE `partos`
   ADD KEY `fk_part_clinica` (`clinica_id`),
   ADD KEY `fk_part_emb` (`embarazo_id`),
   ADD KEY `fk_part_at` (`atencion_id`),
-  ADD KEY `fk_part_med` (`medico_id`);
+  ADD KEY `fk_part_med` (`profesional_id`);
 
 --
 -- Indices de la tabla `patologia_estudios`
@@ -3861,7 +4390,7 @@ ALTER TABLE `patologia_ordenes`
   ADD UNIQUE KEY `uk_po_num` (`clinica_id`,`numero_orden`),
   ADD KEY `fk_po_sede` (`sede_id`),
   ADD KEY `fk_po_at` (`atencion_id`),
-  ADD KEY `fk_po_med` (`medico_id`);
+  ADD KEY `fk_po_med` (`profesional_id`);
 
 --
 -- Indices de la tabla `patologia_resultados`
@@ -3871,6 +4400,24 @@ ALTER TABLE `patologia_resultados`
   ADD KEY `fk_par_clinica` (`clinica_id`),
   ADD KEY `fk_par_muestra` (`muestra_patologia_id`),
   ADD KEY `fk_par_med` (`informado_por`);
+
+--
+-- Indices de la tabla `periodontogramas`
+--
+ALTER TABLE `periodontogramas`
+  ADD PRIMARY KEY (`id_periodontograma`),
+  ADD KEY `idx_perio_paciente` (`clinica_id`,`paciente_id`,`fecha`),
+  ADD KEY `fk_perio_paciente` (`paciente_id`),
+  ADD KEY `fk_perio_at` (`atencion_id`),
+  ADD KEY `fk_perio_prof` (`profesional_id`);
+
+--
+-- Indices de la tabla `periodontograma_mediciones`
+--
+ALTER TABLE `periodontograma_mediciones`
+  ADD PRIMARY KEY (`id_medicion`),
+  ADD UNIQUE KEY `uk_perio_med` (`clinica_id`,`periodontograma_id`,`numero_fdi`,`sitio`),
+  ADD KEY `fk_pmed_perio` (`periodontograma_id`);
 
 --
 -- Indices de la tabla `permisos`
@@ -3887,11 +4434,31 @@ ALTER TABLE `planes`
   ADD UNIQUE KEY `codigo` (`codigo`);
 
 --
+-- Indices de la tabla `planes_tratamiento_dental`
+--
+ALTER TABLE `planes_tratamiento_dental`
+  ADD PRIMARY KEY (`id_plan_dental`),
+  ADD UNIQUE KEY `uk_plan_dental_codigo` (`clinica_id`,`codigo`),
+  ADD KEY `idx_plan_dental_paciente` (`clinica_id`,`paciente_id`,`estado`),
+  ADD KEY `fk_pdt_paciente` (`paciente_id`),
+  ADD KEY `fk_pdt_at` (`atencion_id`),
+  ADD KEY `fk_pdt_prof` (`profesional_id`);
+
+--
 -- Indices de la tabla `plan_modulos`
 --
 ALTER TABLE `plan_modulos`
   ADD PRIMARY KEY (`id_plan`,`id_modulo`),
   ADD KEY `fk_pm_mod` (`id_modulo`);
+
+--
+-- Indices de la tabla `plan_tratamiento_dental_detalle`
+--
+ALTER TABLE `plan_tratamiento_dental_detalle`
+  ADD PRIMARY KEY (`id_detalle_plan_dental`),
+  ADD KEY `fk_pdtd_proc` (`procedimiento_id`),
+  ADD KEY `fk_pdtd_clinica` (`clinica_id`),
+  ADD KEY `fk_pdtd_plan` (`plan_dental_id`);
 
 --
 -- Indices de la tabla `prescripciones_dieta`
@@ -3930,6 +4497,22 @@ ALTER TABLE `producto_lotes`
   ADD KEY `idx_pl_venc` (`clinica_id`,`fecha_vencimiento`);
 
 --
+-- Indices de la tabla `profesionales_salud`
+--
+ALTER TABLE `profesionales_salud`
+  ADD PRIMARY KEY (`id_profesional`),
+  ADD UNIQUE KEY `uk_prof_coleg` (`clinica_id`,`colegio_profesional`,`numero_colegiatura`),
+  ADD KEY `fk_med_emp` (`empleado_id`);
+
+--
+-- Indices de la tabla `profesional_especialidad`
+--
+ALTER TABLE `profesional_especialidad`
+  ADD PRIMARY KEY (`profesional_id`,`especialidad_id`),
+  ADD KEY `fk_me_clinica` (`clinica_id`),
+  ADD KEY `fk_me_esp` (`especialidad_id`);
+
+--
 -- Indices de la tabla `programacion_enfermeria`
 --
 ALTER TABLE `programacion_enfermeria`
@@ -3946,13 +4529,13 @@ ALTER TABLE `programacion_enfermeria`
 ALTER TABLE `programacion_medica`
   ADD PRIMARY KEY (`id_programacion`),
   ADD KEY `fk_prog_sede` (`sede_id`),
-  ADD KEY `fk_prog_med` (`medico_id`),
+  ADD KEY `fk_prog_med` (`profesional_id`),
   ADD KEY `fk_prog_esp` (`especialidad_id`),
   ADD KEY `fk_prog_serv` (`servicio_id`),
   ADD KEY `fk_prog_cons` (`consultorio_id`),
   ADD KEY `fk_prog_turn` (`turno_id`),
   ADD KEY `idx_prog_clinica_fecha` (`clinica_id`,`sede_id`,`fecha`),
-  ADD KEY `idx_prog_med_fecha` (`clinica_id`,`medico_id`,`fecha`);
+  ADD KEY `idx_prog_med_fecha` (`clinica_id`,`profesional_id`,`fecha`);
 
 --
 -- Indices de la tabla `proveedores`
@@ -3960,6 +4543,46 @@ ALTER TABLE `programacion_medica`
 ALTER TABLE `proveedores`
   ADD PRIMARY KEY (`id_proveedor`),
   ADD UNIQUE KEY `uk_prov_ruc` (`clinica_id`,`ruc`);
+
+--
+-- Indices de la tabla `psicologia_consultas`
+--
+ALTER TABLE `psicologia_consultas`
+  ADD PRIMARY KEY (`id_consulta_psicologia`),
+  ADD UNIQUE KEY `uk_psico_at_version` (`clinica_id`,`atencion_id`,`version`),
+  ADD KEY `fk_psico_sede` (`sede_id`),
+  ADD KEY `fk_psico_at` (`atencion_id`),
+  ADD KEY `fk_psico_prof` (`profesional_id`);
+
+--
+-- Indices de la tabla `psicologia_planes_intervencion`
+--
+ALTER TABLE `psicologia_planes_intervencion`
+  ADD PRIMARY KEY (`id_plan_intervencion`),
+  ADD KEY `idx_ppi_paciente` (`clinica_id`,`paciente_id`,`estado`),
+  ADD KEY `fk_ppi_pac` (`paciente_id`),
+  ADD KEY `fk_ppi_at` (`atencion_origen_id`),
+  ADD KEY `fk_ppi_prof` (`profesional_id`);
+
+--
+-- Indices de la tabla `psicologia_sesiones`
+--
+ALTER TABLE `psicologia_sesiones`
+  ADD PRIMARY KEY (`id_sesion_psicologia`),
+  ADD UNIQUE KEY `uk_psico_sesion` (`clinica_id`,`plan_intervencion_id`,`numero_sesion`),
+  ADD KEY `fk_pss_plan` (`plan_intervencion_id`),
+  ADD KEY `fk_pss_at` (`atencion_id`),
+  ADD KEY `fk_pss_prof` (`profesional_id`);
+
+--
+-- Indices de la tabla `psiquiatria_consultas`
+--
+ALTER TABLE `psiquiatria_consultas`
+  ADD PRIMARY KEY (`id_consulta_psiquiatria`),
+  ADD UNIQUE KEY `uk_psiq_at_version` (`clinica_id`,`atencion_id`,`version`),
+  ADD KEY `fk_psiq_sede` (`sede_id`),
+  ADD KEY `fk_psiq_at` (`atencion_id`),
+  ADD KEY `fk_psiq_prof` (`profesional_id`);
 
 --
 -- Indices de la tabla `quirofanos`
@@ -3978,7 +4601,7 @@ ALTER TABLE `recetas`
   ADD KEY `fk_rec_sede` (`sede_id`),
   ADD KEY `fk_rec_at` (`atencion_id`),
   ADD KEY `fk_rec_pac` (`paciente_id`),
-  ADD KEY `fk_rec_med` (`medico_id`);
+  ADD KEY `fk_rec_med` (`profesional_id`);
 
 --
 -- Indices de la tabla `receta_detalle`
@@ -4037,6 +4660,33 @@ ALTER TABLE `saas_config`
   ADD UNIQUE KEY `clave` (`clave`);
 
 --
+-- Indices de la tabla `salud_mental_aplicaciones`
+--
+ALTER TABLE `salud_mental_aplicaciones`
+  ADD PRIMARY KEY (`id_aplicacion`),
+  ADD KEY `idx_sma_pac` (`clinica_id`,`paciente_id`,`fecha`),
+  ADD KEY `fk_sma_pac` (`paciente_id`),
+  ADD KEY `fk_sma_at` (`atencion_id`),
+  ADD KEY `fk_sma_prof` (`profesional_id`),
+  ADD KEY `fk_sma_instr` (`instrumento_id`);
+
+--
+-- Indices de la tabla `salud_mental_examen_mental`
+--
+ALTER TABLE `salud_mental_examen_mental`
+  ADD PRIMARY KEY (`id_examen_mental`),
+  ADD KEY `idx_sem_at` (`clinica_id`,`atencion_id`,`fecha`),
+  ADD KEY `fk_sem_at` (`atencion_id`),
+  ADD KEY `fk_sem_prof` (`profesional_id`);
+
+--
+-- Indices de la tabla `salud_mental_instrumentos`
+--
+ALTER TABLE `salud_mental_instrumentos`
+  ADD PRIMARY KEY (`id_instrumento`),
+  ADD UNIQUE KEY `uk_smi_codigo` (`codigo`,`version`);
+
+--
 -- Indices de la tabla `sedes`
 --
 ALTER TABLE `sedes`
@@ -4052,7 +4702,8 @@ ALTER TABLE `servicios`
   ADD PRIMARY KEY (`id_servicio`),
   ADD UNIQUE KEY `uk_serv` (`clinica_id`,`sede_id`,`codigo`),
   ADD KEY `fk_serv_sede` (`sede_id`),
-  ADD KEY `fk_serv_area` (`area_id`);
+  ADD KEY `fk_serv_area` (`area_id`),
+  ADD KEY `idx_serv_formulario` (`clinica_id`,`tipo_formulario_atencion`,`estado`);
 
 --
 -- Indices de la tabla `sesiones_usuario`
@@ -4080,7 +4731,7 @@ ALTER TABLE `solicitudes_transfusion`
   ADD KEY `fk_st_clinica` (`clinica_id`),
   ADD KEY `fk_st_sede` (`sede_id`),
   ADD KEY `fk_st_at` (`atencion_id`),
-  ADD KEY `fk_st_med` (`medico_id`);
+  ADD KEY `fk_st_med` (`profesional_id`);
 
 --
 -- Indices de la tabla `suscripciones`
@@ -4157,6 +4808,17 @@ ALTER TABLE `transfusiones`
   ADD KEY `fk_tr_sol` (`solicitud_id`),
   ADD KEY `fk_tr_hemo` (`hemocomponente_id`),
   ADD KEY `fk_tr_emp` (`administrado_por`);
+
+--
+-- Indices de la tabla `tratamiento_dental_sesiones`
+--
+ALTER TABLE `tratamiento_dental_sesiones`
+  ADD PRIMARY KEY (`id_sesion_dental`),
+  ADD UNIQUE KEY `uk_sesion_dental` (`clinica_id`,`plan_dental_id`,`numero_sesion`),
+  ADD KEY `fk_tds_plan` (`plan_dental_id`),
+  ADD KEY `fk_tds_det` (`detalle_plan_dental_id`),
+  ADD KEY `fk_tds_at` (`atencion_id`),
+  ADD KEY `fk_tds_prof` (`profesional_id`);
 
 --
 -- Indices de la tabla `triaje_emergencia`
@@ -4756,16 +5418,10 @@ ALTER TABLE `mantenimientos_equipos`
   MODIFY `id_mantenimiento` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT de la tabla `medicos`
---
-ALTER TABLE `medicos`
-  MODIFY `id_medico` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
-
---
 -- AUTO_INCREMENT de la tabla `modulos_saas`
 --
 ALTER TABLE `modulos_saas`
-  MODIFY `id_modulo` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
+  MODIFY `id_modulo` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=36;
 
 --
 -- AUTO_INCREMENT de la tabla `notas_enfermeria`
@@ -4778,6 +5434,36 @@ ALTER TABLE `notas_enfermeria`
 --
 ALTER TABLE `notificaciones`
   MODIFY `id_notificacion` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `odontogramas`
+--
+ALTER TABLE `odontogramas`
+  MODIFY `id_odontograma` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `odontograma_piezas`
+--
+ALTER TABLE `odontograma_piezas`
+  MODIFY `id_odontograma_pieza` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `odontograma_superficies`
+--
+ALTER TABLE `odontograma_superficies`
+  MODIFY `id_odontograma_superficie` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `odontologia_condiciones_catalogo`
+--
+ALTER TABLE `odontologia_condiciones_catalogo`
+  MODIFY `id_condicion` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+
+--
+-- AUTO_INCREMENT de la tabla `odontologia_consultas`
+--
+ALTER TABLE `odontologia_consultas`
+  MODIFY `id_consulta_odontologica` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `onboarding`
@@ -4882,16 +5568,40 @@ ALTER TABLE `patologia_resultados`
   MODIFY `id_resultado_patologia` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT de la tabla `periodontogramas`
+--
+ALTER TABLE `periodontogramas`
+  MODIFY `id_periodontograma` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `periodontograma_mediciones`
+--
+ALTER TABLE `periodontograma_mediciones`
+  MODIFY `id_medicion` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT de la tabla `permisos`
 --
 ALTER TABLE `permisos`
-  MODIFY `id_permiso` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `id_permiso` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=55;
 
 --
 -- AUTO_INCREMENT de la tabla `planes`
 --
 ALTER TABLE `planes`
   MODIFY `id_plan` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT de la tabla `planes_tratamiento_dental`
+--
+ALTER TABLE `planes_tratamiento_dental`
+  MODIFY `id_plan_dental` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `plan_tratamiento_dental_detalle`
+--
+ALTER TABLE `plan_tratamiento_dental_detalle`
+  MODIFY `id_detalle_plan_dental` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `prescripciones_dieta`
@@ -4918,6 +5628,12 @@ ALTER TABLE `producto_lotes`
   MODIFY `id_lote` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT de la tabla `profesionales_salud`
+--
+ALTER TABLE `profesionales_salud`
+  MODIFY `id_profesional` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT de la tabla `programacion_enfermeria`
 --
 ALTER TABLE `programacion_enfermeria`
@@ -4934,6 +5650,30 @@ ALTER TABLE `programacion_medica`
 --
 ALTER TABLE `proveedores`
   MODIFY `id_proveedor` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `psicologia_consultas`
+--
+ALTER TABLE `psicologia_consultas`
+  MODIFY `id_consulta_psicologia` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `psicologia_planes_intervencion`
+--
+ALTER TABLE `psicologia_planes_intervencion`
+  MODIFY `id_plan_intervencion` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `psicologia_sesiones`
+--
+ALTER TABLE `psicologia_sesiones`
+  MODIFY `id_sesion_psicologia` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `psiquiatria_consultas`
+--
+ALTER TABLE `psiquiatria_consultas`
+  MODIFY `id_consulta_psiquiatria` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `quirofanos`
@@ -4982,6 +5722,24 @@ ALTER TABLE `roles`
 --
 ALTER TABLE `saas_config`
   MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT de la tabla `salud_mental_aplicaciones`
+--
+ALTER TABLE `salud_mental_aplicaciones`
+  MODIFY `id_aplicacion` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `salud_mental_examen_mental`
+--
+ALTER TABLE `salud_mental_examen_mental`
+  MODIFY `id_examen_mental` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `salud_mental_instrumentos`
+--
+ALTER TABLE `salud_mental_instrumentos`
+  MODIFY `id_instrumento` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `sedes`
@@ -5066,6 +5824,12 @@ ALTER TABLE `transferencia_detalle`
 --
 ALTER TABLE `transfusiones`
   MODIFY `id_transfusion` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `tratamiento_dental_sesiones`
+--
+ALTER TABLE `tratamiento_dental_sesiones`
+  MODIFY `id_sesion_dental` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `triaje_emergencia`
@@ -5175,7 +5939,7 @@ ALTER TABLE `atenciones`
   ADD CONSTRAINT `fk_at_cita` FOREIGN KEY (`cita_id`) REFERENCES `citas` (`id_cita`),
   ADD CONSTRAINT `fk_at_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
   ADD CONSTRAINT `fk_at_fin` FOREIGN KEY (`financiador_id`) REFERENCES `financiadores` (`id_financiador`),
-  ADD CONSTRAINT `fk_at_med` FOREIGN KEY (`medico_id`) REFERENCES `medicos` (`id_medico`),
+  ADD CONSTRAINT `fk_at_med` FOREIGN KEY (`profesional_id`) REFERENCES `profesionales_salud` (`id_profesional`),
   ADD CONSTRAINT `fk_at_pac` FOREIGN KEY (`paciente_id`) REFERENCES `pacientes` (`id_paciente`),
   ADD CONSTRAINT `fk_at_sede` FOREIGN KEY (`sede_id`) REFERENCES `sedes` (`id_sede`),
   ADD CONSTRAINT `fk_at_serv` FOREIGN KEY (`servicio_id`) REFERENCES `servicios` (`id_servicio`);
@@ -5264,8 +6028,8 @@ ALTER TABLE `categorias_producto`
 ALTER TABLE `cirugias`
   ADD CONSTRAINT `fk_cir_at` FOREIGN KEY (`atencion_id`) REFERENCES `atenciones` (`id_atencion`),
   ADD CONSTRAINT `fk_cir_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
-  ADD CONSTRAINT `fk_cir_ma` FOREIGN KEY (`medico_anestesiologo_id`) REFERENCES `medicos` (`id_medico`),
-  ADD CONSTRAINT `fk_cir_mc` FOREIGN KEY (`medico_cirujano_id`) REFERENCES `medicos` (`id_medico`),
+  ADD CONSTRAINT `fk_cir_ma` FOREIGN KEY (`medico_anestesiologo_id`) REFERENCES `profesionales_salud` (`id_profesional`),
+  ADD CONSTRAINT `fk_cir_mc` FOREIGN KEY (`medico_cirujano_id`) REFERENCES `profesionales_salud` (`id_profesional`),
   ADD CONSTRAINT `fk_cir_qui` FOREIGN KEY (`quirofano_id`) REFERENCES `quirofanos` (`id_quirofano`),
   ADD CONSTRAINT `fk_cir_sede` FOREIGN KEY (`sede_id`) REFERENCES `sedes` (`id_sede`);
 
@@ -5392,7 +6156,7 @@ ALTER TABLE `consentimientos`
 ALTER TABLE `consultas_medicas`
   ADD CONSTRAINT `fk_cm_at` FOREIGN KEY (`atencion_id`) REFERENCES `atenciones` (`id_atencion`),
   ADD CONSTRAINT `fk_cm_cl` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
-  ADD CONSTRAINT `fk_cm_md` FOREIGN KEY (`medico_id`) REFERENCES `medicos` (`id_medico`),
+  ADD CONSTRAINT `fk_cm_md` FOREIGN KEY (`profesional_id`) REFERENCES `profesionales_salud` (`id_profesional`),
   ADD CONSTRAINT `fk_cm_sd` FOREIGN KEY (`sede_id`) REFERENCES `sedes` (`id_sede`);
 
 --
@@ -5594,7 +6358,7 @@ ALTER TABLE `evaluaciones_nutricionales`
 ALTER TABLE `evoluciones_medicas`
   ADD CONSTRAINT `fk_ev_at` FOREIGN KEY (`atencion_id`) REFERENCES `atenciones` (`id_atencion`),
   ADD CONSTRAINT `fk_ev_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
-  ADD CONSTRAINT `fk_ev_med` FOREIGN KEY (`medico_id`) REFERENCES `medicos` (`id_medico`);
+  ADD CONSTRAINT `fk_ev_med` FOREIGN KEY (`profesional_id`) REFERENCES `profesionales_salud` (`id_profesional`);
 
 --
 -- Filtros para la tabla `examenes_laboratorio`
@@ -5659,7 +6423,7 @@ ALTER TABLE `hospitalizaciones`
 ALTER TABLE `imagen_ordenes`
   ADD CONSTRAINT `fk_io_at` FOREIGN KEY (`atencion_id`) REFERENCES `atenciones` (`id_atencion`),
   ADD CONSTRAINT `fk_io_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
-  ADD CONSTRAINT `fk_io_med` FOREIGN KEY (`medico_id`) REFERENCES `medicos` (`id_medico`),
+  ADD CONSTRAINT `fk_io_med` FOREIGN KEY (`profesional_id`) REFERENCES `profesionales_salud` (`id_profesional`),
   ADD CONSTRAINT `fk_io_sede` FOREIGN KEY (`sede_id`) REFERENCES `sedes` (`id_sede`);
 
 --
@@ -5676,7 +6440,7 @@ ALTER TABLE `imagen_orden_detalle`
 ALTER TABLE `imagen_resultados`
   ADD CONSTRAINT `fk_ir_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
   ADD CONSTRAINT `fk_ir_det` FOREIGN KEY (`detalle_id`) REFERENCES `imagen_orden_detalle` (`id_detalle`),
-  ADD CONSTRAINT `fk_ir_med` FOREIGN KEY (`informado_por`) REFERENCES `medicos` (`id_medico`);
+  ADD CONSTRAINT `fk_ir_med` FOREIGN KEY (`informado_por`) REFERENCES `profesionales_salud` (`id_profesional`);
 
 --
 -- Filtros para la tabla `integraciones`
@@ -5698,8 +6462,8 @@ ALTER TABLE `interconsultas`
   ADD CONSTRAINT `fk_inter_at` FOREIGN KEY (`atencion_id`) REFERENCES `atenciones` (`id_atencion`),
   ADD CONSTRAINT `fk_inter_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
   ADD CONSTRAINT `fk_inter_esp` FOREIGN KEY (`especialidad_solicitada_id`) REFERENCES `especialidades` (`id_especialidad`),
-  ADD CONSTRAINT `fk_inter_mr` FOREIGN KEY (`medico_responde_id`) REFERENCES `medicos` (`id_medico`),
-  ADD CONSTRAINT `fk_inter_ms` FOREIGN KEY (`medico_solicitante_id`) REFERENCES `medicos` (`id_medico`);
+  ADD CONSTRAINT `fk_inter_mr` FOREIGN KEY (`medico_responde_id`) REFERENCES `profesionales_salud` (`id_profesional`),
+  ADD CONSTRAINT `fk_inter_ms` FOREIGN KEY (`medico_solicitante_id`) REFERENCES `profesionales_salud` (`id_profesional`);
 
 --
 -- Filtros para la tabla `inventario_movimientos`
@@ -5726,7 +6490,7 @@ ALTER TABLE `laboratorio_muestras`
 ALTER TABLE `laboratorio_ordenes`
   ADD CONSTRAINT `fk_lo_at` FOREIGN KEY (`atencion_id`) REFERENCES `atenciones` (`id_atencion`),
   ADD CONSTRAINT `fk_lo_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
-  ADD CONSTRAINT `fk_lo_med` FOREIGN KEY (`medico_id`) REFERENCES `medicos` (`id_medico`),
+  ADD CONSTRAINT `fk_lo_med` FOREIGN KEY (`profesional_id`) REFERENCES `profesionales_salud` (`id_profesional`),
   ADD CONSTRAINT `fk_lo_sede` FOREIGN KEY (`sede_id`) REFERENCES `sedes` (`id_sede`);
 
 --
@@ -5775,21 +6539,6 @@ ALTER TABLE `mantenimientos_equipos`
   ADD CONSTRAINT `fk_meq_eq` FOREIGN KEY (`equipo_id`) REFERENCES `equipos_biomedicos` (`id_equipo`);
 
 --
--- Filtros para la tabla `medicos`
---
-ALTER TABLE `medicos`
-  ADD CONSTRAINT `fk_med_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
-  ADD CONSTRAINT `fk_med_emp` FOREIGN KEY (`empleado_id`) REFERENCES `empleados` (`id_empleado`);
-
---
--- Filtros para la tabla `medico_especialidad`
---
-ALTER TABLE `medico_especialidad`
-  ADD CONSTRAINT `fk_me_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
-  ADD CONSTRAINT `fk_me_esp` FOREIGN KEY (`especialidad_id`) REFERENCES `especialidades` (`id_especialidad`),
-  ADD CONSTRAINT `fk_me_med` FOREIGN KEY (`medico_id`) REFERENCES `medicos` (`id_medico`);
-
---
 -- Filtros para la tabla `notas_enfermeria`
 --
 ALTER TABLE `notas_enfermeria`
@@ -5804,6 +6553,40 @@ ALTER TABLE `notificaciones`
   ADD CONSTRAINT `fk_not_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
   ADD CONSTRAINT `fk_not_pac` FOREIGN KEY (`paciente_id`) REFERENCES `pacientes` (`id_paciente`),
   ADD CONSTRAINT `fk_not_usr` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id_usuario`);
+
+--
+-- Filtros para la tabla `odontogramas`
+--
+ALTER TABLE `odontogramas`
+  ADD CONSTRAINT `fk_odonto_at` FOREIGN KEY (`atencion_id`) REFERENCES `atenciones` (`id_atencion`),
+  ADD CONSTRAINT `fk_odonto_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
+  ADD CONSTRAINT `fk_odonto_paciente` FOREIGN KEY (`paciente_id`) REFERENCES `pacientes` (`id_paciente`),
+  ADD CONSTRAINT `fk_odonto_prof` FOREIGN KEY (`profesional_id`) REFERENCES `profesionales_salud` (`id_profesional`);
+
+--
+-- Filtros para la tabla `odontograma_piezas`
+--
+ALTER TABLE `odontograma_piezas`
+  ADD CONSTRAINT `fk_odp_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
+  ADD CONSTRAINT `fk_odp_cond` FOREIGN KEY (`condicion_general_id`) REFERENCES `odontologia_condiciones_catalogo` (`id_condicion`),
+  ADD CONSTRAINT `fk_odp_odonto` FOREIGN KEY (`odontograma_id`) REFERENCES `odontogramas` (`id_odontograma`) ON DELETE CASCADE;
+
+--
+-- Filtros para la tabla `odontograma_superficies`
+--
+ALTER TABLE `odontograma_superficies`
+  ADD CONSTRAINT `fk_ods_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
+  ADD CONSTRAINT `fk_ods_cond` FOREIGN KEY (`condicion_id`) REFERENCES `odontologia_condiciones_catalogo` (`id_condicion`),
+  ADD CONSTRAINT `fk_ods_pieza` FOREIGN KEY (`odontograma_pieza_id`) REFERENCES `odontograma_piezas` (`id_odontograma_pieza`) ON DELETE CASCADE;
+
+--
+-- Filtros para la tabla `odontologia_consultas`
+--
+ALTER TABLE `odontologia_consultas`
+  ADD CONSTRAINT `fk_odon_cons_at` FOREIGN KEY (`atencion_id`) REFERENCES `atenciones` (`id_atencion`),
+  ADD CONSTRAINT `fk_odon_cons_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
+  ADD CONSTRAINT `fk_odon_cons_prof` FOREIGN KEY (`profesional_id`) REFERENCES `profesionales_salud` (`id_profesional`),
+  ADD CONSTRAINT `fk_odon_cons_sede` FOREIGN KEY (`sede_id`) REFERENCES `sedes` (`id_sede`);
 
 --
 -- Filtros para la tabla `onboarding`
@@ -5833,7 +6616,7 @@ ALTER TABLE `ordenes_compra`
 ALTER TABLE `ordenes_medicas`
   ADD CONSTRAINT `fk_om_at` FOREIGN KEY (`atencion_id`) REFERENCES `atenciones` (`id_atencion`),
   ADD CONSTRAINT `fk_om_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
-  ADD CONSTRAINT `fk_om_med` FOREIGN KEY (`medico_id`) REFERENCES `medicos` (`id_medico`),
+  ADD CONSTRAINT `fk_om_med` FOREIGN KEY (`profesional_id`) REFERENCES `profesionales_salud` (`id_profesional`),
   ADD CONSTRAINT `fk_om_sede` FOREIGN KEY (`sede_id`) REFERENCES `sedes` (`id_sede`);
 
 --
@@ -5904,7 +6687,7 @@ ALTER TABLE `partos`
   ADD CONSTRAINT `fk_part_at` FOREIGN KEY (`atencion_id`) REFERENCES `atenciones` (`id_atencion`),
   ADD CONSTRAINT `fk_part_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
   ADD CONSTRAINT `fk_part_emb` FOREIGN KEY (`embarazo_id`) REFERENCES `embarazos` (`id_embarazo`),
-  ADD CONSTRAINT `fk_part_med` FOREIGN KEY (`medico_id`) REFERENCES `medicos` (`id_medico`);
+  ADD CONSTRAINT `fk_part_med` FOREIGN KEY (`profesional_id`) REFERENCES `profesionales_salud` (`id_profesional`);
 
 --
 -- Filtros para la tabla `patologia_estudios`
@@ -5926,7 +6709,7 @@ ALTER TABLE `patologia_muestras`
 ALTER TABLE `patologia_ordenes`
   ADD CONSTRAINT `fk_po_at` FOREIGN KEY (`atencion_id`) REFERENCES `atenciones` (`id_atencion`),
   ADD CONSTRAINT `fk_po_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
-  ADD CONSTRAINT `fk_po_med` FOREIGN KEY (`medico_id`) REFERENCES `medicos` (`id_medico`),
+  ADD CONSTRAINT `fk_po_med` FOREIGN KEY (`profesional_id`) REFERENCES `profesionales_salud` (`id_profesional`),
   ADD CONSTRAINT `fk_po_sede` FOREIGN KEY (`sede_id`) REFERENCES `sedes` (`id_sede`);
 
 --
@@ -5934,8 +6717,33 @@ ALTER TABLE `patologia_ordenes`
 --
 ALTER TABLE `patologia_resultados`
   ADD CONSTRAINT `fk_par_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
-  ADD CONSTRAINT `fk_par_med` FOREIGN KEY (`informado_por`) REFERENCES `medicos` (`id_medico`),
+  ADD CONSTRAINT `fk_par_med` FOREIGN KEY (`informado_por`) REFERENCES `profesionales_salud` (`id_profesional`),
   ADD CONSTRAINT `fk_par_muestra` FOREIGN KEY (`muestra_patologia_id`) REFERENCES `patologia_muestras` (`id_muestra_patologia`);
+
+--
+-- Filtros para la tabla `periodontogramas`
+--
+ALTER TABLE `periodontogramas`
+  ADD CONSTRAINT `fk_perio_at` FOREIGN KEY (`atencion_id`) REFERENCES `atenciones` (`id_atencion`),
+  ADD CONSTRAINT `fk_perio_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
+  ADD CONSTRAINT `fk_perio_paciente` FOREIGN KEY (`paciente_id`) REFERENCES `pacientes` (`id_paciente`),
+  ADD CONSTRAINT `fk_perio_prof` FOREIGN KEY (`profesional_id`) REFERENCES `profesionales_salud` (`id_profesional`);
+
+--
+-- Filtros para la tabla `periodontograma_mediciones`
+--
+ALTER TABLE `periodontograma_mediciones`
+  ADD CONSTRAINT `fk_pmed_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
+  ADD CONSTRAINT `fk_pmed_perio` FOREIGN KEY (`periodontograma_id`) REFERENCES `periodontogramas` (`id_periodontograma`) ON DELETE CASCADE;
+
+--
+-- Filtros para la tabla `planes_tratamiento_dental`
+--
+ALTER TABLE `planes_tratamiento_dental`
+  ADD CONSTRAINT `fk_pdt_at` FOREIGN KEY (`atencion_id`) REFERENCES `atenciones` (`id_atencion`),
+  ADD CONSTRAINT `fk_pdt_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
+  ADD CONSTRAINT `fk_pdt_paciente` FOREIGN KEY (`paciente_id`) REFERENCES `pacientes` (`id_paciente`),
+  ADD CONSTRAINT `fk_pdt_prof` FOREIGN KEY (`profesional_id`) REFERENCES `profesionales_salud` (`id_profesional`);
 
 --
 -- Filtros para la tabla `plan_modulos`
@@ -5943,6 +6751,14 @@ ALTER TABLE `patologia_resultados`
 ALTER TABLE `plan_modulos`
   ADD CONSTRAINT `fk_pm_mod` FOREIGN KEY (`id_modulo`) REFERENCES `modulos_saas` (`id_modulo`) ON DELETE CASCADE,
   ADD CONSTRAINT `fk_pm_plan` FOREIGN KEY (`id_plan`) REFERENCES `planes` (`id_plan`) ON DELETE CASCADE;
+
+--
+-- Filtros para la tabla `plan_tratamiento_dental_detalle`
+--
+ALTER TABLE `plan_tratamiento_dental_detalle`
+  ADD CONSTRAINT `fk_pdtd_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
+  ADD CONSTRAINT `fk_pdtd_plan` FOREIGN KEY (`plan_dental_id`) REFERENCES `planes_tratamiento_dental` (`id_plan_dental`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fk_pdtd_proc` FOREIGN KEY (`procedimiento_id`) REFERENCES `procedimientos` (`id_procedimiento`);
 
 --
 -- Filtros para la tabla `prescripciones_dieta`
@@ -5975,6 +6791,21 @@ ALTER TABLE `producto_lotes`
   ADD CONSTRAINT `fk_pl_prod` FOREIGN KEY (`producto_id`) REFERENCES `productos` (`id_producto`);
 
 --
+-- Filtros para la tabla `profesionales_salud`
+--
+ALTER TABLE `profesionales_salud`
+  ADD CONSTRAINT `fk_med_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
+  ADD CONSTRAINT `fk_med_emp` FOREIGN KEY (`empleado_id`) REFERENCES `empleados` (`id_empleado`);
+
+--
+-- Filtros para la tabla `profesional_especialidad`
+--
+ALTER TABLE `profesional_especialidad`
+  ADD CONSTRAINT `fk_me_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
+  ADD CONSTRAINT `fk_me_esp` FOREIGN KEY (`especialidad_id`) REFERENCES `especialidades` (`id_especialidad`),
+  ADD CONSTRAINT `fk_me_med` FOREIGN KEY (`profesional_id`) REFERENCES `profesionales_salud` (`id_profesional`);
+
+--
 -- Filtros para la tabla `programacion_enfermeria`
 --
 ALTER TABLE `programacion_enfermeria`
@@ -5991,7 +6822,7 @@ ALTER TABLE `programacion_medica`
   ADD CONSTRAINT `fk_prog_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
   ADD CONSTRAINT `fk_prog_cons` FOREIGN KEY (`consultorio_id`) REFERENCES `consultorios` (`id_consultorio`),
   ADD CONSTRAINT `fk_prog_esp` FOREIGN KEY (`especialidad_id`) REFERENCES `especialidades` (`id_especialidad`),
-  ADD CONSTRAINT `fk_prog_med` FOREIGN KEY (`medico_id`) REFERENCES `medicos` (`id_medico`),
+  ADD CONSTRAINT `fk_prog_med` FOREIGN KEY (`profesional_id`) REFERENCES `profesionales_salud` (`id_profesional`),
   ADD CONSTRAINT `fk_prog_sede` FOREIGN KEY (`sede_id`) REFERENCES `sedes` (`id_sede`),
   ADD CONSTRAINT `fk_prog_serv` FOREIGN KEY (`servicio_id`) REFERENCES `servicios` (`id_servicio`),
   ADD CONSTRAINT `fk_prog_turn` FOREIGN KEY (`turno_id`) REFERENCES `turnos` (`id_turno`);
@@ -6001,6 +6832,42 @@ ALTER TABLE `programacion_medica`
 --
 ALTER TABLE `proveedores`
   ADD CONSTRAINT `fk_prov_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`);
+
+--
+-- Filtros para la tabla `psicologia_consultas`
+--
+ALTER TABLE `psicologia_consultas`
+  ADD CONSTRAINT `fk_psico_at` FOREIGN KEY (`atencion_id`) REFERENCES `atenciones` (`id_atencion`),
+  ADD CONSTRAINT `fk_psico_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
+  ADD CONSTRAINT `fk_psico_prof` FOREIGN KEY (`profesional_id`) REFERENCES `profesionales_salud` (`id_profesional`),
+  ADD CONSTRAINT `fk_psico_sede` FOREIGN KEY (`sede_id`) REFERENCES `sedes` (`id_sede`);
+
+--
+-- Filtros para la tabla `psicologia_planes_intervencion`
+--
+ALTER TABLE `psicologia_planes_intervencion`
+  ADD CONSTRAINT `fk_ppi_at` FOREIGN KEY (`atencion_origen_id`) REFERENCES `atenciones` (`id_atencion`),
+  ADD CONSTRAINT `fk_ppi_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
+  ADD CONSTRAINT `fk_ppi_pac` FOREIGN KEY (`paciente_id`) REFERENCES `pacientes` (`id_paciente`),
+  ADD CONSTRAINT `fk_ppi_prof` FOREIGN KEY (`profesional_id`) REFERENCES `profesionales_salud` (`id_profesional`);
+
+--
+-- Filtros para la tabla `psicologia_sesiones`
+--
+ALTER TABLE `psicologia_sesiones`
+  ADD CONSTRAINT `fk_pss_at` FOREIGN KEY (`atencion_id`) REFERENCES `atenciones` (`id_atencion`),
+  ADD CONSTRAINT `fk_pss_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
+  ADD CONSTRAINT `fk_pss_plan` FOREIGN KEY (`plan_intervencion_id`) REFERENCES `psicologia_planes_intervencion` (`id_plan_intervencion`),
+  ADD CONSTRAINT `fk_pss_prof` FOREIGN KEY (`profesional_id`) REFERENCES `profesionales_salud` (`id_profesional`);
+
+--
+-- Filtros para la tabla `psiquiatria_consultas`
+--
+ALTER TABLE `psiquiatria_consultas`
+  ADD CONSTRAINT `fk_psiq_at` FOREIGN KEY (`atencion_id`) REFERENCES `atenciones` (`id_atencion`),
+  ADD CONSTRAINT `fk_psiq_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
+  ADD CONSTRAINT `fk_psiq_prof` FOREIGN KEY (`profesional_id`) REFERENCES `profesionales_salud` (`id_profesional`),
+  ADD CONSTRAINT `fk_psiq_sede` FOREIGN KEY (`sede_id`) REFERENCES `sedes` (`id_sede`);
 
 --
 -- Filtros para la tabla `quirofanos`
@@ -6015,7 +6882,7 @@ ALTER TABLE `quirofanos`
 ALTER TABLE `recetas`
   ADD CONSTRAINT `fk_rec_at` FOREIGN KEY (`atencion_id`) REFERENCES `atenciones` (`id_atencion`),
   ADD CONSTRAINT `fk_rec_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
-  ADD CONSTRAINT `fk_rec_med` FOREIGN KEY (`medico_id`) REFERENCES `medicos` (`id_medico`),
+  ADD CONSTRAINT `fk_rec_med` FOREIGN KEY (`profesional_id`) REFERENCES `profesionales_salud` (`id_profesional`),
   ADD CONSTRAINT `fk_rec_pac` FOREIGN KEY (`paciente_id`) REFERENCES `pacientes` (`id_paciente`),
   ADD CONSTRAINT `fk_rec_sede` FOREIGN KEY (`sede_id`) REFERENCES `sedes` (`id_sede`);
 
@@ -6063,6 +6930,24 @@ ALTER TABLE `rol_permiso`
   ADD CONSTRAINT `fk_rp_rol` FOREIGN KEY (`rol_id`) REFERENCES `roles` (`id_rol`) ON DELETE CASCADE;
 
 --
+-- Filtros para la tabla `salud_mental_aplicaciones`
+--
+ALTER TABLE `salud_mental_aplicaciones`
+  ADD CONSTRAINT `fk_sma_at` FOREIGN KEY (`atencion_id`) REFERENCES `atenciones` (`id_atencion`),
+  ADD CONSTRAINT `fk_sma_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
+  ADD CONSTRAINT `fk_sma_instr` FOREIGN KEY (`instrumento_id`) REFERENCES `salud_mental_instrumentos` (`id_instrumento`),
+  ADD CONSTRAINT `fk_sma_pac` FOREIGN KEY (`paciente_id`) REFERENCES `pacientes` (`id_paciente`),
+  ADD CONSTRAINT `fk_sma_prof` FOREIGN KEY (`profesional_id`) REFERENCES `profesionales_salud` (`id_profesional`);
+
+--
+-- Filtros para la tabla `salud_mental_examen_mental`
+--
+ALTER TABLE `salud_mental_examen_mental`
+  ADD CONSTRAINT `fk_sem_at` FOREIGN KEY (`atencion_id`) REFERENCES `atenciones` (`id_atencion`),
+  ADD CONSTRAINT `fk_sem_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
+  ADD CONSTRAINT `fk_sem_prof` FOREIGN KEY (`profesional_id`) REFERENCES `profesionales_salud` (`id_profesional`);
+
+--
 -- Filtros para la tabla `sedes`
 --
 ALTER TABLE `sedes`
@@ -6098,7 +6983,7 @@ ALTER TABLE `signos_vitales`
 ALTER TABLE `solicitudes_transfusion`
   ADD CONSTRAINT `fk_st_at` FOREIGN KEY (`atencion_id`) REFERENCES `atenciones` (`id_atencion`),
   ADD CONSTRAINT `fk_st_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
-  ADD CONSTRAINT `fk_st_med` FOREIGN KEY (`medico_id`) REFERENCES `medicos` (`id_medico`),
+  ADD CONSTRAINT `fk_st_med` FOREIGN KEY (`profesional_id`) REFERENCES `profesionales_salud` (`id_profesional`),
   ADD CONSTRAINT `fk_st_sede` FOREIGN KEY (`sede_id`) REFERENCES `sedes` (`id_sede`);
 
 --
@@ -6162,6 +7047,16 @@ ALTER TABLE `transfusiones`
   ADD CONSTRAINT `fk_tr_emp` FOREIGN KEY (`administrado_por`) REFERENCES `empleados` (`id_empleado`),
   ADD CONSTRAINT `fk_tr_hemo` FOREIGN KEY (`hemocomponente_id`) REFERENCES `hemocomponentes` (`id_hemocomponente`),
   ADD CONSTRAINT `fk_tr_sol` FOREIGN KEY (`solicitud_id`) REFERENCES `solicitudes_transfusion` (`id_solicitud`);
+
+--
+-- Filtros para la tabla `tratamiento_dental_sesiones`
+--
+ALTER TABLE `tratamiento_dental_sesiones`
+  ADD CONSTRAINT `fk_tds_at` FOREIGN KEY (`atencion_id`) REFERENCES `atenciones` (`id_atencion`),
+  ADD CONSTRAINT `fk_tds_clinica` FOREIGN KEY (`clinica_id`) REFERENCES `clinicas` (`id_clinica`),
+  ADD CONSTRAINT `fk_tds_det` FOREIGN KEY (`detalle_plan_dental_id`) REFERENCES `plan_tratamiento_dental_detalle` (`id_detalle_plan_dental`),
+  ADD CONSTRAINT `fk_tds_plan` FOREIGN KEY (`plan_dental_id`) REFERENCES `planes_tratamiento_dental` (`id_plan_dental`),
+  ADD CONSTRAINT `fk_tds_prof` FOREIGN KEY (`profesional_id`) REFERENCES `profesionales_salud` (`id_profesional`);
 
 --
 -- Filtros para la tabla `triaje_emergencia`

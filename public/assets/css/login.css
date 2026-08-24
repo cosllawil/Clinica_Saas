@@ -11,6 +11,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     padding: 24px 20px 18px;
     box-sizing: border-box
 }
@@ -29,6 +30,13 @@
     justify-content: center;
     gap: 15px
 }
+
+.login-logo {
+    max-width: 220px;
+    width: 100%;
+    height: auto;
+}
+
 
 .brand-mark {
     width: 70px;
@@ -197,13 +205,34 @@ form label {
     background: #115295;
     color: #fff;
     font: 600 16px Inter;
-    cursor: pointer
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
 }
 
 .submit span {
     font-size: 27px;
     vertical-align: -3px;
-    margin-right: 10px
+    margin-right: 10px;
+    transition: transform .2s ease;
+}
+
+.submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,.18);
+    filter: brightness(1.05);
+}
+
+.submit:hover span {
+    transform: translateX(6px);
+}
+
+.submit:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 8px rgba(0,0,0,.14);
 }
 
 .security {
@@ -248,7 +277,7 @@ footer {
     font-size: 14px;
     font-weight: 600;
     flex-wrap: wrap;
-    margin-top: 25px
+    margin-top: 0;
 }
 
 footer b {
@@ -261,7 +290,7 @@ footer small {
     text-align: center;
     font-size: 13px;
     font-weight: 400;
-    margin-top: 7px
+    margin-top: 7px;
 }
 
 footer small a {
@@ -272,11 +301,16 @@ footer small a {
 
 @media(max-width:600px) {
     .login-shell {
-        padding: 25px 14px
+        padding: 40px 15px 20px;
     }
 
     .login-card {
-        padding: 45px 25px 35px
+        padding: 30px 20px 25px;
+        width: 100%;
+    }
+
+    .login-logo {
+        max-width: 180px;
     }
 
     .brand-name {
@@ -288,28 +322,34 @@ footer small a {
     }
 
     .intro {
-        margin: 40px 0 32px
+        margin: 20px 0 25px
     }
 
     .intro h1 {
-        font-size: 30px
+        font-size: 26px
     }
 
     .intro p {
-        font-size: 16px
+        font-size: 14px
     }
 
     .input-wrap {
-        height: 64px
+        height: 55px;
+        margin-bottom: 18px;
     }
 
     .form-options {
-        font-size: 14px
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+        margin-bottom: 22px;
     }
 
     .security {
         gap: 13px;
-        padding: 18px
+        padding: 15px;
+        flex-direction: column;
+        text-align: center;
     }
 
     .security strong {
@@ -321,7 +361,13 @@ footer small a {
     }
 
     footer {
-        font-size: 15px;
-        gap: 14px
+        font-size: 13px;
+        gap: 10px;
+        flex-direction: column;
+        margin-top: 20px;
+    }
+
+    footer b {
+        display: none;
     }
 }

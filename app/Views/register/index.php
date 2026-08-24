@@ -16,11 +16,11 @@ $complete = $view['complete'];
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>CliniSaaS | Sistema Clínico</title>
     <link rel="icon" href="/Clinica_Saas/public/assets/img/favicon.png">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/login.css?v=3">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/login.css?v=4">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/icons.css?v=3">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/particles.css?v=3">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/register-wizard.css?v=9">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/auth-form.css?v=6">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/auth-form.css?v=7">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/register-layout-fix.css?v=1">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/page-loader.css">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/ruc-lookup.css?v=2">
@@ -52,11 +52,34 @@ $complete = $view['complete'];
                 <?php endforeach; ?>
             </nav>
             <?php if ($complete): ?>
-                <div class="success-state">
-                    <div class="success-icon">✓</div>
-                    <h1>¡Tu clínica ha sido creada!</h1>
-                    <p>Tu prueba gratuita de 15 días está activa.</p>
-                    <a class="wizard-button" href="/Clinica_Saas/">Ir al inicio de sesión</a>
+                <div class="success-state" style="padding: 0; margin-top: -15px;">
+                    <?php
+                    $endDate = new \DateTime();
+                    $endDate->modify('+15 days');
+                    $months = ['January' => 'enero', 'February' => 'febrero', 'March' => 'marzo', 'April' => 'abril', 'May' => 'mayo', 'June' => 'junio', 'July' => 'julio', 'August' => 'agosto', 'September' => 'septiembre', 'October' => 'octubre', 'November' => 'noviembre', 'December' => 'diciembre'];
+                    $monthStr = $months[$endDate->format('F')] ?? 'junio';
+                    $formattedDate = $endDate->format('d') . ' de ' . $monthStr . ' de ' . $endDate->format('Y');
+                    ?>
+                    <h1 class="mb-1 font-semibold text-gray-800 text-title-xm dark:text-white/90 sm:text-title-md">¡Tu clínica ha sido creada <span style="color: #145a9e;">con éxito!</span></h1>
+                    <p>Tu prueba gratuita de <span style="color: #0d9488; font-weight: 600;">15 días</span> ya está activa.</p>
+
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 16px; background-color: #f0fdfa; border: 1px solid #ccfbf1; border-radius: 12px; padding: 16px 24px; max-width: 480px; margin: 25px auto 15px auto;">
+                        <div style="flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; background-color: #ccfbf1; border-radius: 50%; color: #0d9488;">
+                            <svg style="width: 24px; height: 24px;" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <div style="text-align: left; color: #63748e; font-size: 14px; line-height: 1.4;">
+                            <p style="margin: 0; padding: 0; color: inherit; font-size: inherit;">Tu prueba finalizará el <strong style="color: #0d9488; font-weight: 600;"><?= $formattedDate ?>.</strong></p>
+                            <p style="margin: 0; padding: 0; font-size: 13px; color: inherit;">Te avisaremos antes de que termine.</p>
+                        </div>
+                    </div>
+
+                    <div class="auth-form" style="overflow: visible !important; padding-bottom: 10px;">
+                        <button class="submit" type="button" onclick="window.location.href='/Clinica_Saas/'" style="width: 100%;">
+                            Ingresar al Portal <span style="position: relative; top: -1px;">→</span>
+                        </button>
+                    </div>
                 </div>
             <?php else: ?>
                 <h1 class="mb-1 font-semibold text-gray-800 text-title-xm dark:text-white/90 sm:text-title-md"><?= ['Crear cuenta', 'Verifica tu correo electrónico', 'Registrar clínica', 'Activar Trial'][$step - 1] ?></h1>
