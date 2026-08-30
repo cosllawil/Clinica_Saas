@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/png" href="/Clinica_Saas/public/assets/img/favicon.png">
     <title>CliniSaaS | Sistema Clínico</title>
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/login.css?v=8">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/login.css?v=48">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/icons.css?v=3">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/login-icon-match.css?v=1">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/security-card.css?v=8">
@@ -20,7 +20,7 @@
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/register-prompt.css">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/page-loader.css">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/validation-modal.css?v=1">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/app.css?v=2.0">
 </head>
 
 <body>
@@ -42,8 +42,20 @@
             <div class="intro">
                 <p class="login-subtitle">Ingrese sus credenciales para acceder al Portal.</p>
             </div>
-            <form class="auth-form" autocomplete="off" novalidate data-visual-only>
-                <label for="username">Usuario</label>
+            <form class="auth-form" action="/Clinica_Saas/login" method="post" autocomplete="off" novalidate>
+                <?php if (!empty($error)): ?>
+                    <script>
+                        document.addEventListener('DOMContentLoaded', () => {
+                            const validationModal = document.querySelector('#validation-modal');
+                            const validationModalMessage = document.querySelector('#validation-modal-message');
+                            if (validationModal && validationModalMessage) {
+                                validationModalMessage.innerHTML = '<?= addslashes(htmlspecialchars($error, ENT_QUOTES, "UTF-8")) ?>';
+                                validationModal.classList.add('is-visible');
+                            }
+                        });
+                    </script>
+                <?php endif; ?>
+                <label for="username">Correo electrónico</label>
                 <div class="input-wrap">
                     <span class="input-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24" focusable="false">
@@ -51,7 +63,7 @@
                             <path d="M4.5 20c.7-3.4 3.1-5.2 7.5-5.2s6.8 1.8 7.5 5.2"></path>
                         </svg>
                     </span>
-                    <input id="username" name="username" type="text" autocomplete="off" placeholder="Ingresa tu usuario" required>
+                    <input id="username" name="username" type="text" autocomplete="off" placeholder="Ingresa tu correo electrónico" required>
                 </div>
                 <label for="password">Contraseña</label>
                 <div class="input-wrap">
@@ -75,7 +87,7 @@
                         <input type="checkbox" name="remember">
                         <span>Recordarme</span>
                     </label>
-                    <a href="#">¿Olvidaste tu contraseña?</a>
+                    <a href="/Clinica_Saas/forgot-password">¿Olvidaste tu contraseña?</a>
                 </div>
                 <button class="submit" type="submit">
                     Ingresar al Portal <span>→</span>
@@ -109,9 +121,58 @@
             </div>
         </div>
     </div>
-    <script src="/Clinica_Saas/public/assets/js/login.js?v=2"></script>
+    
+    <div id="login-loader" class="login-loader" style="display: none;">
+        <div class="loader-card">
+            <div class="loader-icon-container">
+                <svg class="spinner-svg" viewBox="0 0 100 100">
+                    <circle class="spinner-outer-ring" cx="50" cy="50" r="49" fill="none"></circle>
+                    <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255, 255, 255, 0.15)" stroke-width="4"></circle>
+                    <circle cx="50" cy="50" r="46" fill="none" stroke="#3b82f6" stroke-width="4" stroke-dasharray="0 289" stroke-linecap="round" class="spinner-path"></circle>
+                    
+                </svg>
+                <div class="shield-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" style="width: 32px; height: 32px; margin-top: 3px; fill: none !important; stroke: currentColor;" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                </div>
+            </div>
+            <h2 id="loader-title">Acceso al sistema</h2>
+            <p id="loader-text">Por favor, espera un momento...</p>
+            
+            <div class="progress-wrapper">
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-bar">
+                        <div class="progress-glow"></div>
+                    </div>
+                </div>
+                <div class="progress-percentage" id="progress-text">0%</div>
+            </div>
+
+            <div class="status-section" id="status-section">
+                <div class="status-content">
+                    <div class="status-icon-success">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                    <div class="status-text-wrapper">
+                        <h4>Acceso correcto</h4>
+                        <p>Redirigiendo al sistema...</p>
+                    </div>
+                    <div class="status-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/Clinica_Saas/public/assets/js/login.js?v=13"></script>
     <script src="/Clinica_Saas/public/assets/js/particles.js"></script>
     <script src="/Clinica_Saas/public/assets/js/page-loader.js"></script>
 </body>
 
 </html>
+

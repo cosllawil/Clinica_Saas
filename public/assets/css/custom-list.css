@@ -1,0 +1,18 @@
+.custom-list li {
+    position: relative;
+    list-style: none;
+    margin-bottom: 8px;
+}
+.custom-list li:last-child {
+    margin-bottom: 0;
+}
+.custom-list li::before {
+    content: '•';
+    color: #e11d48;
+    position: absolute;
+    left: -14px;
+    font-weight: bold;
+    font-size: 16px;
+    line-height: 14px;
+    top: 1px;
+}

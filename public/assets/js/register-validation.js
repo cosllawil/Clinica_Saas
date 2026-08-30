@@ -56,6 +56,13 @@
                 showError('Por favor, ingresa un teléfono de 9 dígitos.', 'telefono');
                 return;
             }
+            
+            const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z\d@$!%*?&]{8,}$/;
+            if (!passwordRegex.test(value('password'))) {
+                showError('La contraseña debe tener al menos 8 caracteres, una mayúscula, una minúscula y un número.', 'password');
+                return;
+            }
+            
             if (value('password') !== value('password_confirmation')) {
                 showError('Las contraseñas no coinciden.', 'password_confirmation');
                 return;

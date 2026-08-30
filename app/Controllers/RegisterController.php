@@ -28,20 +28,76 @@ final class RegisterController
         if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             $postedStep = (int) ($request['step'] ?? 1);
             if ($postedStep === 2 && ($request['action'] ?? '') === 'resend_code') {
-                $session['register_verification_code'] = (string) random_int(100000, 999999);
+                $code = (string) random_int(100000, 999999);
+                $session['register_verification_code'] = $code;
                 $session['register_code_sent_at'] = time();
                 $session['register_resend_notice'] = true;
+                
+                require_once __DIR__ . '/../Services/MailService.php';
+                $mailService = new MailService();
+                $mailService->sendVerificationCode($session['register_data']['email'] ?? '', $code);
+
                 header('Location: /Clinica_Saas/register');
                 exit;
             }
 
             $data = array_merge($data, $request);
-            unset($data['_csrf'], $data['step']);
+            unset($data['_csrf'], $data['step'], $data['action']);
             $session['register_data'] = $data;
-            $session['register_step'] = min(4, $postedStep + 1);
-            if ($postedStep === 4) $session['register_complete'] = true;
-            header('Location: /Clinica_Saas/register');
-            exit;
+
+            if ($postedStep === 1) {
+                $password = $request['password'] ?? '';
+                $passwordConfirmation = $request['password_confirmation'] ?? '';
+
+                if (strlen($password) < 8 || !preg_match('/[A-Z]/', $password) || !preg_match('/[a-z]/', $password) || !preg_match('/[0-9]/', $password)) {
+                    $errors[] = "La contraseña debe tener al menos 8 caracteres, una mayúscula, una minúscula y un número.";
+                    $session['register_step'] = 1;
+                } elseif ($password !== $passwordConfirmation) {
+                    $errors[] = "Las contraseñas no coinciden.";
+                    $session['register_step'] = 1;
+                } else {
+                    $code = (string) random_int(100000, 999999);
+                    $session['register_verification_code'] = $code;
+                    $session['register_code_sent_at'] = time();
+                    
+                    require_once __DIR__ . '/../Services/MailService.php';
+                    $mailService = new MailService();
+                    $mailService->sendVerificationCode($data['email'], $code);
+                    
+                    $session['register_step'] = 2;
+                    header('Location: /Clinica_Saas/register');
+                    exit;
+                }
+            } elseif ($postedStep === 2) {
+                $inputCode = $request['verification_code'] ?? '';
+                $savedCode = $session['register_verification_code'] ?? null;
+                
+                if (!$savedCode || $inputCode !== $savedCode) {
+                    $errors[] = "El código de verificación ingresado es incorrecto.";
+                    $session['register_step'] = 2;
+                } else {
+                    $session['register_step'] = 3;
+                    header('Location: /Clinica_Saas/register');
+                    exit;
+                }
+            } elseif ($postedStep === 3) {
+                require_once __DIR__ . '/../Services/RegisterService.php';
+                try {
+                    $service = new RegisterService();
+                    $service->registerTenant($data);
+                    
+                    $session['register_step'] = 4;
+                    $session['register_complete'] = true;
+                    header('Location: /Clinica_Saas/register');
+                    exit;
+                } catch (Exception $e) {
+                    $errors[] = $e->getMessage();
+                }
+            } elseif ($postedStep === 4) {
+                unset($session['register_data'], $session['register_step'], $session['register_complete'], $session['register_verification_code'], $session['register_code_sent_at']);
+                header('Location: /Clinica_Saas/');
+                exit;
+            }
         }
 
         return [

@@ -19,14 +19,14 @@ $complete = $view['complete'];
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/login.css?v=4">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/icons.css?v=3">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/particles.css?v=3">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/register-wizard.css?v=9">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/register-wizard.css?v=11">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/auth-form.css?v=7">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/register-layout-fix.css?v=1">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/page-loader.css">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/ruc-lookup.css?v=2">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/validation-modal.css?v=1">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/autofill-fix.css?v=1">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/app.css?v=2.0">
     <script defer src="/Clinica_Saas/public/assets/js/register-wizard.js?v=213"></script>
 </head>
 
@@ -85,7 +85,16 @@ $complete = $view['complete'];
                 <h1 class="mb-1 font-semibold text-gray-800 text-title-xm dark:text-white/90 sm:text-title-md"><?= ['Crear cuenta', 'Verifica tu correo electrónico', 'Registrar clínica', 'Activar Trial'][$step - 1] ?></h1>
                 <p class="wizard-subtitle"><?= $step === 2 ? 'Hemos enviado un código de verificación de 6 dígitos a <strong>' . htmlspecialchars($data['email'] ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</strong>' : ['Comienza a gestionar tu clínica.', '', 'Completa los datos generales de tu clínica.', 'Confirma tu prueba gratuita de 15 días'][$step - 1] ?></p>
                 <?php if ($errors): ?>
-                    <div class="alert">Revisa los datos ingresados para continuar.</div>
+                    <script>
+                        document.addEventListener('DOMContentLoaded', () => {
+                            const validationModal = document.querySelector('#validation-modal');
+                            const validationModalMessage = document.querySelector('#validation-modal-message');
+                            if (validationModal && validationModalMessage) {
+                                validationModalMessage.innerHTML = '<?= addslashes(htmlspecialchars(implode("<br>", $errors), ENT_QUOTES, "UTF-8")) ?>';
+                                validationModal.classList.add('is-visible');
+                            }
+                        });
+                    </script>
                 <?php endif; ?>
 
                 <form class="auth-form step-<?= $step ?>" method="post" autocomplete="off" data-register-form>

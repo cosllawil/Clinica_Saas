@@ -1,0 +1,107 @@
+/* Estilos para integrar Select2 con nuestro diseño de input */
+.setup-wizard-layout .select2-container--default .select2-selection--single {
+    background-color: transparent !important;
+    border: none !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    outline: none !important;
+}
+
+.setup-wizard-layout .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #243b5e !important;
+    font-size: 14px !important;
+    font-family: inherit !important;
+    padding-left: 0 !important;
+    line-height: normal !important;
+}
+
+.setup-wizard-layout .select2-container--default .select2-selection--single .select2-selection__arrow {
+    display: none !important; /* Ocultamos la flecha de select2 porque usamos lucide-chevron-down */
+}
+
+.setup-wizard-layout .select2-container {
+    width: 100% !important;
+}
+
+.setup-wizard-layout .select2-search__field {
+    font-family: inherit !important;
+    font-size: 14px !important;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Efectos de botones idénticos a los del Login */
+.btn-submit, .btn-back {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease !important;
+}
+.btn-submit span, .btn-back i {
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.btn-submit:not(:disabled):hover, .btn-back:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.18);
+    filter: brightness(1.05);
+}
+
+.btn-submit:not(:disabled):hover span {
+    transform: translateX(6px);
+}
+
+.btn-back:not(:disabled):hover i {
+    transform: translateX(-6px);
+}
+
+.btn-submit:not(:disabled):active, .btn-back:not(:disabled):active {
+    transform: translateY(0);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.14);
+}
+
+/* Estilos para el menú desplegable y hover (Igual al de perfil.php) */
+.setup-wizard-layout .select2-dropdown {
+    border: 1.5px solid #d7e0eb !important;
+    border-radius: 8px !important;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+    overflow: hidden;
+}
+.setup-wizard-layout .select2-search--dropdown {
+    padding: 10px !important;
+}
+.setup-wizard-layout .select2-search__field {
+    border: 1.5px solid #d7e0eb !important;
+    border-radius: 6px !important;
+    padding: 8px 12px !important;
+    font-size: 14px !important;
+    color: #243b5e !important;
+    outline: none !important;
+    transition: all 0.2s;
+}
+.setup-wizard-layout .select2-search__field:focus {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2) !important;
+}
+.setup-wizard-layout .select2-results__option {
+    padding: 10px 12px !important;
+    font-size: 14px !important;
+    color: #475569 !important;
+}
+.setup-wizard-layout .select2-results__option--highlighted[aria-selected] {
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+}
+.setup-wizard-layout .select2-results__option[aria-selected="true"] {
+    background-color: #eff6ff !important;
+    color: #1d4ed8 !important;
+    font-weight: 500 !important;
+}

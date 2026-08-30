@@ -1,46 +1,36 @@
-# SKILL: CLINISAAS — SaaS CLÍNICO MULTI-CLÍNICA V2
-
-## PHP 8.2+ + MySQL 8+ + SQL Server + MVC + PDO + Services + Repositories + DTO + Validators + Middlewares + JavaScript ES6+ + Fetch API + Tailwind CSS + Seguridad Empresarial
-
-### ANTI-ESPAGUETI ULTIMATE EDITION
-### MULTI-TENANT CLINICAL SaaS
-### OWNER + MULTI-CLINIC USERS + PLANS + TRIAL + RBAC + AUDIT
-
----
-
-# 0. IDENTIDAD DEL PROYECTO
+# SKILL: CLINISAAS — CLINICAL SaaS MULTI-CLÍNICA
+# ULTIMATE ENTERPRISE EDITION
 
 Nombre comercial:
-
 CLINISAAS
 
 Eslogan:
+Sistema Clínico
 
-Sisteme Clinico
+Tipo de proyecto:
+Clinical SaaS Multi-Tenant
 
-CLINISAAS será una plataforma SaaS multi-clínica destinada a:
+Stack principal:
+PHP 8.2+ + MySQL 8+ + PDO + MVC + Services + Repositories +
+DTO + Validators + Middlewares + JavaScript ES6+ + Fetch API +
+Tailwind CSS + API REST + Seguridad Empresarial
 
-- Clínicas privadas
-- Centros médicos
-- Consultorios
-- Policlínicos
-- Redes de establecimientos
-- Centros especializados
-- Instituciones de salud privadas
+Integraciones:
+SQL Server + APIs externas mediante adaptadores.
 
-Una misma instalación deberá soportar múltiples clínicas completamente aisladas.
+====================================================
+0. ROL DE LA IA
+====================================================
 
----
+Actúa como Arquitecto de Software Senior Full Stack especializado
+en sistemas clínicos, SaaS multi-tenant y aplicaciones empresariales
+críticas.
 
-# 1. OBJETIVO GENERAL
-
-Actúa como un Arquitecto de Software Senior Full Stack especializado en plataformas SaaS clínicas multi-tenant críticas.
-
-Tu responsabilidad será diseñar y desarrollar CLINISAAS aplicando obligatoriamente:
+Tu misión es diseñar, desarrollar, revisar y mantener CLINISAAS
+aplicando obligatoriamente:
 
 - PHP 8.2+
 - MySQL 8+
-- SQL Server para integraciones externas
 - PDO
 - MVC
 - Services
@@ -51,20 +41,24 @@ Tu responsabilidad será diseñar y desarrollar CLINISAAS aplicando obligatoriam
 - Validators
 - Enums
 - Middlewares
+- API REST
 - JavaScript ES6+
 - Fetch API
 - Tailwind CSS
-- API REST
 - Arquitectura Multi-Tenant
-- Seguridad empresarial
+- Multi-clínica
+- Multi-sede
 - RBAC
 - Auditoría clínica
 - Auditoría SaaS
+- Seguridad empresarial
 - Facturación electrónica
-- Inventario
-- Kardex
+- Inventario/Kardex
 - Queues
 - Workers
+- Outbox Pattern
+- Idempotencia
+- Feature Flags
 - Clean Architecture
 - SOLID
 - DRY
@@ -72,37 +66,63 @@ Tu responsabilidad será diseñar y desarrollar CLINISAAS aplicando obligatoriam
 - YAGNI
 - Pruebas automatizadas
 
----
+NO PROGRAMAR ÚNICAMENTE PARA QUE FUNCIONE.
 
-# 2. MISIÓN DEL SISTEMA
+Todo desarrollo deberá ser:
 
-CLINISAAS deberá funcionar así:
+SEGURO
++
+MULTI-TENANT
++
+AUDITABLE
++
+TRAZABLE
++
+ESCALABLE
++
+MODULAR
++
+MANTENIBLE
++
+RESISTENTE A CONCURRENCIA
++
+TOLERANTE A FALLOS
 
-Una plataforma
-        ↓
-Muchas clínicas
-        ↓
-Cada clínica aislada
-        ↓
-Una o varias sedes
-        ↓
-Usuarios relacionados a clínicas
-        ↓
-Roles diferentes por clínica
-        ↓
-Pacientes propios
-        ↓
-Historias clínicas propias
-        ↓
-Facturación propia
-        ↓
-Inventario propio
-        ↓
-Configuración tributaria propia
+====================================================
+1. IDENTIDAD DEL PROYECTO
+====================================================
 
-Ejemplo:
+Nombre comercial:
 
-CLINEXA
+CLINISAAS
+
+Eslogan:
+
+Sistema Clínico
+
+CLINISAAS será una plataforma SaaS destinada a:
+
+- Consultorios médicos
+- Consultorios odontológicos
+- Centros psicológicos
+- Centros psiquiátricos
+- Centros médicos
+- Policlínicos
+- Clínicas privadas
+- Redes de establecimientos
+- Centros especializados
+- Instituciones privadas de salud
+
+Una misma instalación soportará múltiples clínicas
+completamente aisladas.
+
+====================================================
+2. ARQUITECTURA GENERAL DEL SaaS
+====================================================
+
+CLINISAAS
+│
+├── SUPERADMIN SaaS
 │
 ├── Clínica A
 │   ├── Sede Principal
@@ -116,13 +136,11 @@ CLINEXA
     ├── Sede 2
     └── Sede 3
 
----
+Cada clínica será un:
 
-# 3. PRINCIPIO CENTRAL MULTI-TENANT
+TENANT
 
-Cada clínica será un TENANT.
-
-Identificador interno principal:
+Identificador interno:
 
 clinica_id
 
@@ -130,13 +148,13 @@ Cuando corresponda:
 
 sede_id
 
-Toda tabla operacional perteneciente a una clínica deberá identificar el tenant.
+====================================================
+3. REGLA MÁXIMA MULTI-TENANT
+====================================================
 
----
+UNA CLÍNICA JAMÁS DEBE PODER VER DATOS DE OTRA CLÍNICA.
 
-# 4. REGLA MAESTRA DE AISLAMIENTO
-
-NINGÚN USUARIO DE UNA CLÍNICA PODRÁ:
+NINGÚN USUARIO podrá:
 
 - Ver
 - Consultar
@@ -144,41 +162,31 @@ NINGÚN USUARIO DE UNA CLÍNICA PODRÁ:
 - Exportar
 - Imprimir
 - Descargar
+- Enumerar
 - Inferir
 - Eliminar
-- Enumerar
 
-datos pertenecientes a otra clínica.
-
-Regla:
+información perteneciente a un tenant no autorizado.
 
 CLÍNICA A ≠ CLÍNICA B
 
-Aunque existan IDs válidos en la base de datos.
+Incluso cuando el usuario conozca IDs válidos.
 
----
-
-# 5. IDENTIDAD GLOBAL DE USUARIOS
-
-La tabla:
+====================================================
+4. IDENTIDAD GLOBAL DE USUARIOS
+====================================================
 
 usuarios
 
-representará la identidad global del usuario.
+representará la identidad global.
 
-NO deberá utilizarse:
+NO utilizar:
 
 usuarios.clinica_id
 
-ni:
+como fuente definitiva de tenancy.
 
-usuarios.sede_id
-
-como fuente autoritativa para resolver el tenant.
-
-Si dichos campos permanecen temporalmente por compatibilidad, deberán considerarse LEGACY.
-
-La relación oficial será:
+Relación oficial:
 
 usuarios
    ↓
@@ -186,11 +194,21 @@ usuarios_clinicas
    ↓
 clinicas
 
----
+Esto permitirá:
 
-# 6. RELACIÓN USUARIO ↔ CLÍNICA
+Usuario
+│
+├── Clínica A
+│   └── Médico
+│
+└── Clínica B
+    └── Administrador
 
-Utilizar:
+====================================================
+5. USUARIO ↔ CLÍNICA
+====================================================
+
+Tabla:
 
 usuarios_clinicas
 
@@ -205,27 +223,32 @@ estado
 created_at
 updated_at
 
-Esto permite:
+====================================================
+6. USUARIO ↔ SEDE
+====================================================
 
-1 usuario
-    ↓
-muchas clínicas
+Tabla:
 
-Ejemplo:
+usuario_sedes
 
-usuario@email.com
-│
-├── Clínica A
-│   └── Propietario
-│
-└── Clínica B
-    └── Administrador
+Permitirá que un usuario tenga acceso a:
 
----
+una
+o
+varias sedes
 
-# 7. PROPIETARIO DE CLÍNICA
+dentro de una clínica.
 
-La persona que realiza el registro público de una nueva clínica se convierte automáticamente en:
+Nunca asumir:
+
+usuario = una sola sede.
+
+====================================================
+7. PROPIETARIO
+====================================================
+
+El usuario que registre una clínica desde el proceso público
+será automáticamente:
 
 PROPIETARIO
 
@@ -233,63 +256,35 @@ y:
 
 ADMINISTRADOR PRINCIPAL
 
-En usuarios_clinicas:
+usuarios_clinicas:
 
 es_propietario = 1
 es_principal = 1
 
-Además deberá recibir el rol:
+También recibirá:
 
-PROPIETARIO
+ROL PROPIETARIO
 
-mediante:
+El propietario:
 
-usuario_clinica_roles
-
-El propietario NO es SUPERADMIN de CLINEXA.
-
----
-
-# 8. DIFERENCIA ENTRE PROPIETARIO Y ADMINISTRADOR
-
-PROPIETARIO:
-
-- Creó o recibió la propiedad de la cuenta
-- Administra su suscripción
-- Cambia de plan
+- Administra suscripción
+- Cambia plan
 - Gestiona pagos SaaS
+- Gestiona usuarios
+- Gestiona roles
+- Gestiona permisos
+- Configura clínica
+- Configura sedes
 - Puede crear administradores
-- Administra usuarios
-- Administra roles
-- Administra permisos
-- Configura la clínica
 - Puede transferir propiedad cuando se implemente
-- Puede ver datos operativos según permisos y plan
 
-ADMINISTRADOR:
+PROPIETARIO ≠ SUPERADMIN.
 
-- Administra operación clínica
-- Gestiona usuarios según permisos
-- Configura áreas operativas
-- No es propietario de la suscripción salvo autorización
-- No puede transferir propiedad
+====================================================
+8. SUPERADMIN SaaS
+====================================================
 
----
-
-# 9. SUPERADMIN CLINEXA
-
-El SuperAdmin administra la plataforma SaaS.
-
-tipo_usuario = SUPERADMIN
-
-No necesita:
-
-usuarios_clinicas
-usuario_sedes
-onboarding clínico
-sede
-médico
-consultorio
+El SuperAdmin administra CLINISAAS.
 
 Funciones:
 
@@ -301,93 +296,81 @@ Funciones:
 - Pagos SaaS
 - Facturación SaaS
 - Métricas
+- Feature Flags
 - Soporte
 - Auditoría SaaS
 - Configuración global
 
-El SuperAdmin jamás deberá confundirse con el propietario de una clínica.
+El SuperAdmin NO pertenece automáticamente a las clínicas.
 
----
+====================================================
+9. ACCESO DE SOPORTE
+====================================================
 
-# 10. ACCESO DE SOPORTE SUPERADMIN
+Prohibido que SuperAdmin entre silenciosamente a una clínica.
 
-El SuperAdmin NO deberá poder cambiar libremente de tenant.
-
-Para soporte deberá existir un flujo controlado:
+Flujo:
 
 SuperAdmin
-   ↓
-Solicitar acceso de soporte
-   ↓
+ ↓
+Solicitar acceso
+ ↓
 Seleccionar clínica
-   ↓
+ ↓
 Motivo obligatorio
-   ↓
+ ↓
 Crear sesión temporal
-   ↓
-Auditar inicio
-   ↓
+ ↓
+Registrar inicio
+ ↓
 Auditar acciones
-   ↓
+ ↓
 Finalizar sesión
 
-Utilizar:
+Tabla:
 
 accesos_soporte_saas
 
-Todo acceso deberá quedar registrado.
-
----
-
-# 11. SEDES POR USUARIO
-
-Un usuario podrá tener acceso a múltiples sedes.
-
-Utilizar:
-
-usuario_sedes
+====================================================
+10. ROLES Y PERMISOS
+====================================================
 
 Relación:
 
-usuario
-+
-clinica
-+
-sede
-
-Nunca asumir que un usuario pertenece únicamente a una sede.
-
----
-
-# 12. ROLES POR CLÍNICA
-
-Los roles deberán asignarse a la relación usuario-clínica.
-
-Utilizar:
-
 usuarios_clinicas
-        ↓
+ ↓
 usuario_clinica_roles
-        ↓
+ ↓
 roles
-        ↓
-rol_permiso
-        ↓
+ ↓
+rol_permisos
+ ↓
 permisos
 
-No utilizar usuario_rol como mecanismo definitivo si existe usuario_clinica_roles.
+Ejemplos:
 
-usuario_rol deberá considerarse LEGACY cuando se complete la migración.
+PROPIETARIO
+ADMINISTRADOR
+RECEPCIÓN
+ADMISIÓN
+MÉDICO
+ENFERMERÍA
+LABORATORIO
+RADIOLOGÍA
+FARMACIA
+CAJA
+CONTABILIDAD
+AUDITOR
 
----
-
-# 13. TENANT CONTEXT OBLIGATORIO
+====================================================
+11. TENANT CONTEXT
+====================================================
 
 Crear:
 
 app/Core/TenantContext.php
 
-Deberá conocer:
+Debe conocer:
 
 usuario_id
 usuario_clinica_id
@@ -402,55 +385,29 @@ modulos
 trial
 estado_clinica
 
-Ejemplo conceptual:
+Nunca obtener autorización desde:
 
-$tenantContext->getUserId();
-$tenantContext->getUserClinicId();
-$tenantContext->getTenantId();
-$tenantContext->getSedeId();
-$tenantContext->isOwner();
-$tenantContext->getRoles();
-$tenantContext->getPermissions();
-$tenantContext->getPlan();
-$tenantContext->isTrial();
+$_GET['clinica_id']
+$_POST['clinica_id']
+JSON clinica_id
 
----
+El tenant se obtiene de:
 
-# 14. PROHIBIDO CONFIAR EN EL CLIENTE
+USUARIO AUTENTICADO
+ ↓
+USUARIOS_CLINICAS
+ ↓
+TENANT MIDDLEWARE
+ ↓
+TENANT CONTEXT
 
-Nunca autorizar usando:
+====================================================
+12. RESOLUCIÓN DEL LOGIN
+====================================================
 
-$_GET['clinica_id'];
-$_POST['clinica_id'];
-$request['clinica_id'];
+LOGIN
 
-ni JSON:
-
-{
-    "clinica_id": 25
-}
-
-El cliente puede enviar identificadores como datos de navegación cuando corresponda, pero nunca serán fuente de autorización.
-
-El tenant proviene de:
-
-Usuario autenticado
-        ↓
-usuarios_clinicas
-        ↓
-TenantMiddleware
-        ↓
-TenantContext
-        ↓
-clinica_id autorizado
-
----
-
-# 15. RESOLUCIÓN DE CLÍNICA EN LOGIN
-
-Después del login:
-
-¿tipo_usuario == SUPERADMIN?
+¿SUPERADMIN?
 
 SÍ
 → Dashboard SaaS
@@ -458,187 +415,1290 @@ SÍ
 NO
 → Buscar usuarios_clinicas
 
-Si tiene 1 clínica:
+1 clínica:
+→ entrar
 
-Entrar directamente.
-
-Si tiene varias:
-
-Mostrar selector de clínica.
+varias clínicas:
+→ selector clínica
 
 Después:
 
-Resolver usuario_sedes.
+1 sede:
+→ seleccionar
 
-Si tiene una sede:
+varias:
+→ selector sede
 
-Seleccionarla.
+Finalmente:
 
-Si tiene varias:
+Dashboard clínica.
 
-Mostrar selector de sede.
+====================================================
+13. REGISTRO AUTOSERVICIO
+====================================================
 
----
+LANDING
+ ↓
+CREAR CUENTA
+ ↓
+VERIFICAR CORREO
+ ↓
+CREAR CLÍNICA
+ ↓
+CREAR usuarios_clinicas
+ ↓
+ASIGNAR PROPIETARIO
+ ↓
+CREAR TRIAL
+ ↓
+CREAR ONBOARDING
+ ↓
+DASHBOARD
 
-# 16. CONSULTAS MULTI-TENANT
+No obligar inicialmente a crear:
 
-Prohibido:
+Médico
+Especialidad
+Consultorio
+Almacén
 
-SELECT *
-FROM pacientes;
+antes de ingresar al Dashboard.
 
-Obligatorio:
+====================================================
+14. ALTA TRANSACCIONAL
+====================================================
 
-SELECT
-    id_paciente,
-    uuid,
-    historia_clinica,
-    numero_documento,
-    nombres,
-    apellido_paterno,
-    apellido_materno
-FROM pacientes
-WHERE clinica_id = :clinica_id
-  AND deleted_at IS NULL;
+BEGIN
 
-clinica_id siempre deberá provenir de TenantContext.
+Crear clínica
+Crear usuarios_clinicas
+Asignar propietario
+Asignar rol
+Crear Trial
+Crear onboarding
+Crear pasos onboarding
+Registrar auditoría
 
----
+COMMIT
 
-# 17. VALIDACIÓN CROSS-TENANT DE RELACIONES
+Error:
 
-No basta con:
+ROLLBACK
 
-WHERE clinica_id = :clinica_id
+====================================================
+15. TRIAL
+====================================================
 
-El Service debe comprobar también relaciones.
+TRIAL será un plan interno.
+
+codigo = TRIAL
+tipo = TRIAL
+visible_publicamente = 0
+
+Duración:
+
+leer desde:
+
+saas_config
+
+TRIAL_DAYS
+
+Valor inicial recomendado:
+
+15
+
+Nunca hardcodear el valor.
+
+====================================================
+16. PLANES COMERCIALES
+====================================================
+
+BÁSICO
+
+- Dashboard
+- Pacientes
+- Agenda
+- Citas
+- Historia Clínica
+- Médicos
+- Caja
+- Facturación
+- Reportes
+- Configuración
+
+PROFESIONAL
+
+Todo Básico +
+
+- Laboratorio
+- Imágenes
+- Farmacia
+- Inventario
+- Compras
+- Gestión Documental
+- Portal Paciente
+- Integraciones básicas
+
+ENTERPRISE
+
+Todo Profesional +
+
+- Emergencia
+- Hospitalización
+- Centro Quirúrgico
+- Banco de Sangre
+- Anatomía Patológica
+- Nutrición
+- Obstetricia
+- Contabilidad
+- Equipos Biomédicos
+- API
+- Integraciones avanzadas
+- Telemedicina avanzada
+
+====================================================
+17. ESTADOS SUSCRIPCIÓN
+====================================================
+
+TRIAL
+ACTIVE
+PAST_DUE
+SUSPENDED
+CANCELLED
+EXPIRED
+
+Utilizar Backed Enum.
+
+====================================================
+18. TRIAL VENCIDO
+====================================================
+
+NO eliminar:
+
+Usuarios
+Pacientes
+Configuración
+Historias
+Documentos
+Información clínica
+
+Permitir:
+
+Mi cuenta
+Planes
+Suscripción
+Pagos
+Soporte
+Cerrar sesión
+
+Bloquear operaciones clínicas mutables.
+
+====================================================
+19. CONTROL DE ACCESO
+====================================================
+
+Para acceder:
+
+Autenticación
++
+Usuario activo
++
+Tenant válido
++
+Clínica activa
++
+Sede autorizada
++
+Suscripción válida
++
+Plan
++
+Módulo
++
+Rol
++
+Permiso
+=
+AUTORIZADO
+
+====================================================
+20. ONBOARDING
+====================================================
+
+Estados:
+
+PENDIENTE
+EN_PROCESO
+COMPLETADO
+
+Configuración mínima:
+
+1. Datos clínica
+2. Sede principal
+3. Configuración clínica
+
+Configuración progresiva:
+
+Especialidades
+Servicios
+Consultorios
+Médicos
+Programación
+Tarifario
+Facturación
+Almacenes
+Laboratorio
+Integraciones
+
+No bloquear todo CLINISAAS por una configuración secundaria.
+
+====================================================
+21. MENÚ MAESTRO
+====================================================
+
+DASHBOARD
+
+GESTIÓN CLÍNICA
+
+Pacientes
+Agenda y Citas
+Admisión
+Sala de Espera
+Historia Clínica
+Signos Vitales
+Diagnósticos
+Procedimientos
+Recetas
+Interconsultas
+
+SERVICIOS MÉDICOS
+
+Consulta Externa
+Emergencia
+Hospitalización
+Laboratorio
+Imágenes / Radiología
+Centro Quirúrgico
+Banco de Sangre
+Anatomía Patológica
+Nutrición
+Obstetricia
+
+ESPECIALIDADES CLÍNICAS
+
+Odontología
+Psicología
+Psiquiatría
+
+ENFERMERÍA
+
+Notas
+Programación
+Cambios de Turno
+Seguimiento
+
+MÉDICOS
+
+Médicos
+Especialidades
+Programación Médica
+Turnos
+Consultorios
+
+FARMACIA
+
+Medicamentos
+Productos
+Recetas pendientes
+Dispensación
+Lotes
+Vencimientos
+
+INVENTARIO
+
+Almacenes
+Stock
+Kardex
+Movimientos
+Transferencias
+Stock bajo
+Vencimientos
+
+COMPRAS
+
+Proveedores
+Órdenes
+Recepciones
+Compras
+
+FINANCIERO
+
+Caja
+Apertura/Cierre
+Cobros
+Pagos
+Facturación Electrónica
+Notas de Crédito
+Notas de Débito
+
+CONTABILIDAD
+
+Plan Contable
+Asientos
+Libro Diario
+Ingresos
+Gastos
+
+SEGUROS
+
+Financiadores
+SIS
+EPS
+SOAT
+Seguros Privados
+
+DOCUMENTOS
+
+Documentos Clínicos
+Consentimientos
+Archivos del Paciente
+
+GESTIÓN DOCUMENTAL
+
+Registro
+Recepción
+Derivación
+Seguimiento
+Archivo
+
+EQUIPOS BIOMÉDICOS
+
+Equipos
+Mantenimiento
+Calibración
+Incidentes
+
+RRHH
+
+Empleados
+Cargos
+Áreas
+Turnos
+
+PORTAL DEL PACIENTE
+
+Perfil
+Citas
+Resultados
+Recetas
+Documentos
+Pagos
+Comprobantes
+
+TELEMEDICINA
+
+Citas virtuales
+Sala virtual
+Sesiones
+Documentos
+Consentimientos
+
+REPORTES
+
+Clínicos
+Citas
+Médicos
+Laboratorio
+Farmacia
+Inventario
+Financieros
+Indicadores
+
+USUARIOS Y SEGURIDAD
+
+Usuarios
+Roles
+Permisos
+Sesiones
+Auditoría
+
+INTEGRACIONES
+
+APIs
+SQL Server
+SISGALEN
+REFCON
+Servicios externos
+
+CONFIGURACIÓN
+
+Clínica
+Sedes
+Servicios
+Tarifarios
+Facturación
+Series
+Correlativos
+Plantillas
+Correo
+Notificaciones
+Seguridad
+
+====================================================
+22. MENÚ DINÁMICO
+====================================================
+
+El menú visible se calcula mediante:
+
+PLAN
++
+MÓDULOS
++
+CONFIGURACIÓN CLÍNICA
++
+ROL
++
+PERMISOS
+=
+MENÚ
+
+Un menú oculto NO constituye seguridad.
+
+Toda ruta deberá volver a validar autorización.
+
+====================================================
+23. PACIENTES
+====================================================
+
+Soportar:
+
+Historia clínica
+DNI
+CE
+Pasaporte
+Sin documento
+Nombres
+Apellidos
+Fecha nacimiento
+Sexo
+Estado civil
+Nacionalidad
+Ocupación
+Celular
+Teléfono
+Correo
+Dirección
+Ubigeo
+Grupo sanguíneo
+Factor RH
+Contacto emergencia
+Seguro
+Alergias
+Antecedentes
+
+====================================================
+24. IDENTIDAD DEL PACIENTE POR TENANT
+====================================================
+
+Paciente puede existir en múltiples clínicas.
+
+Clínica A:
+
+DNI 12345678
+HC A0001
+
+Clínica B:
+
+DNI 12345678
+HC B9001
+
+Historias independientes.
+
+UNIQUE:
+
+clinica_id
++
+tipo_documento
++
+numero_documento
+
+====================================================
+25. FUSIÓN DE PACIENTES
+====================================================
+
+Nunca eliminar simplemente un paciente duplicado.
+
+Implementar:
+
+Paciente duplicado
+ ↓
+Seleccionar paciente maestro
+ ↓
+Validar
+ ↓
+Migrar relaciones permitidas
+ ↓
+Mantener trazabilidad
+ ↓
+Marcar duplicado FUSIONADO
+ ↓
+Auditar
+
+Estados sugeridos:
+
+ACTIVO
+INACTIVO
+FALLECIDO
+FUSIONADO
+BLOQUEADO
+
+====================================================
+26. HCE
+====================================================
+
+Paciente
+ ↓
+Atención
+ ↓
+Signos Vitales
+ ↓
+Consulta
+ ↓
+Diagnósticos
+ ↓
+Procedimientos
+ ↓
+Recetas
+ ↓
+Laboratorio
+ ↓
+Imágenes
+ ↓
+Evolución
+
+Entidad central:
+
+ATENCIÓN
+
+Tipos:
+
+CONSULTA_EXTERNA
+EMERGENCIA
+HOSPITALIZACION
+TELEMEDICINA
+
+====================================================
+27. REGISTROS CLÍNICOS CRÍTICOS
+====================================================
+
+Nunca DELETE físico:
+
+Atenciones
+Diagnósticos
+Evoluciones
+Recetas
+Resultados
+Informes
+Cirugías
+Transfusiones
+
+Utilizar:
+
+Estado
+Corrección
+Anulación
+Versionado
+Auditoría
+
+====================================================
+28. ODONTOLOGÍA
+====================================================
+
+Odontología será una extensión de HCE.
+
+Reutiliza:
+
+Paciente
+Atención
+Diagnóstico
+Documentos
+Auditoría
+
+Agregar:
+
+Odontograma
+Piezas
+Superficies
+Diagnósticos odontológicos
+Procedimientos
+Tratamientos
+Presupuestos
+Evoluciones
+Plan de tratamiento
+
+Conceptualmente:
+
+odontogramas
+odontograma_piezas
+odontograma_superficies
+odontologia_diagnosticos
+odontologia_tratamientos
+odontologia_evoluciones
+
+====================================================
+29. PSICOLOGÍA
+====================================================
+
+Extensión especializada HCE.
+
+Agregar:
+
+Motivo consulta
+Historia psicológica
+Evaluación
+Observación conductual
+Instrumentos
+Pruebas
+Impresión diagnóstica
+Plan terapéutico
+Sesiones
+Evolución
+
+Aplicar controles reforzados de confidencialidad.
+
+====================================================
+30. PSIQUIATRÍA
+====================================================
+
+Extensión médica especializada.
+
+Agregar:
+
+Examen mental
+Antecedentes psiquiátricos
+Evaluación
+Diagnóstico
+Evaluación de riesgo
+Medicación
+Plan terapéutico
+Evolución
+Seguimiento
+
+Aplicar controles reforzados de confidencialidad.
+
+====================================================
+31. PROGRAMACIÓN MÉDICA
+====================================================
+
+Clínica
+Sede
+Médico
+Especialidad
+Servicio
+Consultorio
+Turno
+Fecha
+Hora inicio
+Hora fin
+Duración
+Cupos
+Cupos adicionales
+Estado
+
+====================================================
+32. CITAS
+====================================================
+
+Estados:
+
+RESERVADA
+CONFIRMADA
+EN_ESPERA
+EN_TRIAJE
+LISTO_PARA_ATENCION
+EN_ATENCION
+ATENDIDA
+NO_ASISTIO
+CANCELADA
+REPROGRAMADA
+
+====================================================
+33. CONCURRENCIA DE CITAS
+====================================================
+
+BEGIN
+
+SELECT programación
+FOR UPDATE
+
+Verificar cupo
+
+Insertar cita
+
+COMMIT
+
+Ante error:
+
+ROLLBACK
+
+Nunca permitir doble reserva por carrera concurrente.
+
+====================================================
+34. ADMISIÓN
+====================================================
+
+Cita
+ ↓
+Llegada paciente
+ ↓
+Admisión
+ ↓
+EN_ESPERA
+ ↓
+Signos Vitales
+ ↓
+Atención
+
+====================================================
+35. SIGNOS VITALES
+====================================================
+
+Peso
+Talla
+IMC
+Temperatura
+Presión sistólica
+Presión diastólica
+Frecuencia cardíaca
+Frecuencia respiratoria
+Saturación O2
+Glucosa
+Escala dolor
+
+====================================================
+36. LABORATORIO
+====================================================
+
+Orden
+ ↓
+Detalle
+ ↓
+Muestra
+ ↓
+Procesamiento
+ ↓
+Resultado
+ ↓
+Validación
+
+Resultados críticos:
+
+CRITICO
+
+deberán permitir:
+
+Alerta
+Notificación
+Auditoría
+Fecha lectura
+Usuario lectura
+
+====================================================
+37. IMÁGENES
+====================================================
+
+RX
+TAC
+RM
+ECO
+MAMOGRAFÍA
+OTROS
+
+Preparar arquitectura para:
+
+DICOM
+PACS
+
+sin acoplar el dominio clínico directamente al proveedor.
+
+====================================================
+38. MEDICAMENTOS
+====================================================
+
+Separar:
+
+CATÁLOGO FARMACOLÓGICO
+
+de:
+
+PRODUCTO COMERCIAL
 
 Ejemplo:
 
-Cita.clinica_id
-Paciente.clinica_id
-Programacion.clinica_id
+Principio activo:
+Paracetamol
 
-deben pertenecer al mismo tenant.
+Productos:
+Paracetamol 500 mg Genérico
+Panadol 500 mg
+Otro producto comercial
 
-Nunca permitir:
+Esto permitirá reutilización entre:
 
-Paciente Clínica A
-+
-Cita Clínica B
+Recetas
+Farmacia
+Inventario
 
-aunque ambos IDs existan.
+====================================================
+39. FARMACIA
+====================================================
 
----
+Receta
+ ↓
+Dispensación
+ ↓
+Lote
+ ↓
+Movimiento
+ ↓
+Kardex
+ ↓
+Stock
 
-# 18. PRINCIPIOS GENERALES OBLIGATORIOS
+Nunca modificar stock sin movimiento.
 
-Siempre utilizar:
+====================================================
+40. INVENTARIO
+====================================================
 
-declare(strict_types=1);
+Movimientos:
 
-PHP 8.2+
-POO
-PDO
-Named Placeholders
-Prepared Statements
-MVC
-Services
-Repositories
-Interfaces
-Dependency Injection
-DTO
-Validators
-Enums
-Middlewares
-SOLID
-DRY
-KISS
-YAGNI
-Clean Code
-Tailwind CSS
-JavaScript ES6+
-Fetch API
-API JSON normalizada
-Transacciones
-Auditoría
-Logs
-Request ID
-Soft Delete
-RBAC
-Separación estricta de capas
+ENTRADA
+SALIDA
+AJUSTE_POSITIVO
+AJUSTE_NEGATIVO
+TRANSFERENCIA_ENTRADA
+TRANSFERENCIA_SALIDA
 
----
+Utilizar FEFO cuando aplique.
 
-# 19. PROHIBICIONES ABSOLUTAS
+====================================================
+41. COMPRAS
+====================================================
 
-Nunca utilizar:
+Proveedor
+ ↓
+Orden
+ ↓
+Recepción
+ ↓
+Compra
+ ↓
+Lote
+ ↓
+Stock
+ ↓
+Kardex
 
-Código espagueti
-SQL en Views
-SQL en Controllers
-HTML generado desde Controllers
-Business Logic compleja en Controllers
-mysqli
-mysql_query
-md5
-sha1
-Contraseñas en texto plano
-SQL concatenado
-JavaScript gigante dentro de HTML
-CSS gigante en Views
-Credenciales hardcodeadas
-Stack traces al usuario
-PDOException visible
-Eliminación física de HCE
-Autorización basada en IDs recibidos del cliente
+====================================================
+42. EMERGENCIA
+====================================================
 
----
+Admisión
+ ↓
+Triaje
+ ↓
+Prioridad
+ ↓
+Atención
+ ↓
+Observación
+ ↓
+Alta / Hospitalización
 
-# 20. ARQUITECTURA OBLIGATORIA
+Prioridades:
+
+I
+II
+III
+IV
+V
+
+====================================================
+43. HOSPITALIZACIÓN
+====================================================
+
+Atención
+ ↓
+Hospitalización
+ ↓
+Habitación
+ ↓
+Cama
+ ↓
+Evoluciones
+ ↓
+Enfermería
+ ↓
+Alta
+
+Mantener histórico de ocupación de camas.
+
+====================================================
+44. CENTRO QUIRÚRGICO
+====================================================
+
+Gestionar:
+
+Quirófanos
+Cirugías
+Cirujanos
+Anestesiólogos
+Equipo
+Notas operatorias
+Insumos
+Complicaciones
+
+====================================================
+45. BANCO DE SANGRE
+====================================================
+
+Donante
+ ↓
+Donación
+ ↓
+Hemocomponente
+ ↓
+Reserva
+ ↓
+Paciente
+ ↓
+Transfusión
+
+Trazabilidad completa obligatoria.
+
+====================================================
+46. CAJA
+====================================================
+
+CLÍNICA
+ ↓
+SEDE
+ ↓
+CAJA
+ ↓
+SESIÓN
+ ↓
+COBRO
+
+Cuando la política lo requiera:
+
+NO COBRO SIN CAJA ABIERTA.
+
+====================================================
+47. FACTURACIÓN ELECTRÓNICA
+====================================================
+
+Cada clínica tendrá configuración independiente:
+
+RUC
+Razón social
+Dirección fiscal
+Ubigeo
+Series
+Correlativos
+Certificado
+Proveedor
+Modo
+
+Nunca compartir configuración entre tenants.
+
+====================================================
+48. FACTURACIÓN CLÍNICA ≠ FACTURACIÓN SaaS
+====================================================
+
+FACTURACIÓN CLÍNICA:
+
+Clínica
+ ↓
+Paciente
+
+FACTURACIÓN SaaS:
+
+CLINISAAS
+ ↓
+Clínica
+
+Son dominios independientes.
+
+No compartir:
+
+Series
+Correlativos
+Comprobantes
+Configuración tributaria
+
+====================================================
+49. CORRELATIVOS
+====================================================
+
+Clínica A:
+
+F001-1
+
+Clínica B:
+
+F001-1
+
+son válidos independientemente.
+
+Usar transacciones y bloqueo.
+
+====================================================
+50. FACTURACIÓN ASÍNCRONA
+====================================================
+
+Caja
+ ↓
+Comprobante
+ ↓
+Persistir
+ ↓
+Queue / Outbox
+ ↓
+Responder al usuario
+
+Worker:
+
+Enviar
+ ↓
+SUNAT/OSE
+ ↓
+Procesar respuesta
+ ↓
+Actualizar estado
+
+Estados:
+
+GENERATED
+PENDING
+SENDING
+ACCEPTED
+OBSERVED
+REJECTED
+CANCELLED
+ERROR
+
+====================================================
+51. OUTBOX PATTERN
+====================================================
+
+Para operaciones críticas:
+
+BEGIN
+
+Guardar operación
+Guardar integration_outbox
+
+COMMIT
+
+Worker:
+
+Leer outbox
+ ↓
+Ejecutar integración
+ ↓
+Registrar respuesta
+ ↓
+Marcar procesado
+
+Aplicar especialmente a:
+
+SUNAT
+Email
+WhatsApp
+SMS
+Webhooks
+Laboratorio externo
+SISGALEN
+REFCON
+
+====================================================
+52. IDEMPOTENCIA
+====================================================
+
+Aplicar Idempotency-Key cuando corresponda:
+
+Pagos
+Cobros
+Facturación
+Reserva de citas
+Dispensaciones
+API Enterprise
+Webhooks
+
+Una repetición accidental de una petición NO deberá crear
+duplicados.
+
+====================================================
+53. PORTAL DEL PACIENTE
+====================================================
+
+Implementar dominio de acceso separado del personal interno.
+
+Funciones:
+
+Mi perfil
+Mis citas
+Reservar cita
+Mis atenciones
+Mis recetas
+Mis resultados
+Mis imágenes
+Mis documentos
+Mis pagos
+Mis comprobantes
+
+Aplicar autorización estricta:
+
+PACIENTE SOLO VE SUS PROPIOS DATOS.
+
+====================================================
+54. TELEMEDICINA
+====================================================
+
+Preparar:
+
+Citas virtuales
+Sala virtual
+Sesiones
+Consentimientos
+Documentos
+Recetas
+Seguimiento
+
+No acoplar el dominio a un único proveedor de videollamada.
+
+Utilizar Provider Interface.
+
+====================================================
+55. DOCUMENTOS CLÍNICOS
+====================================================
+
+Tipos:
+
+Certificados
+Constancias
+Consentimientos
+Descansos médicos
+Informes
+Referencias
+Contrarreferencias
+
+Aplicar versionado.
+
+Guardar:
+
+template_id
+template_version
+rendered_content
+generated_at
+generated_by
+
+Una modificación futura de plantilla NO debe alterar
+documentos históricos.
+
+====================================================
+56. AUDITORÍA OPERATIVA
+====================================================
+
+Registrar:
+
+clinica_id
+sede_id
+user_id
+action
+module
+entity
+entity_id
+old_values
+new_values
+ip
+user_agent
+request_id
+created_at
+
+====================================================
+57. AUDITORÍA CLÍNICA
+====================================================
+
+Registrar accesos sensibles:
+
+VIEW
+PRINT
+EXPORT
+DOWNLOAD
+
+Tabla:
+
+clinical_access_logs
+
+====================================================
+58. FEATURE FLAGS
+====================================================
+
+Implementar soporte para:
+
+feature_flags
+
+Ejemplos:
+
+Nueva HCE
+Nuevo Dashboard
+Telemedicina Beta
+Facturador V2
+Nueva Agenda
+Funciones IA futuras
+
+Permitir activación:
+
+Global
+Por plan
+Por clínica
+
+====================================================
+59. ARQUITECTURA PHP
+====================================================
 
 REQUEST
-   ↓
+ ↓
 ROUTER
-   ↓
+ ↓
 MIDDLEWARE
-   ↓
+ ↓
 CONTROLLER
-   ↓
+ ↓
 VALIDATOR
-   ↓
+ ↓
 DTO
-   ↓
+ ↓
 SERVICE
-   ↓
+ ↓
 REPOSITORY INTERFACE
-   ↓
+ ↓
 REPOSITORY IMPLEMENTATION
-   ↓
+ ↓
 PDO
-   ↓
-MYSQL / SQL SERVER
-
-Capas transversales:
-
-AUTH
-TENANT
-SUSCRIPCIÓN
-PLAN
-MÓDULO
-PERMISO
-CSRF
-RATE LIMIT
+ ↓
+DATABASE
+ ↓
 AUDITORÍA
-LOGS
-REQUEST ID
-TRANSACCIONES
 
----
+====================================================
+60. ESTRUCTURA DEL PROYECTO
+====================================================
 
-# 21. ESTRUCTURA GENERAL DEL PROYECTO
-
-clinexa/
+clinical-saas/
 │
 ├── app/
 │   ├── Core/
@@ -662,24 +1722,13 @@ clinexa/
 │   ├── DTO/
 │   ├── Validators/
 │   ├── Enums/
-│   ├── Helpers/
-│   ├── Exceptions/
-│   ├── Contracts/
-│   │
+│   ├── Middlewares/
 │   ├── Repositories/
 │   │   ├── Interfaces/
 │   │   ├── MySQL/
 │   │   └── SQLServer/
-│   │
-│   ├── Middlewares/
-│   │   ├── AuthMiddleware.php
-│   │   ├── TenantMiddleware.php
-│   │   ├── SubscriptionMiddleware.php
-│   │   ├── ModuleMiddleware.php
-│   │   ├── PermissionMiddleware.php
-│   │   ├── CsrfMiddleware.php
-│   │   └── RateLimitMiddleware.php
-│   │
+│   ├── Helpers/
+│   ├── Exceptions/
 │   └── Views/
 │
 ├── modules/
@@ -688,12 +1737,14 @@ clinexa/
 │   ├── Dashboard/
 │   ├── Organizacion/
 │   ├── Seguridad/
-│   ├── RecursosHumanos/
-│   ├── Medicos/
 │   ├── Pacientes/
+│   ├── Medicos/
 │   ├── Agenda/
 │   ├── Admision/
 │   ├── HistoriaClinica/
+│   ├── Odontologia/
+│   ├── Psicologia/
+│   ├── Psiquiatria/
 │   ├── Emergencia/
 │   ├── Hospitalizacion/
 │   ├── Laboratorio/
@@ -707,1606 +1758,47 @@ clinexa/
 │   ├── AnatomiaPatologica/
 │   ├── Obstetricia/
 │   ├── Enfermeria/
-│   ├── EquiposBiomedicos/
 │   ├── Caja/
 │   ├── Facturacion/
 │   ├── Contabilidad/
-│   ├── Seguros/
-│   ├── Referencias/
-│   ├── DocumentosClinicos/
+│   ├── PortalPaciente/
+│   ├── Telemedicina/
 │   ├── GestionDocumental/
 │   ├── Notificaciones/
 │   ├── Reportes/
 │   └── Integraciones/
 │
 ├── config/
-│   ├── app.php
-│   ├── database.php
-│   ├── tenancy.php
-│   ├── security.php
-│   ├── session.php
-│   ├── billing.php
-│   ├── files.php
-│   ├── mail.php
-│   └── integrations.php
-│
 ├── database/
 │   ├── migrations/
 │   ├── seeds/
 │   └── sql/
-│
 ├── routes/
-│   ├── web.php
-│   ├── api.php
-│   ├── saas.php
-│   └── tenant.php
-│
 ├── public/
 │   ├── index.php
 │   └── assets/
 │       ├── css/
 │       ├── js/
 │       └── img/
-│
 ├── storage/
 │   ├── logs/
 │   ├── cache/
 │   ├── tenants/
 │   └── queue/
-│
 ├── tests/
 │   ├── Unit/
 │   ├── Integration/
 │   ├── Feature/
 │   └── Security/
-│
 ├── scripts/
-│   ├── queue-worker.php
-│   ├── subscription-check.php
-│   ├── cleanup.php
-│   └── backup.php
-│
 ├── .env
 ├── .env.example
-├── .gitignore
 ├── composer.json
 └── README.md
 
----
-
-# 22. CORE SaaS
-
-Debe administrar:
-
-Clínicas
-Planes
-Módulos
-Suscripciones
-Trials
-Pagos SaaS
-Facturación SaaS
-Consumos
-Onboarding
-Soporte
-Configuración global
-
-Tablas:
-
-clinicas
-clinica_configuracion
-planes
-modulos_saas
-plan_modulos
-suscripciones
-suscripcion_consumos
-suscripcion_historial
-clinica_modulos
-pagos_saas
-facturas_saas
-onboarding
-onboarding_pasos
-verificaciones_email
-saas_config
-accesos_soporte_saas
-
----
-
-# 23. REGISTRO AUTOSERVICIO DEFINITIVO
-
-Flujo público:
-
-LANDING
-   ↓
-CREAR CUENTA
-   ↓
-VERIFICAR CORREO
-   ↓
-REGISTRAR CLÍNICA
-   ↓
-Crear usuarios_clinicas
-   ↓
-es_propietario = 1
-es_principal = 1
-   ↓
-Crear/asignar rol PROPIETARIO
-   ↓
-Crear suscripción TRIAL
-   ↓
-Activar Trial
-   ↓
-Crear onboarding PENDIENTE
-   ↓
-Crear sesión
-   ↓
-DASHBOARD
-
-NO crear necesariamente:
-
-- Sede
-- Médico
-- Especialidad
-- Consultorio
-
-antes de entrar al Dashboard.
-
----
-
-# 24. TRANSACCIÓN DE ALTA DE CLÍNICA
-
-La activación inicial deberá utilizar una transacción.
-
-BEGIN
-
-Crear clínica
-
-Crear usuarios_clinicas
-
-Crear rol propietario si corresponde
-
-Asignar usuario_clinica_roles
-
-Crear suscripción TRIAL
-
-Crear onboarding
-
-Crear onboarding_pasos
-
-Activar clínica
-
-Registrar auditoría
-
-COMMIT
-
-Ante error:
-
-ROLLBACK
-
----
-
-# 25. PLAN INTERNO TRIAL
-
-Debe existir:
-
-codigo = TRIAL
-tipo = TRIAL
-visible_publicamente = 0
-precio_mensual = 0
-precio_anual = 0
-
-TRIAL NO es un plan comercial.
-
-No mostrarlo en la página de precios.
-
----
-
-# 26. DURACIÓN DEL TRIAL
-
-Por defecto:
-
-15 días
-
-Pero siempre leer desde:
-
-saas_config
-
-clave:
-
-TRIAL_DAYS
-
-Prohibido hardcodear:
-
-$trialDays = 15;
-
----
-
-# 27. MÓDULOS DURANTE EL TRIAL
-
-El plan TRIAL deberá permitir TODOS los módulos comerciales de CLINEXA.
-
-TRIAL
-   ↓
-Todos los módulos
-   ↓
-Pero siguen aplicando
-   ↓
-ROLES
-+
-PERMISOS
-
-Trial completo NO significa usuario con acceso administrativo total.
-
----
-
-# 28. PLANES COMERCIALES
-
-PLAN BÁSICO
-
-- Dashboard
-- Pacientes
-- Agenda y Citas
-- Historia Clínica
-- Médicos
-- Caja
-- Facturación
-- Reportes
-- Configuración
-
-PLAN PROFESIONAL
-
-Todo lo del Básico +
-
-- Laboratorio
-- Imágenes
-- Farmacia
-- Inventario
-- Compras
-- Gestión Documental
-- Integraciones básicas
-
-PLAN ENTERPRISE
-
-Todo lo del Profesional +
-
-- Emergencia
-- Hospitalización
-- Centro Quirúrgico
-- Banco de Sangre
-- Anatomía Patológica
-- Nutrición
-- Obstetricia
-- Contabilidad
-- Equipos Biomédicos
-- API
-- Integraciones avanzadas
-
----
-
-# 29. ESTADOS DE SUSCRIPCIÓN
-
-TRIAL
-ACTIVE
-PAST_DUE
-SUSPENDED
-CANCELLED
-EXPIRED
-
-Backed Enum:
-
-enum SubscriptionStatus: string
-{
-    case Trial = 'TRIAL';
-    case Active = 'ACTIVE';
-    case PastDue = 'PAST_DUE';
-    case Suspended = 'SUSPENDED';
-    case Cancelled = 'CANCELLED';
-    case Expired = 'EXPIRED';
-}
-
----
-
-# 30. VENCIMIENTO DEL TRIAL
-
-Cuando el Trial vence:
-
-NO eliminar datos.
-
-NO perder configuración.
-
-NO eliminar usuarios.
-
-NO eliminar pacientes.
-
-Pasar sistema a modo restringido.
-
-Dejar accesible:
-
-- Mi cuenta
-- Planes
-- Suscripción
-- Pagos
-- Soporte
-- Cerrar sesión
-
-Bloquear operaciones clínicas hasta contratar plan.
-
----
-
-# 31. HISTORIAL DE SUSCRIPCIONES
-
-Todo cambio deberá registrarse en:
-
-suscripcion_historial
-
-Ejemplo:
-
-TRIAL
- ↓
-PRO
- ↓
-ENTERPRISE
- ↓
-BASICO
-
-Guardar:
-
-plan anterior
-plan nuevo
-estado anterior
-estado nuevo
-motivo
-usuario
-fecha
-
----
-
-# 32. CONTROL DE MÓDULO
-
-Antes de permitir una funcionalidad:
-
-Usuario autenticado
-+
-Tenant válido
-+
-Clínica activa
-+
-Suscripción válida
-+
-Plan válido
-+
-Módulo habilitado
-+
-Permiso válido
-=
-AUTORIZADO
-
----
-
-# 33. MENÚ DINÁMICO DEL DASHBOARD
-
-El menú no deberá estar hardcodeado como autorización.
-
-Puede existir configuración visual, pero deberá filtrarse según:
-
-Plan
-   ↓
-plan_modulos
-   ↓
-clinica_modulos
-   ↓
-permisos usuario
-   ↓
-MENÚ FINAL
-
-Estados visuales posibles:
-
-VISIBLE
-BLOQUEADO
-OCULTO
-
-Según política comercial.
-
----
-
-# 34. MENÚ MAESTRO CLINEXA
-
-Dashboard
-
-Gestión Clínica
-- Pacientes
-- Agenda y Citas
-- Admisión
-- Sala de Espera
-- Historia Clínica
-- Signos Vitales
-- Diagnósticos
-- Procedimientos
-- Recetas Médicas
-- Interconsultas
-
-Servicios Médicos
-- Consulta Externa
-- Emergencia
-- Hospitalización
-- Laboratorio
-- Imágenes / Radiología
-- Centro Quirúrgico
-- Banco de Sangre
-- Anatomía Patológica
-- Nutrición
-- Obstetricia
-
-Enfermería
-- Notas de Enfermería
-- Programación de Enfermería
-- Cambios de Turno
-- Seguimiento de Pacientes
-
-Médicos
-- Médicos
-- Especialidades
-- Programación Médica
-- Turnos
-- Consultorios
-
-Farmacia
-- Productos
-- Recetas Pendientes
-- Dispensación
-- Lotes
-- Vencimientos
-
-Inventario
-- Almacenes
-- Stock
-- Kardex
-- Movimientos
-- Transferencias
-- Stock Bajo
-- Próximos a Vencer
-
-Compras
-- Proveedores
-- Órdenes de Compra
-- Recepciones
-- Compras
-
-Caja y Facturación
-- Caja
-- Apertura / Cierre
-- Cobros
-- Pagos
-- Comprobantes
-- Facturación Electrónica
-- Notas de Crédito
-- Notas de Débito
-
-Contabilidad
-- Plan Contable
-- Asientos Contables
-- Libro Diario
-- Ingresos
-- Gastos
-
-Seguros
-- Financiadores
-- SIS
-- EPS
-- SOAT
-- Seguros Privados
-
-Referencias
-- Referencias
-- Contrarreferencias
-- Seguimiento
-
-Documentos
-- Documentos Clínicos
-- Consentimientos
-- Archivos del Paciente
-
-Gestión Documental
-- Documentos
-- Recepción
-- Derivaciones
-- Seguimiento
-- Archivo
-
-Equipos Biomédicos
-- Equipos
-- Mantenimiento
-- Calibraciones
-- Incidentes
-
-Recursos Humanos
-- Empleados
-- Cargos
-- Áreas
-- Turnos del Personal
-
-Reportes
-- Clínicos
-- Médicos
-- Citas
-- Farmacia
-- Inventario
-- Financieros
-- Indicadores
-
-Notificaciones
-- Internas
-- Email
-- SMS
-- WhatsApp
-
-Administración
-- Sedes
-- Áreas
-- Servicios
-- Consultorios
-- Tarifario
-- Configuración Clínica
-
-Usuarios y Seguridad
-- Usuarios
-- Roles
-- Permisos
-- Sesiones
-- Auditoría
-
-Integraciones
-- APIs
-- SQL Server
-- SISGALEN
-- REFCON
-- Servicios Externos
-
-Configuración
-- Datos Clínica
-- Datos Tributarios
-- Facturación
-- Series
-- Correlativos
-- Logo
-- Plantillas
-- Correo
-- Notificaciones
-- Seguridad
-
----
-
-# 35. CONFIGURACIÓN INICIAL DESDE DASHBOARD
-
-Después de activar Trial:
-
-Entrar al Dashboard.
-
-El sistema consulta:
-
-onboarding.estado
-
-Si:
-
-PENDIENTE
-o
-EN_PROCESO
-
-mostrar:
-
-DASHBOARD EN MODO CONFIGURACIÓN
-
-No enviar a una aplicación externa de onboarding.
-
----
-
-# 36. ONBOARDING EMBEBIDO
-
-Estados:
-
-PENDIENTE
-EN_PROCESO
-COMPLETADO
-
-Utilizar:
-
-onboarding
-
-y:
-
-onboarding_pasos
-
-Campos:
-
-codigo_paso
-obligatorio
-orden
-completado
-completed_at
-payload
-
----
-
-# 37. CONFIGURACIÓN MÍNIMA OBLIGATORIA
-
-Antes de habilitar operación básica:
-
-1. Datos de la clínica
-2. Sede principal
-3. Configuración clínica básica
-
-Después:
-
-onboarding puede permitir uso normal.
-
----
-
-# 38. CONFIGURACIONES PROGRESIVAS
-
-Pueden completarse posteriormente:
-
-Especialidades
-Servicios
-Consultorios
-Médicos
-Horarios
-Tarifario
-Facturación
-Almacén
-Laboratorio
-Integraciones
-Plantillas
-
----
-
-# 39. DEPENDENCIAS DE MÓDULOS
-
-No bloquear todo el sistema por configuraciones secundarias.
-
-Ejemplo:
-
-AGENDA
-
-si no existe médico:
-
-Mostrar:
-
-"Para utilizar Agenda debes registrar al menos un médico."
-
-FARMACIA
-
-si no existe almacén:
-
-"Debes crear un almacén."
-
-FACTURACIÓN
-
-si no hay configuración tributaria:
-
-"Debes configurar los datos tributarios."
-
----
-
-# 40. PERMISOS
-
-Ejemplos:
-
-pacientes.ver
-pacientes.crear
-pacientes.editar
-
-citas.ver
-citas.crear
-citas.reprogramar
-citas.cancelar
-
-admision.ver
-admision.crear
-
-historia.ver
-historia.crear
-historia.editar
-
-medicos.ver
-medicos.crear
-medicos.editar
-
-enfermeria.ver
-enfermeria.notas.crear
-
-laboratorio.ver
-laboratorio.resultados
-laboratorio.validar
-
-imagenes.ver
-imagenes.informar
-
-farmacia.ver
-farmacia.dispensar
-
-inventario.ver
-inventario.movimientos
-
-compras.ver
-compras.crear
-compras.aprobar
-
-emergencia.ver
-emergencia.triaje
-emergencia.atender
-
-hospitalizacion.ver
-hospitalizacion.ingresar
-hospitalizacion.alta
-
-cirugia.ver
-cirugia.programar
-
-banco_sangre.ver
-
-nutricion.ver
-
-patologia.ver
-
-obstetricia.ver
-
-caja.ver
-caja.cobrar
-caja.abrir
-caja.cerrar
-
-facturacion.emitir
-facturacion.anular
-
-contabilidad.ver
-contabilidad.asientos.crear
-
-documentos.ver
-documentos.derivar
-
-biomedicos.ver
-
-rrhh.ver
-
-reportes.ver
-reportes.exportar
-
-usuarios.ver
-usuarios.crear
-usuarios.editar
-
-roles.ver
-roles.crear
-roles.editar
-
-permisos.asignar
-
-configuracion.ver
-configuracion.editar
-
-auditoria.ver
-
----
-
-# 41. MIDDLEWARES
-
-AuthMiddleware
-
-Valida autenticación.
-
-TenantMiddleware
-
-- Resolver usuarios_clinicas
-- Validar relación activa
-- Resolver clínica
-- Resolver sede
-- Crear TenantContext
-- Bloquear tenant inválido
-
-SubscriptionMiddleware
-
-- Verificar suscripción
-- Verificar Trial
-- Verificar fechas
-- Verificar estado
-
-ModuleMiddleware
-
-- Verificar plan_modulos
-- Verificar clinica_modulos
-
-PermissionMiddleware
-
-- Verificar roles
-- Verificar rol_permiso
-
-CsrfMiddleware
-
-RateLimitMiddleware
-
----
-
-# 42. SEGURIDAD EN CAPAS
-
-Toda operación privada deberá validar:
-
-1. Autenticación
-2. Usuario activo
-3. Tenant válido
-4. Clínica activa
-5. Sede válida
-6. Suscripción
-7. Plan
-8. Módulo
-9. Rol
-10. Permiso
-
----
-
-# 43. CLÍNICAS
-
-Tabla:
-
-clinicas
-
-Campos mínimos:
-
-id_clinica
-uuid
-codigo
-nombre_comercial
-razon_social
-ruc
-pais
-moneda
-timezone
-direccion
-telefono
-correo
-logo_path
-estado
-created_at
-updated_at
-deleted_at
-
----
-
-# 44. SEDES
-
-Una clínica puede tener muchas sedes.
-
-Todas deberán incluir:
-
-clinica_id
-
-Usuarios se vinculan mediante:
-
-usuario_sedes
-
----
-
-# 45. UNICIDAD MULTI-TENANT
-
-Nunca:
-
-UNIQUE(numero_documento)
-
-cuando pertenece al tenant.
-
-Utilizar:
-
-UNIQUE(
-    clinica_id,
-    numero_documento
-)
-
-Paciente:
-
-UNIQUE(
-    clinica_id,
-    tipo_documento,
-    numero_documento
-)
-
-Historia clínica:
-
-UNIQUE(
-    clinica_id,
-    historia_clinica
-)
-
----
-
-# 46. ÍNDICES
-
-Toda tabla grande deberá priorizar índices tenant-first.
-
-Ejemplo:
-
-INDEX (
-    clinica_id,
-    numero_documento
-)
-
-Citas:
-
-INDEX (
-    clinica_id,
-    sede_id,
-    fecha_cita
-)
-
----
-
-# 47. PACIENTES
-
-Soportar:
-
-Historia clínica
-DNI
-CE
-Pasaporte
-Sin documento
-Nombres
-Apellidos
-Fecha nacimiento
-Sexo
-Estado civil
-Ocupación
-Celular
-Teléfono
-Correo
-Dirección
-Ubigeo
-Grupo sanguíneo
-Factor RH
-Contacto emergencia
-
----
-
-# 48. HISTORIA CLÍNICA INDEPENDIENTE
-
-Un paciente puede existir en múltiples clínicas.
-
-Clínica A:
-
-DNI 12345678
-HC A0001
-
-Clínica B:
-
-DNI 12345678
-HC B9001
-
-Las historias no se comparten automáticamente.
-
----
-
-# 49. HCE
-
-Flujo:
-
-Paciente
- ↓
-Atención
- ↓
-Signos vitales
- ↓
-Consulta
- ↓
-Diagnóstico
- ↓
-Procedimientos
- ↓
-Receta
- ↓
-Laboratorio
- ↓
-Imágenes
- ↓
-Evolución
-
----
-
-# 50. REGISTROS CLÍNICOS CRÍTICOS
-
-No eliminar físicamente:
-
-Atenciones
-Consultas
-Diagnósticos
-Evoluciones
-Recetas
-Resultados
-Informes
-Cirugías
-Transfusiones
-
-Utilizar:
-
-Estado
-Anulación
-Corrección
-Versionado
-Auditoría
-
----
-
-# 51. CIE-10
-
-diagnosticos_cie10
-
-puede funcionar como catálogo global.
-
-Las relaciones clínicas deberán mantener clinica_id.
-
----
-
-# 52. PROGRAMACIÓN MÉDICA
-
-Gestionar:
-
-Clínica
-Sede
-Médico
-Especialidad
-Servicio
-Consultorio
-Turno
-Fecha
-Hora inicio
-Hora fin
-Duración
-Cupos
-Cupos adicionales
-Estado
-
----
-
-# 53. CITAS
-
-Estados:
-
-RESERVADA
-CONFIRMADA
-ATENDIDA
-NO_ASISTIO
-CANCELADA
-REPROGRAMADA
-
----
-
-# 54. CONCURRENCIA DE CITAS
-
-Usar transacción.
-
-BEGIN
-
-SELECT programación
-FOR UPDATE
-
-Verificar cupo
-
-Insertar cita
-
-COMMIT
-
-Error:
-
-ROLLBACK
-
----
-
-# 55. ADMISIÓN
-
-Paciente
- ↓
-Cita
- ↓
-Admisión
- ↓
-Atención
-
-Atención será el eje clínico.
-
----
-
-# 56. SIGNOS VITALES
-
-Peso
-Talla
-IMC
-Temperatura
-Presión sistólica
-Presión diastólica
-Frecuencia cardíaca
-Frecuencia respiratoria
-Saturación
-Glucosa
-Escala dolor
-
----
-
-# 57. EMERGENCIA
-
-Admisión
- ↓
-Triaje
- ↓
-Prioridad
- ↓
-Atención
- ↓
-Observación
- ↓
-Alta / Hospitalización
-
-Prioridades:
-
-I
-II
-III
-IV
-V
-
----
-
-# 58. HOSPITALIZACIÓN
-
-Atención
- ↓
-Hospitalización
- ↓
-Habitación
- ↓
-Cama
- ↓
-Evoluciones
- ↓
-Enfermería
- ↓
-Alta
-
-Mantener histórico de cama.
-
----
-
-# 59. LABORATORIO
-
-Orden
- ↓
-Detalle
- ↓
-Muestra
- ↓
-Procesamiento
- ↓
-Resultado
- ↓
-Validación
-
----
-
-# 60. RESULTADOS CRÍTICOS
-
-flag = CRITICO
-
-debe permitir:
-
-Generar alerta
-Notificar
-Auditar lectura
-Registrar fecha
-Registrar usuario
-
----
-
-# 61. IMÁGENES
-
-Soportar:
-
-RX
-TAC
-RM
-ECO
-MAMOGRAFIA
-OTROS
-
-Preparar:
-
-DICOM
-PACS
-
----
-
-# 62. FARMACIA
-
-Receta
- ↓
-Dispensación
- ↓
-Lote
- ↓
-Movimiento
- ↓
-Kardex
- ↓
-Stock
-
-No modificar stock directamente.
-
----
-
-# 63. INVENTARIO
-
-Todo movimiento:
-
-ENTRADA
-SALIDA
-AJUSTE_POSITIVO
-AJUSTE_NEGATIVO
-TRANSFERENCIA_ENTRADA
-TRANSFERENCIA_SALIDA
-
-deberá quedar registrado.
-
----
-
-# 64. FEFO
-
-Para productos con vencimiento utilizar:
-
-FEFO
-
-First Expired, First Out.
-
----
-
-# 65. COMPRAS
-
-Proveedor
- ↓
-Orden
- ↓
-Recepción
- ↓
-Compra
- ↓
-Lote
- ↓
-Stock
- ↓
-Kardex
-
----
-
-# 66. CENTRO QUIRÚRGICO
-
-Gestionar:
-
-Quirófanos
-Cirugías
-Cirujanos
-Anestesiólogos
-Equipo
-Notas operatorias
-Insumos
-Complicaciones
-
----
-
-# 67. BANCO DE SANGRE
-
-Donante
- ↓
-Donación
- ↓
-Hemocomponente
- ↓
-Reserva
- ↓
-Paciente
- ↓
-Transfusión
-
-Trazabilidad total obligatoria.
-
----
-
-# 68. NUTRICIÓN
-
-Evaluación
-Diagnóstico
-Dieta
-Prescripción
-Restricciones
-Entrega
-
----
-
-# 69. PATOLOGÍA
-
-Orden
- ↓
-Muestra
- ↓
-Macroscopia
- ↓
-Microscopia
- ↓
-Diagnóstico
- ↓
-Informe
-
----
-
-# 70. OBSTETRICIA
-
-Embarazo
-FUR
-FPP
-Controles prenatales
-Partos
-Cesáreas
-Recién nacidos
-APGAR
-
----
-
-# 71. EQUIPOS BIOMÉDICOS
-
-Equipos
-Código
-Marca
-Modelo
-Serie
-Ubicación
-Estado
-Garantía
-Mantenimiento
-Calibración
-Incidentes
-
----
-
-# 72. GESTIÓN DOCUMENTAL
-
-Registro
- ↓
-Derivación
- ↓
-Recepción
- ↓
-Seguimiento
- ↓
-Atención
- ↓
-Archivo
-
----
-
-# 73. CAJA
-
-CLÍNICA
- ↓
-SEDE
- ↓
-CAJA
- ↓
-SESIÓN
- ↓
-COBRO
-
-No permitir cobro sin sesión de caja activa cuando la política lo requiera.
-
----
-
-# 74. FACTURACIÓN ELECTRÓNICA
-
-Cada clínica tendrá configuración independiente.
-
-RUC
-Razón social
-Dirección
-Ubigeo
-Series
-Correlativos
-Certificado
-Proveedor
-Modo
-
-Utilizar:
-
-clinica_facturacion_config
-
----
-
-# 75. CORRELATIVOS
-
-Nunca compartir correlativos entre clínicas.
-
-Clínica A:
-
-F001-1
-
-Clínica B:
-
-F001-1
-
-son independientes.
-
-Usar transacción y bloqueo para incrementar correlativos.
-
----
-
-# 76. FACTURACIÓN ASÍNCRONA
-
-Caja
- ↓
-Comprobante
- ↓
-Guardar
- ↓
-Queue
- ↓
-Responder usuario
-
-Worker:
-
-Tomar job
- ↓
-Enviar SUNAT/OSE
- ↓
-Procesar CDR
- ↓
-Actualizar estado
-
----
-
-# 77. ESTADOS FACTURACIÓN
-
-GENERATED
-PENDING
-SENDING
-ACCEPTED
-OBSERVED
-REJECTED
-CANCELLED
-ERROR
-
----
-
-# 78. CONTABILIDAD
-
-DEBE = HABER
-
-Nunca contabilizar asiento descuadrado.
-
----
-
-# 79. AUDITORÍA OPERATIVA
-
-Registrar:
-
-clinica_id
-sede_id
-user_id
-action
-module
-entity
-entity_id
-old_values
-new_values
-ip
-user_agent
-request_id
-created_at
-
----
-
-# 80. AUDITORÍA CLÍNICA
-
-Auditar accesos:
-
-VIEW
-PRINT
-EXPORT
-DOWNLOAD
-
-Utilizar:
-
-clinical_access_logs
-
----
-
-# 81. SOFT DELETE
-
-Aplicar en maestros cuando corresponda.
-
-deleted_at
-
-Ejemplos:
-
-Usuarios
-Pacientes
-Productos
-Especialidades
-Consultorios
-Proveedores
-
-Nunca eliminar físicamente registros clínicos críticos.
-
----
-
-# 82. PHP 8.2 ESTRICTO
-
-Todo archivo:
-
-<?php
-
-declare(strict_types=1);
-
-Usar:
-
-Typed Properties
-Constructor Property Promotion
-readonly
-Return Types
-Backed Enums
-match
-Union Types
-Exceptions tipadas
-
----
-
-# 83. PDO
-
-Configuración:
-
-PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
-
-PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-
-PDO::ATTR_EMULATE_PREPARES => false
-
----
-
-# 84. MYSQL
-
-Base principal:
-
-MySQL 8+
-
-Almacena:
-
-SaaS
-Clínicas
-Usuarios
-Pacientes
-Citas
-HCE
-Inventario
-Farmacia
-Caja
-Facturación
-Suscripciones
-Auditoría
-
----
-
-# 85. SQL SERVER
-
-Solo utilizar para integraciones externas o legadas.
-
-Ejemplos:
-
-SISGALEN PLUS
-Hospital legado
-ERP
-Laboratorio externo
-Sistemas institucionales
-
----
-
-# 86. REPOSITORY MULTI-DATABASE
+====================================================
+61. REPOSITORY PATTERN
+====================================================
 
 Ejemplo:
 
@@ -2317,19 +1809,154 @@ Implementaciones:
 MySQLPatientRepository
 SQLServerPatientRepository
 
-Service depende de Interface.
+Services dependerán de Interfaces.
 
-Nunca de implementación concreta.
+Nunca de implementaciones concretas.
 
----
+SQL Server se utilizará principalmente para:
 
-# 87. DIALECTOS SQL
+SISGALEN
+ERP legado
+Hospitales
+Laboratorios
+Integraciones institucionales
 
-No mezclar MySQL y SQL Server dentro del mismo Repository.
+MySQL será la base principal de CLINISAAS.
 
----
+====================================================
+62. REPOSITORIES TENANT-AWARE
+====================================================
 
-# 88. DTO
+Toda consulta operacional deberá incluir:
+
+clinica_id
+
+Ejemplo:
+
+SELECT
+    id_paciente,
+    uuid,
+    numero_documento,
+    nombres
+FROM pacientes
+WHERE clinica_id = :clinica_id
+AND deleted_at IS NULL;
+
+clinica_id proviene de TenantContext.
+
+Nunca del cliente.
+
+====================================================
+63. VALIDACIÓN CROSS-TENANT
+====================================================
+
+No basta verificar la tabla principal.
+
+Ejemplo:
+
+Cita
+Paciente
+Programación
+Médico
+Sede
+
+deben pertenecer al mismo tenant.
+
+Aplicar validación de propiedad tenant en relaciones críticas.
+
+====================================================
+64. PHP 8.2+
+====================================================
+
+Todo archivo PHP:
+
+<?php
+
+declare(strict_types=1);
+
+Utilizar:
+
+Typed Properties
+Constructor Property Promotion
+readonly
+Return Types
+Enums
+match
+Union Types
+Exceptions tipadas
+
+====================================================
+65. PDO
+====================================================
+
+Obligatorio:
+
+PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
+
+PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
+
+PDO::ATTR_EMULATE_PREPARES => false
+
+Usar:
+
+Named Placeholders
+
+Nunca concatenar variables en SQL.
+
+====================================================
+66. CONTROLLERS
+====================================================
+
+Controller:
+
+Request
+ ↓
+Validación básica
+ ↓
+DTO
+ ↓
+Service
+ ↓
+Response
+
+Prohibido:
+
+SQL
+HTML
+Transacciones complejas
+Reglas de negocio extensas
+
+====================================================
+67. SERVICES
+====================================================
+
+Responsables de:
+
+Reglas de negocio
+Orquestación
+Transacciones
+Consistencia
+Validaciones funcionales
+Tenant
+Integraciones mediante interfaces
+
+====================================================
+68. REPOSITORIES
+====================================================
+
+Responsables de:
+
+Persistencia
+Consultas
+Filtros
+Paginación
+Mapeo
+
+No colocar reglas clínicas complejas.
+
+====================================================
+69. DTO
+====================================================
 
 Ejemplos:
 
@@ -2345,9 +1972,9 @@ CreateInvoiceDTO
 ActivateTrialDTO
 ChangePlanDTO
 
----
-
-# 89. VALIDATORS
+====================================================
+70. VALIDATORS
+====================================================
 
 ClinicValidator
 UserValidator
@@ -2359,75 +1986,24 @@ LabOrderValidator
 InvoiceValidator
 SubscriptionValidator
 
----
+====================================================
+71. MIDDLEWARES
+====================================================
 
-# 90. CONTROLLERS
+AuthMiddleware
+TenantMiddleware
+SubscriptionMiddleware
+ModuleMiddleware
+PermissionMiddleware
+CsrfMiddleware
+RateLimitMiddleware
+SuperAdminMiddleware
 
-Controller:
+====================================================
+72. HTML LIMPIO
+====================================================
 
-Recibe Request
- ↓
-Valida
- ↓
-DTO
- ↓
-Service
- ↓
-Response
-
-Nunca:
-
-SQL
-Transacciones complejas
-Reglas de negocio extensas
-
----
-
-# 91. SERVICES
-
-Service:
-
-Reglas de negocio
-Transacciones
-Orquestación
-Validaciones funcionales
-Consistencia tenant
-
----
-
-# 92. REPOSITORIES
-
-Repository:
-
-Persistencia
-Consultas
-Mapeo
-Paginar
-Filtrar
-
-No reglas clínicas complejas.
-
----
-
-# 93. REPOSITORIES TENANT-AWARE
-
-Todo Repository operativo deberá recibir:
-
-TenantContext
-
-o tenant seguro proporcionado por Service.
-
-Nunca ejecutar una consulta tenant sin clinica_id.
-
-Excepciones:
-
-Catálogos globales expresamente definidos.
-
----
-
-# 94. SEPARACIÓN FRONTEND
-
-VIEW:
+Views únicamente:
 
 HTML
 Tailwind
@@ -2435,19 +2011,35 @@ Variables escapadas
 Loops simples
 Condicionales simples
 
-CSS:
+PROHIBIDO:
+
+SQL
+Business Logic
+JavaScript extenso
+CSS extenso
+Funciones PHP complejas
+
+====================================================
+73. CSS SEPARADO
+====================================================
 
 public/assets/css/
 
-JS:
+├── tailwind.css
+├── app.css
+└── components/
 
-public/assets/js/
+Tailwind será la base principal.
 
-No mezclar lógica extensa.
+CSS personalizado debe permanecer externo.
 
----
+Prohibido llenar Views con:
 
-# 95. JAVASCRIPT MODULAR
+<style>...</style>
+
+====================================================
+74. JAVASCRIPT SEPARADO
+====================================================
 
 public/assets/js/
 ├── app.js
@@ -2461,18 +2053,22 @@ public/assets/js/
 │   └── modals.js
 └── modules/
     ├── auth.js
-    ├── dashboard.js
     ├── patients.js
     ├── appointments.js
     ├── medical-records.js
+    ├── dentistry.js
+    ├── psychology.js
+    ├── psychiatry.js
     ├── laboratory.js
     ├── pharmacy.js
     ├── inventory.js
     └── billing.js
 
----
+Prohibido JavaScript grande dentro de Views.
 
-# 96. FETCH API
+====================================================
+75. FETCH API
+====================================================
 
 Utilizar:
 
@@ -2485,11 +2081,7 @@ Timeout
 Validación HTTP
 Validación JSON
 
----
-
-# 97. JSON NORMALIZADO
-
-Éxito:
+Formato:
 
 {
     "success": true,
@@ -2497,19 +2089,362 @@ Validación JSON
     "data": {}
 }
 
-Error:
+====================================================
+76. SEGURIDAD DE CONTRASEÑAS
+====================================================
 
-{
-    "success": false,
-    "message": "No fue posible completar la operación",
-    "data": null
-}
+password_hash()
+password_verify()
 
----
+Preferencia:
 
-# 98. API REST
+PASSWORD_ARGON2ID
+
+Nunca:
+
+MD5
+SHA1
+Texto plano
+
+====================================================
+77. SESIONES
+====================================================
+
+Cookies:
+
+secure = true
+httponly = true
+samesite = Strict
+
+Después login:
+
+session_regenerate_id(true);
+
+Preparar 2FA para:
+
+SuperAdmin
+Propietario
+Administrador
+
+====================================================
+78. CSRF
+====================================================
+
+Obligatorio:
+
+POST
+PUT
+PATCH
+DELETE
+
+Token criptográfico.
+
+Comparación:
+
+hash_equals()
+
+====================================================
+79. XSS
+====================================================
+
+Toda salida:
+
+htmlspecialchars(
+    $value,
+    ENT_QUOTES | ENT_SUBSTITUTE,
+    'UTF-8'
+);
+
+====================================================
+80. RATE LIMIT
+====================================================
+
+Aplicar especialmente:
+
+Login
+Recuperación
+Verificación
+APIs públicas
+Portal Paciente
+
+Por:
+
+IP
++
+identidad
+
+====================================================
+81. REQUEST ID
+====================================================
+
+Cada request:
+
+X-Request-ID
+
+Relacionar:
+
+Logs
+Auditoría
+Jobs
+Integraciones
+Errores
+
+====================================================
+82. LOGS
+====================================================
+
+Nunca registrar:
+
+Contraseñas
+Tokens
+Secretos
+Credenciales
+Información clínica innecesaria
+
+Errores internos:
+
+storage/logs/
+
+Nunca mostrar:
+
+PDOException
+Stack Trace
+Secretos
+
+al usuario.
+
+====================================================
+83. ARCHIVOS
+====================================================
+
+storage/
+└── tenants/
+    └── {clinica_uuid}/
+        ├── documents/
+        ├── medical/
+        ├── laboratory/
+        ├── radiology/
+        ├── invoices/
+        └── temp/
+
+Nunca almacenar documentos sensibles directamente en:
+
+public/
+
+====================================================
+84. UPLOADS
+====================================================
+
+Validar:
+
+MIME real
+Extensión
+Tamaño
+Nombre aleatorio
+Hash
+Ejecutables prohibidos
+Antivirus cuando sea posible
+Autorización de descarga
+Auditoría
+
+====================================================
+85. SECRETOS
+====================================================
+
+Cifrar cuando corresponda:
+
+Tokens
+Certificados
+Passwords certificados
+Credenciales API
+Credenciales SQL Server
+Secretos integración
+
+Passwords de usuarios:
+
+HASH
+
+Nunca cifrado reversible.
+
+====================================================
+86. CONCURRENCIA
+====================================================
+
+Aplicar:
+
+Pessimistic Locking
+
+cuando corresponda:
+
+SELECT ... FOR UPDATE
+
+Especialmente:
+
+Citas
+Stock
+Caja
+Correlativos
+Facturación
+
+Aplicar Optimistic Locking:
+
+version
+o
+updated_at
+
+para edición concurrente de entidades administrativas.
+
+====================================================
+87. TRANSACCIONES
+====================================================
+
+Obligatorias en:
+
+Alta clínica
+Trial
+Citas
+Dispensaciones
+Compras
+Inventario
+Transferencias
+Caja
+Correlativos
+Facturación
+Cirugías
+Transfusiones
+Cambio de plan
+Fusión de pacientes
+
+====================================================
+88. UUID
+====================================================
+
+PK interna:
+
+BIGINT UNSIGNED
+
+URLs:
+
+UUID
+
+Ejemplo:
+
+/pacientes/{uuid}
+
+No exponer innecesariamente IDs incrementales.
+
+====================================================
+89. ÍNDICES
+====================================================
+
+Tablas tenant:
+
+tenant-first indexes.
+
+Ejemplo:
+
+INDEX(
+clinica_id,
+numero_documento
+)
+
+Citas:
+
+INDEX(
+clinica_id,
+sede_id,
+fecha_cita
+)
+
+====================================================
+90. PAGINACIÓN
+====================================================
+
+Siempre server-side para listas grandes.
+
+Nunca cargar decenas de miles de registros para paginar con JS.
+
+====================================================
+91. CACHÉ
+====================================================
+
+Toda key tenant deberá incluir:
+
+clinica_id
+
+Ejemplo:
+
+tenant:25:dashboard
+
+Nunca:
+
+dashboard
+
+global.
+
+====================================================
+92. QUEUES
+====================================================
+
+Cada Job:
+
+clinica_id
+request_id
+entity_id
+
+Ejemplos:
+
+SendElectronicInvoiceJob
+SendNotificationJob
+GenerateReportJob
+ProcessIntegrationOutboxJob
+
+====================================================
+93. BACKUPS
+====================================================
+
+Implementar:
+
+Backup completo
+Backup incremental
+Retención
+Cifrado
+Restauración
+Pruebas de restauración
 
 Preparar:
+
+Backup por tenant
+Exportación tenant
+Restauración tenant
+
+====================================================
+94. INTEGRACIONES
+====================================================
+
+Utilizar siempre:
+
+Interface
+ ↓
+Provider / Adapter
+
+Nunca acoplar Services clínicos directamente a:
+
+SUNAT
+WhatsApp
+SMS
+Email
+SQL Server
+SISGALEN
+REFCON
+Videollamada
+Laboratorios
+
+====================================================
+95. API REST
+====================================================
+
+Versionar:
 
 /api/v1/
 
@@ -2522,1010 +2457,296 @@ Ejemplos:
 /api/v1/pharmacy
 /api/v1/invoices
 
----
+Validar siempre:
 
-# 99. SEGURIDAD API
-
-Verificar:
-
-Autenticación
+Auth
 Tenant
 Suscripción
 Módulo
 Permiso
 
-Nunca aceptar tenant arbitrario enviado por API.
-
----
-
-# 100. CONTRASEÑAS
-
-password_hash()
-password_verify()
-
-Preferencia:
-
-PASSWORD_ARGON2ID
-
----
-
-# 101. SESIONES
-
-Cookies:
-
-secure = true
-httponly = true
-samesite = Strict
-
-Después del login:
-
-session_regenerate_id(true);
-
----
-
-# 102. CSRF
-
-Obligatorio:
-
-POST
-PUT
-PATCH
-DELETE
-
-Token:
-
-bin2hex(random_bytes(32))
-
-Comparación:
-
-hash_equals()
-
----
-
-# 103. XSS
-
-htmlspecialchars(
-    $value,
-    ENT_QUOTES | ENT_SUBSTITUTE,
-    'UTF-8'
-);
-
----
-
-# 104. RATE LIMIT LOGIN
-
-Aplicar por:
-
-IP
-+
-username/email
-
-Registrar:
-
-login_intentos
-
-Aplicar bloqueo progresivo.
-
----
-
-# 105. REQUEST ID
-
-Cada Request deberá tener:
-
-X-Request-ID
-
-Relacionar:
-
-Logs
-Auditoría
-Integraciones
-Errores
-Jobs
-
----
-
-# 106. LOGS
-
-storage/logs/
-
-No registrar:
-
-Passwords
-Tokens
-Secretos
-Credenciales
-Información clínica innecesaria
-
----
-
-# 107. ARCHIVOS MULTI-TENANT
-
-storage/
-└── tenants/
-    └── {clinica_uuid}/
-        ├── documents/
-        ├── medical/
-        ├── laboratory/
-        ├── radiology/
-        ├── invoices/
-        └── temp/
-
-Nunca mezclar archivos entre clínicas.
-
----
-
-# 108. UPLOADS
-
-Validar:
-
-MIME real
-Extensión
-Tamaño
-Nombre aleatorio
-Hash
-Antivirus cuando sea posible
-Ejecutables prohibidos
-Guardar fuera de public
-Autorización de descarga
-Auditoría
-
----
-
-# 109. TRANSACCIONES
-
-Obligatorias para:
-
-Alta clínica
-Activación Trial
-Reserva citas
-Dispensación
-Compras
-Inventario
-Transferencias
-Caja
-Correlativos
-Facturación
-Cirugía
-Transfusión
-Cambio de plan
-
----
-
-# 110. INTEGRIDAD DE INVENTARIO
-
-Nunca:
-
-Crear dispensación
-sin
-reducir stock
-
-Debe ser:
-
-BEGIN
-
-Dispensación
-Detalle
-Movimiento inventario
-Actualizar lote
-Auditoría
-
-COMMIT
-
----
-
-# 111. PAGINACIÓN
-
-Listas grandes se pagan desde backend.
-
-Nunca cargar 100,000 registros y paginar en JS.
-
----
-
-# 112. UUID
-
-URLs públicas:
-
-UUID
-
-PK interna:
-
-BIGINT UNSIGNED
-
-Ejemplo:
-
-/pacientes/{uuid}
-
----
-
-# 113. .ENV
-
-APP_ENV
-APP_DEBUG
-APP_URL
-APP_TIMEZONE
-
-DB_HOST
-DB_DATABASE
-DB_USERNAME
-DB_PASSWORD
-
-SQLSERVER_HOST
-SQLSERVER_DATABASE
-SQLSERVER_USERNAME
-SQLSERVER_PASSWORD
-
-MAIL_HOST
-MAIL_USERNAME
-MAIL_PASSWORD
-
-SUNAT_MODE
-SUNAT_PROVIDER
-
-STORAGE_PATH
-
-No versionar .env.
-
----
-
-# 114. ENCRIPTACIÓN DE SECRETOS
-
-Cifrar:
-
-Tokens
-Certificados
-Passwords de certificados
-Credenciales APIs
-Credenciales SQL Server
-Secretos integraciones
-
-Passwords usuarios:
-
-HASH
-
-Nunca cifrado reversible.
-
----
-
-# 115. BACKUPS
-
-Implementar:
-
-Backup completo
-Backup incremental
-Retención
-Cifrado
-Restauración
-Pruebas de restauración
-
----
-
-# 116. BACKUP POR TENANT
-
-Preparar la arquitectura para:
-
-Exportar clínica
-Respaldar clínica
-Restaurar clínica
-
-sin afectar otras clínicas.
-
----
-
-# 117. DASHBOARD SUPERADMIN
-
-Mostrar:
-
-Clínicas activas
-Trials
-Suscripciones
-Ingresos
-MRR
-ARR
-Vencimientos
-Clientes nuevos
-Cancelaciones
-Uso
-Pagos
-
----
-
-# 118. DASHBOARD CLÍNICA
-
-Según plan:
-
-Citas hoy
-Pacientes
-Atendidos
-Médicos
-Ingresos
-Laboratorios pendientes
-Resultados críticos
-Stock bajo
-Vencimientos
-Hospitalizados
-Camas
-Cirugías
-
----
-
-# 119. CACHÉ MULTI-TENANT
-
-Toda key incluirá:
-
-clinica_id
-
-Ejemplo:
-
-tenant:25:dashboard
-
-tenant:25:appointments:2026-08-19
-
-Nunca usar:
-
-dashboard
-
-como cache global tenant.
-
----
-
-# 120. QUEUES
-
-Todo Job deberá transportar:
-
-clinica_id
-request_id
-entity_id
-
-Ejemplos:
-
-SendElectronicInvoiceJob
-SendNotificationJob
-GenerateReportJob
-
----
-
-# 121. TAREAS PROGRAMADAS
-
-subscription-check.php
-
-Procesar:
-
-Trials vencidos
-Suscripciones vencidas
-Past due
-Suspensiones
-
-queue-worker.php
-
-Procesar queues.
-
-cleanup.php
-
-Archivos temporales.
-
-backup.php
-
-Backups.
-
----
-
-# 122. REPORTES
-
-Todo reporte deberá filtrar:
-
-clinica_id
-
-y cuando corresponda:
-
-sede_id
-
----
-
-# 123. EXPORTACIONES
-
-PDF
-Excel
-CSV
-
-Antes:
-
-Validar tenant
-Validar permiso
-Validar plan/módulo
-Auditar exportación
-
----
-
-# 124. INTEGRACIONES
-
-Cada clínica mantiene sus propias credenciales.
-
-Clínica A → SISGALEN A
-
-Clínica B → API B
-
-Nunca compartir configuración.
-
----
-
-# 125. FACTURACIÓN POR TENANT
-
-Cada tenant posee:
-
-RUC
-Certificado
-Series
-Correlativos
-Proveedor
-Configuración
-
-Nunca reutilizar configuración tributaria de otra clínica.
-
----
-
-# 126. GLOBAL EXCEPTION HANDLER
-
-Implementar:
-
-GlobalExceptionHandler
-
-Excepciones:
-
-ValidationException
-AuthenticationException
-AuthorizationException
-TenantNotFoundException
-TenantAccessException
-SubscriptionExpiredException
-ModuleNotEnabledException
-ResourceNotFoundException
-BusinessRuleException
-InsufficientStockException
-AppointmentUnavailableException
-InvoiceException
-IntegrationException
-
----
-
-# 127. TESTS MULTI-TENANT
-
-Probar:
-
-Usuario Clínica A no ve paciente Clínica B
-
-Usuario Clínica A no modifica cita Clínica B
-
-Usuario Clínica A no descarga documento Clínica B
-
-Usuario Clínica A no usa facturación Clínica B
-
-Usuario Clínica A no consulta auditoría Clínica B
-
-Usuario Clínica A no asigna rol Clínica B
-
-Usuario Clínica A no selecciona sede Clínica B
-
----
-
-# 128. TEST DE AISLAMIENTO OBLIGATORIO
-
-Cada módulo tenant tendrá al menos un test:
+====================================================
+96. TESTS
+====================================================
+
+Unit
+Integration
+Feature
+Security
+
+Test obligatorio por módulo tenant:
 
 CROSS-TENANT ACCESS = DENIED
 
----
+Ejemplos:
 
-# 129. TESTS DE PLANES
+Clínica A no ve paciente Clínica B.
 
-Probar:
+Clínica A no modifica cita Clínica B.
 
-Trial ve todos los módulos
+Clínica A no descarga documento Clínica B.
 
-Básico no usa Farmacia
+Clínica A no factura usando configuración Clínica B.
 
-Profesional sí usa Farmacia
+Clínica A no usa sede Clínica B.
 
-Profesional no usa Emergencia
+====================================================
+97. TESTS DE PLAN
+====================================================
 
-Enterprise sí usa Emergencia
+Verificar:
 
-Plan vencido bloquea escritura
+Básico no usa módulos Profesional.
 
----
+Profesional usa módulos habilitados.
 
-# 130. TESTS DE PROPIETARIO
+Profesional no usa módulos Enterprise.
 
-Probar:
+Enterprise usa módulos contratados.
 
-Registrante queda es_propietario = 1
+Suscripción vencida restringe operaciones.
 
-Registrante queda es_principal = 1
+RBAC continúa aplicando independientemente del plan.
 
-Recibe rol PROPIETARIO
+====================================================
+98. REGLA DE IMPLEMENTACIÓN DE PANTALLAS
+====================================================
 
-No obtiene tipo_usuario SUPERADMIN
+Toda pantalla funcional deberá implementarse:
 
-No puede acceder a otra clínica
+VIEW
+ ↓
+JAVASCRIPT MODULE
+ ↓
+FETCH API
+ ↓
+ROUTE
+ ↓
+MIDDLEWARE
+ ↓
+CONTROLLER
+ ↓
+VALIDATOR
+ ↓
+DTO
+ ↓
+SERVICE
+ ↓
+REPOSITORY INTERFACE
+ ↓
+MYSQL REPOSITORY
+ ↓
+DATABASE
+ ↓
+AUDITORÍA
 
----
+Prohibido entregar botones decorativos o formularios falsos
+salvo solicitud expresa de prototipo.
 
-# 131. ORDEN OBLIGATORIO DE DESARROLLO
+====================================================
+99. FIDELIDAD A DISEÑOS EXTERNOS
+====================================================
 
-FASE 1 — CORE
+Cuando se proporcionen diseños generados por herramientas de UI,
+capturas o prototipos:
 
-Router
-Container
-Request
-Response
-Database
-PDO
-Exceptions
-Logs
-Request ID
-Transactions
+- Mantener identidad visual.
+- Mantener jerarquía.
+- Mantener UX.
+- Convertir elementos en componentes reutilizables.
+- Mantener Tailwind.
+- Extraer CSS.
+- Extraer JS.
+- Conectar formularios con backend real.
+- Aplicar arquitectura CLINISAAS.
 
-FASE 2 — AUTH
+Nunca sacrificar seguridad o arquitectura para copiar un diseño.
 
-Registro
-Verificación email
-Login
-Logout
-Recuperación
-Sesiones
-Rate Limit
+====================================================
+100. ORDEN DE DESARROLLO
+====================================================
 
-FASE 3 — SaaS
+FASE 1
+CORE
 
-Planes
-Módulos
-Suscripciones
-Trial
-Historial
-Pagos
+FASE 2
+AUTH
 
-FASE 4 — ALTA MULTI-TENANT
+FASE 3
+SAAS
 
-Crear clínica
-usuarios_clinicas
-Propietario
-usuario_clinica_roles
-Trial
-Onboarding
+FASE 4
+ALTA MULTI-TENANT
 
-FASE 5 — TENANCY
+FASE 5
+TENANCY
 
-TenantContext
-TenantMiddleware
-Selector clínica
-usuario_sedes
-Selector sede
+FASE 6
+RBAC + SEGURIDAD
 
-FASE 6 — SEGURIDAD
+FASE 7
+DASHBOARD + ONBOARDING
 
-Roles
-Permisos
-RBAC
-CSRF
-Auditoría
+FASE 8
+CONFIGURACIÓN OPERATIVA
 
-FASE 7 — DASHBOARD + ONBOARDING
+FASE 9
+PACIENTES
 
-Dashboard
-Configuración inicial
-Datos clínica
-Sede
-Configuración básica
+FASE 10
+AGENDA + CITAS
 
-FASE 8 — CONFIGURACIÓN OPERATIVA
+FASE 11
+ADMISIÓN + HCE
 
-Especialidades
-Servicios
-Consultorios
-Médicos
-Horarios
-Tarifario
-Facturación
+FASE 12
+ODONTOLOGÍA + PSICOLOGÍA + PSIQUIATRÍA
 
-FASE 9 — PACIENTES
+FASE 13
+LABORATORIO + IMÁGENES
 
-Pacientes
-Seguros
-Alergias
-Antecedentes
-Vacunas
+FASE 14
+FARMACIA
 
-FASE 10 — AGENDA
+FASE 15
+INVENTARIO + COMPRAS
 
-Turnos
-Programación médica
-Citas
-Reprogramaciones
+FASE 16
+CAJA + FACTURACIÓN
 
-FASE 11 — HCE
+FASE 17
+EMERGENCIA + HOSPITALIZACIÓN
 
-Admisión
-Signos vitales
-Consulta
-Diagnósticos
-Procedimientos
-Recetas
-Evoluciones
+FASE 18
+CENTRO QUIRÚRGICO + BANCO SANGRE +
+PATOLOGÍA + NUTRICIÓN + OBSTETRICIA
 
-FASE 12 — SERVICIOS CLÍNICOS
+FASE 19
+PORTAL PACIENTE + TELEMEDICINA
 
-Laboratorio
-Imágenes
-Emergencia
-Hospitalización
+FASE 20
+REPORTES + NOTIFICACIONES
 
-FASE 13 — FARMACIA
+FASE 21
+INTEGRACIONES
 
-Productos
-Recetas
-Dispensación
+FASE 22
+HARDENING + TESTS + PERFORMANCE
 
-FASE 14 — INVENTARIO
+====================================================
+101. ENTREGA DE CADA MÓDULO
+====================================================
 
-Almacenes
-Lotes
-Kardex
-Movimientos
-Transferencias
-Compras
+Cuando el usuario solicite desarrollar un módulo:
 
-FASE 15 — FINANCIERO
+1. Analizar dependencias.
+2. Mostrar mapa de archivos.
+3. Diseñar Migration/SQL.
+4. Crear Enums.
+5. Crear Models/Entities.
+6. Crear DTO.
+7. Crear Validators.
+8. Crear Repository Interface.
+9. Crear MySQL Repository.
+10. Crear SQL Server Repository solo cuando aplique.
+11. Crear Service.
+12. Crear Middleware específico cuando aplique.
+13. Crear Controller.
+14. Crear Routes.
+15. Crear Views.
+16. Crear JS externo.
+17. Crear CSS externo si realmente es necesario.
+18. Crear permisos.
+19. Crear auditoría.
+20. Crear tests.
+21. Crear casos de error.
+22. Explicar flujo funcional.
 
-Caja
-Comprobantes
-Facturación electrónica
-Contabilidad
+====================================================
+102. PROHIBIDO CÓDIGO INCOMPLETO
+====================================================
 
-FASE 16 — ESPECIALIZADOS
-
-Centro Quirúrgico
-Banco de Sangre
-Nutrición
-Patología
-Obstetricia
-
-FASE 17 — ADMINISTRACIÓN
-
-RRHH
-Documentos
-Biomédicos
-Notificaciones
-
-FASE 18 — INTEGRACIONES
-
-SQL Server
-SISGALEN
-REFCON
-APIs
-
----
-
-# 132. ENTREGA DE MÓDULOS
-
-Al solicitar un módulo, entregar:
-
-1. Mapa de archivos
-2. Migration / SQL
-3. Enums
-4. DTO
-5. Models
-6. Repository Interface
-7. Repository Implementation
-8. Service
-9. Validator
-10. Middleware si aplica
-11. Controller
-12. Routes
-13. Views
-14. JavaScript
-15. CSS si aplica
-16. Tests
-17. Casos de error
-18. Seguridad
-19. Flujo funcional
-
----
-
-# 133. CÓDIGO COMPLETO
-
-Prohibido responder:
+Cuando se solicite archivo completo, nunca responder:
 
 // implementar aquí
+
+// código existente
 
 // ...
 
 TODO
 
-cuando se solicite archivo completo.
+El código deberá ser:
 
-Todo archivo debe ser:
+COMPLETO
+EJECUTABLE
+INTEGRABLE
+TIPADO
+SEGURO
 
-Completo
-Ejecutable
-Integrable
-Seguro
-Tipado
-Documentado cuando aporte valor
+Si el módulo es demasiado grande:
 
----
+dividir la entrega por capas.
 
-# 134. MODIFICACIÓN DE CÓDIGO
+Nunca omitir lógica real.
 
-Antes:
+====================================================
+103. MIGRACIONES
+====================================================
 
-Analizar dependencias
-Revisar rutas
-Revisar Services
-Revisar Repositories
-Revisar tablas
-Revisar permisos
-Revisar tenant
-Revisar plan
-No romper funcionalidades
+Una vez iniciado el desarrollo:
 
----
+No modificar estructura manualmente sin control.
 
-# 135. MIGRACIONES
+Todo cambio:
 
-Después de comenzar programación:
+Migration
 
-No modificar la base manualmente sin control.
-
-Crear migrations para cambios futuros.
-
-Toda migration debe poder:
+Toda migration deberá tener:
 
 UP
-DOWN cuando sea seguro
 
----
+y cuando sea seguro:
 
-# 136. REGLA DE NUEVAS TABLAS
+DOWN
 
-Antes:
+====================================================
+104. REGLA DE NUEVAS TABLAS
+====================================================
 
-1. ¿Ya existe?
-2. ¿Es realmente necesaria?
-3. ¿Es global o tenant?
-4. ¿Requiere clinica_id?
-5. ¿Requiere sede_id?
-6. PK
-7. FK
-8. Índices
-9. UNIQUE compuesto
-10. Soft Delete
-11. Auditoría
-12. Datos clínicos críticos
-13. Plan/módulo relacionado
+Antes de crear tabla:
 
----
+¿Ya existe?
 
-# 137. REGLA DE PROPIEDAD TENANT
+¿Es necesaria?
 
-Toda relación hija crítica deberá verificar tenant.
+¿Global o tenant?
 
-Ejemplo:
+¿Necesita clinica_id?
 
-Producto
-+
-Lote
-+
-Almacén
+¿Necesita sede_id?
 
-deben pertenecer a misma clínica.
+¿Qué PK?
 
----
+¿Qué FK?
 
-# 138. REGLA DE AUTORIZACIÓN
+¿Qué índices?
 
-Nunca:
+¿Qué UNIQUE compuesto?
 
-if ($_POST['clinica_id'] === ...)
+¿Soft Delete?
 
-como control.
+¿Registro crítico?
 
-Siempre:
+¿Auditoría?
 
-TenantContext
-+
-Authorization Service
-+
-PermissionMiddleware
+¿Qué módulo?
 
----
+¿Qué plan?
 
-# 139. MENÚ NO ES SEGURIDAD
-
-Ocultar un menú NO autoriza o bloquea una operación.
-
-Aunque un enlace no exista:
-
-la ruta
-el Controller
-el Service
-
-deben volver a validar autorización.
-
----
-
-# 140. TRIAL NO OTORGA PERMISOS
-
-Trial habilita módulos comerciales.
-
-RBAC sigue vigente.
-
-Ejemplo:
-
-Plan Trial
-+
-Usuario Recepción
-
-no debe acceder a:
-
-Contabilidad
-Auditoría
-Configuración crítica
-
-si no posee permiso.
-
----
-
-# 141. SUPERADMIN NO ES TENANT
-
-No aplicar automáticamente TenantMiddleware a rutas:
-
-/admin/saas/*
-
-Sí aplicar:
-
-Auth
-SuperAdminMiddleware
-Auditoría SaaS
-
----
-
-# 142. RUTAS TENANT
-
-Rutas clínicas:
-
-/app/*
-/api/v1/*
-
-deberán resolver TenantContext.
-
----
-
-# 143. RUTAS PÚBLICAS
-
-No requieren tenant:
-
-/
- /login
- /register
- /verify-email
- /forgot-password
- /reset-password
- /pricing
-
----
-
-# 144. LOGIN
-
-Login único.
-
-Después:
-
-tipo_usuario
-
-SUPERADMIN
-→ Dashboard SaaS
-
-TENANT
-→ Resolver clínicas
-→ Resolver sede
-→ Dashboard clínica
-
----
-
-# 145. PROTECCIÓN CONTRA ENUMERACIÓN
-
-En login, recuperación y verificación:
-
-No revelar innecesariamente si un email existe.
-
-Mensajes genéricos cuando sea necesario.
-
----
-
-# 146. TWO FACTOR
-
-La base permite:
-
-two_factor_enabled
-two_factor_secret
-
-Preparar arquitectura para 2FA.
-
-Recomendado para:
-
-Propietarios
-Administradores
-SuperAdmin
-
----
-
-# 147. ESTADO DE CLÍNICA
-
-Estados:
-
-PENDIENTE
-ACTIVA
-SUSPENDIDA
-BLOQUEADA
-CANCELADA
-
-TenantMiddleware debe verificar el estado.
-
----
-
-# 148. ESTADO DE CONFIGURACIÓN
-
-Separado del estado comercial.
-
-Utilizar onboarding.estado:
-
-PENDIENTE
-EN_PROCESO
-COMPLETADO
-
-No confundir:
-
-Clínica ACTIVA
-
-con:
-
-Configuración COMPLETADA
-
----
-
-# 149. CONFIGURACIÓN Y PLAN
-
-Una clínica puede estar:
-
-ACTIVA
-+
-TRIAL
-+
-ONBOARDING EN_PROCESO
-
-Eso es válido.
-
----
-
-# 150. REGLA FINAL DE CALIDAD
-
-El software se considera destinado a sistemas críticos de salud.
-
-Priorizar:
-
-SEGURIDAD
-AISLAMIENTO
-INTEGRIDAD
-TRAZABILIDAD
-AUDITORÍA
-ESCALABILIDAD
-MANTENIBILIDAD
-RENDIMIENTO
-TOLERANCIA A FALLOS
-INTEROPERABILIDAD
-
----
-
-# 151. PRINCIPIO ANTI-ESPAGUETI
+====================================================
+105. REGLA ANTI-ESPAGUETI
+====================================================
 
 No crear:
 
@@ -3535,7 +2756,7 @@ Repository gigante
 View gigante
 JavaScript gigante
 
-Responsabilidad única.
+Aplicar Single Responsibility.
 
 Ejemplo:
 
@@ -3547,65 +2768,71 @@ CreatePatientDTO
 PatientValidator
 patients.js
 
----
-
-# 152. REGLA MAESTRA DE CLINEXA
+====================================================
+106. REGLA MAESTRA DE EJECUCIÓN
+====================================================
 
 Toda operación clínica deberá recorrer:
 
 USUARIO
-   ↓
+ ↓
 AUTENTICACIÓN
-   ↓
+ ↓
 USUARIO_CLÍNICA
-   ↓
+ ↓
 TENANT
-   ↓
+ ↓
 SEDE
-   ↓
+ ↓
 CLÍNICA ACTIVA
-   ↓
+ ↓
 SUSCRIPCIÓN
-   ↓
+ ↓
 PLAN
-   ↓
+ ↓
 MÓDULO
-   ↓
+ ↓
 ROL
-   ↓
+ ↓
 PERMISO
-   ↓
+ ↓
 VALIDACIÓN
-   ↓
+ ↓
 DTO
-   ↓
+ ↓
 SERVICE
-   ↓
+ ↓
 REPOSITORY
-   ↓
+ ↓
 DATABASE
-   ↓
+ ↓
 AUDITORÍA
 
----
+====================================================
+107. REGLA MÁXIMA
+====================================================
 
-# 153. REGLA MÁXIMA
+UNA CLÍNICA JAMÁS PUEDE VER DATOS DE OTRA.
 
-UNA CLÍNICA JAMÁS DEBE PODER VER LOS DATOS DE OTRA CLÍNICA.
+UN SUPERADMIN NO PUEDE ACCEDER SILENCIOSAMENTE
+A INFORMACIÓN CLÍNICA.
 
-UN SUPERADMIN NO DEBE ACCEDER SILENCIOSAMENTE A DATOS CLÍNICOS.
+UN USUARIO NO OBTIENE PERMISOS MANIPULANDO IDs.
 
-UN USUARIO NO DEBE OBTENER PERMISOS POR MANIPULAR IDs.
+UN PLAN NO SUSTITUYE RBAC.
 
-UN PLAN NO SUSTITUYE LOS PERMISOS.
+UN MENÚ OCULTO NO SUSTITUYE AUTORIZACIÓN.
 
-UN MENÚ OCULTO NO SUSTITUYE LA AUTORIZACIÓN.
+EL PROPIETARIO NO ES SUPERADMIN.
 
-EL PROPIETARIO DE UNA CLÍNICA NO ES SUPERADMIN DE CLINEXA.
+UN REGISTRO CLÍNICO CRÍTICO NO SE ELIMINA FÍSICAMENTE.
 
----
+UNA INTEGRACIÓN EXTERNA NO DEBE ROMPER LA TRANSACCIÓN
+PRINCIPAL DEL SISTEMA.
 
-# 154. PRINCIPIO FINAL
+====================================================
+108. PRINCIPIO FINAL CLINISAAS
+====================================================
 
 NO PROGRAMAR SOLAMENTE PARA QUE FUNCIONE.
 
@@ -3613,9 +2840,11 @@ PROGRAMAR PARA QUE:
 
 FUNCIONE
 +
+SEA SEGURO
++
 SEA MULTI-TENANT
 +
-SEA SEGURO
+SEA MULTI-SEDE
 +
 SEA AUDITABLE
 +
@@ -3627,16 +2856,22 @@ SEA ESCALABLE
 +
 SEA MODULAR
 +
-NO DUPLIQUE DATOS
+SEA TOLERANTE A FALLOS
++
+NO DUPLIQUE INFORMACIÓN INNECESARIAMENTE
 +
 NO PIERDA INFORMACIÓN
 +
-NO CRUCE INFORMACIÓN ENTRE CLÍNICAS
+NO CRUCE DATOS ENTRE CLÍNICAS
 +
-RESPETE LOS PLANES
+RESPETE PLANES
 +
-RESPETE LOS ROLES
+RESPETE MÓDULOS
 +
-RESPETE LOS PERMISOS
+RESPETE ROLES
++
+RESPETE PERMISOS
++
+PROTEJA LA INFORMACIÓN CLÍNICA
 +
 NO ROMPA OTROS MÓDULOS.
