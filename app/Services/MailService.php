@@ -5,76 +5,73 @@ declare(strict_types=1);
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
-// Require Composer autoloader
 require_once __DIR__ . '/../../vendor/autoload.php';
 
 final class MailService
 {
-    public function sendVerificationCode(string $email, string $code): bool
-    {
-        error_log("=== CODIGO DE VERIFICACION PARA $email: $code ===");
-        $pass = getenv('SMTP_PASS') ?: '';
-        if (empty($pass) || $pass === 'tu_contraseña_de_aplicacion') {
-            error_log("Credenciales SMTP no configuradas. Saltando envio de email.");
-            return true;
-        }
+  public function sendVerificationCode(string $email, string $code): bool
+  {
+    error_log("=== CODIGO DE VERIFICACION PARA $email: $code ===");
+    $pass = getenv('SMTP_PASS') ?: '';
+    if (empty($pass) || $pass === 'tu_contraseña_de_aplicacion') {
+      error_log("Credenciales SMTP no configuradas. Saltando envio de email.");
+      return true;
+    }
 
-        // Check SMTP connection quickly before initializing PHPMailer to prevent 30-second hangs on Windows
-        $host = getenv('SMTP_HOST') ?: 'smtp.gmail.com';
-        $port = (int) (getenv('SMTP_PORT') ?: 587);
-        $conn = @fsockopen($host, $port, $errno, $errstr, 2.0);
-        if (!$conn) {
-            error_log("SMTP Port blocked or unreachable ($host:$port). Skipping email send to avoid hanging the page.");
-            return true; // Simulate success so the user can continue and use the code from the log
-        }
-        fclose($conn);
 
-        $mail = new PHPMailer(true);
+    $host = getenv('SMTP_HOST') ?: 'smtp.gmail.com';
+    $port = (int) (getenv('SMTP_PORT') ?: 587);
+    $conn = @fsockopen($host, $port, $errno, $errstr, 2.0);
+    if (!$conn) {
+      error_log("SMTP Port blocked or unreachable ($host:$port). Skipping email send to avoid hanging the page.");
+      return true;
+    }
+    fclose($conn);
 
-        try {
-            // Server settings
-            $mail->isSMTP();
-            $mail->Host       = $host;
-            $mail->SMTPAuth   = true;
-            $mail->Username   = getenv('SMTP_USER') ?: '';
-            $mail->Password   = getenv('SMTP_PASS') ?: '';
-            $mail->Port       = $port;
-            
-            if ($port === 465) {
-                $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
-            } else {
-                $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-            }
-            
-            // Fail fast if connection hangs (common in local XAMPP setups)
-            $mail->Timeout = 5;
-            
-            // Bypass SSL verification issues on local Windows environments
-            $mail->SMTPOptions = array(
-                'ssl' => array(
-                    'verify_peer' => false,
-                    'verify_peer_name' => false,
-                    'allow_self_signed' => true
-                )
-            );
+    $mail = new PHPMailer(true);
 
-            // Recipients
-            $fromEmail = getenv('SMTP_FROM_EMAIL') ?: 'no-reply@clinisaas.com';
-            $fromName = getenv('SMTP_FROM_NAME') ?: 'CliniSaaS';
-            $mail->setFrom($fromEmail, $fromName);
-            $mail->addAddress($email);
+    try {
 
-            // Añadir logo embebido
-            $logoPath = __DIR__ . '/../../public/assets/img/LogoLogin.png';
-            if (file_exists($logoPath)) {
-                $mail->addEmbeddedImage($logoPath, 'logo_clinisaas');
-            }
+      $mail->isSMTP();
+      $mail->Host       = $host;
+      $mail->SMTPAuth   = true;
+      $mail->Username   = getenv('SMTP_USER') ?: '';
+      $mail->Password   = getenv('SMTP_PASS') ?: '';
+      $mail->Port       = $port;
 
-            // Content
-            $mail->isHTML(true);
-            $mail->CharSet = 'UTF-8';
-            $mail->Subject = 'Tu código de verificación de CliniSaaS';
-            $mail->Body    = "
+      if ($port === 465) {
+        $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+      } else {
+        $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+      }
+
+
+      $mail->Timeout = 5;
+
+
+      $mail->SMTPOptions = array(
+        'ssl' => array(
+          'verify_peer' => false,
+          'verify_peer_name' => false,
+          'allow_self_signed' => true
+        )
+      );
+
+
+      $fromEmail = getenv('SMTP_FROM_EMAIL') ?: 'no-reply@clinisaas.com';
+      $fromName = getenv('SMTP_FROM_NAME') ?: 'CliniSaaS';
+      $mail->setFrom($fromEmail, $fromName);
+      $mail->addAddress($email);
+
+      $logoPath = __DIR__ . '/../../public/assets/img/LogoLogin.png';
+      if (file_exists($logoPath)) {
+        $mail->addEmbeddedImage($logoPath, 'logo_clinisaas');
+      }
+
+      $mail->isHTML(true);
+      $mail->CharSet = 'UTF-8';
+      $mail->Subject = 'Tu código de verificación de CliniSaaS';
+      $mail->Body    = "
             <html>
             <head>
               <title>Verificación de Correo</title>
@@ -161,78 +158,78 @@ final class MailService
             </html>
             ";
 
-            if (empty($mail->Username) || empty($mail->Password)) {
-                // If credentials are not set in .env, just log it and simulate success
-                error_log("No SMTP credentials found in .env, skipping real email send.");
-                return true;
-            }
+      if (empty($mail->Username) || empty($mail->Password)) {
 
-            $mail->send();
-            return true;
-        } catch (Exception $e) {
-            error_log("Message could not be sent. Mailer Error: {$mail->ErrorInfo}");
-            return false;
-        }
+        error_log("No SMTP credentials found in .env, skipping real email send.");
+        return true;
+      }
+
+      $mail->send();
+      return true;
+    } catch (Exception $e) {
+      error_log("Message could not be sent. Mailer Error: {$mail->ErrorInfo}");
+      return false;
     }
-    public function sendPasswordResetLink(string $email, string $name, string $resetUrl): bool
-    {
-        error_log("=== RESET PASSWORD LINK PARA $email: $resetUrl ===");
-        $pass = getenv('SMTP_PASS') ?: '';
-        if (empty($pass) || $pass === 'tu_contraseña_de_aplicacion') {
-            error_log("Credenciales SMTP no configuradas. Saltando envio de email.");
-            return true;
-        }
+  }
+  public function sendPasswordResetLink(string $email, string $name, string $resetUrl): bool
+  {
+    error_log("=== RESET PASSWORD LINK PARA $email: $resetUrl ===");
+    $pass = getenv('SMTP_PASS') ?: '';
+    if (empty($pass) || $pass === 'tu_contraseña_de_aplicacion') {
+      error_log("Credenciales SMTP no configuradas. Saltando envio de email.");
+      return true;
+    }
 
-        $host = getenv('SMTP_HOST') ?: 'smtp.gmail.com';
-        $port = (int) (getenv('SMTP_PORT') ?: 587);
-        $conn = @fsockopen($host, $port, $errno, $errstr, 2.0);
-        if (!$conn) {
-            error_log("SMTP Port blocked or unreachable ($host:$port). Skipping email send to avoid hanging the page.");
-            return true;
-        }
-        fclose($conn);
+    $host = getenv('SMTP_HOST') ?: 'smtp.gmail.com';
+    $port = (int) (getenv('SMTP_PORT') ?: 587);
+    $conn = @fsockopen($host, $port, $errno, $errstr, 2.0);
+    if (!$conn) {
+      error_log("SMTP Port blocked or unreachable ($host:$port). Skipping email send to avoid hanging the page.");
+      return true;
+    }
+    fclose($conn);
 
-        $mail = new PHPMailer(true);
+    $mail = new PHPMailer(true);
 
-        try {
-            $mail->isSMTP();
-            $mail->Host       = $host;
-            $mail->SMTPAuth   = true;
-            $mail->Username   = getenv('SMTP_USER') ?: '';
-            $mail->Password   = getenv('SMTP_PASS') ?: '';
-            $mail->Port       = $port;
-            
-            if ($port === 465) {
-                $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
-            } else {
-                $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-            }
-            
-            $mail->Timeout = 5;
-            
-            $mail->SMTPOptions = array(
-                'ssl' => array(
-                    'verify_peer' => false,
-                    'verify_peer_name' => false,
-                    'allow_self_signed' => true
-                )
-            );
+    try {
+      $mail->isSMTP();
+      $mail->Host       = $host;
+      $mail->SMTPAuth   = true;
+      $mail->Username   = getenv('SMTP_USER') ?: '';
+      $mail->Password   = getenv('SMTP_PASS') ?: '';
+      $mail->Port       = $port;
 
-            $fromEmail = getenv('SMTP_FROM_EMAIL') ?: 'no-reply@clinisaas.com';
-            $fromName = getenv('SMTP_FROM_NAME') ?: 'CliniSaaS';
-            $mail->setFrom($fromEmail, $fromName);
-            $mail->addAddress($email);
+      if ($port === 465) {
+        $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+      } else {
+        $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+      }
 
-            // Añadir logo embebido
-            $logoPath = __DIR__ . '/../../public/assets/img/LogoLogin.png';
-            if (file_exists($logoPath)) {
-                $mail->addEmbeddedImage($logoPath, 'logo_clinisaas');
-            }
+      $mail->Timeout = 5;
 
-            $mail->isHTML(true);
-            $mail->CharSet = 'UTF-8';
-            $mail->Subject = 'Recuperación de Contraseña - CliniSaaS';
-            $mail->Body    = "
+      $mail->SMTPOptions = array(
+        'ssl' => array(
+          'verify_peer' => false,
+          'verify_peer_name' => false,
+          'allow_self_signed' => true
+        )
+      );
+
+      $fromEmail = getenv('SMTP_FROM_EMAIL') ?: 'no-reply@clinisaas.com';
+      $fromName = getenv('SMTP_FROM_NAME') ?: 'CliniSaaS';
+      $mail->setFrom($fromEmail, $fromName);
+      $mail->addAddress($email);
+
+
+      $logoPath = __DIR__ . '/../../public/assets/img/LogoLogin.png';
+      if (file_exists($logoPath)) {
+        $mail->addEmbeddedImage($logoPath, 'logo_clinisaas');
+      }
+
+      $mail->isHTML(true);
+      $mail->CharSet = 'UTF-8';
+      $mail->Subject = 'Recuperación de Contraseña - CliniSaaS';
+      $mail->Body    = "
             <html>
             <head>
               <title>Recuperación de Contraseña</title>
@@ -324,16 +321,16 @@ final class MailService
             </html>
             ";
 
-            if (empty($mail->Username) || empty($mail->Password)) {
-                error_log("No SMTP credentials found in .env, skipping real email send.");
-                return true;
-            }
+      if (empty($mail->Username) || empty($mail->Password)) {
+        error_log("No SMTP credentials found in .env, skipping real email send.");
+        return true;
+      }
 
-            $mail->send();
-            return true;
-        } catch (Exception $e) {
-            error_log("Message could not be sent. Mailer Error: {$mail->ErrorInfo}");
-            return false;
-        }
+      $mail->send();
+      return true;
+    } catch (Exception $e) {
+      error_log("Message could not be sent. Mailer Error: {$mail->ErrorInfo}");
+      return false;
     }
+  }
 }

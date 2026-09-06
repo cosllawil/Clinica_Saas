@@ -1,1 +1,31 @@
-.intro h1{font-size:28px}.intro p{font-size:16px}.login-card form>label{font-size:14px!important}.input-wrap input{font-size:16px}.form-options{font-size:16px}.remember{font-size:16px!important}.form-options a{font-size:16px}.submit{font-size:16px}
+.intro h1 {
+    font-size: 28px
+}
+
+.intro p {
+    font-size: 16px
+}
+
+.login-card form>label {
+    font-size: 14px !important
+}
+
+.input-wrap input {
+    font-size: 16px
+}
+
+.form-options {
+    font-size: 16px
+}
+
+.remember {
+    font-size: 16px !important
+}
+
+.form-options a {
+    font-size: 16px
+}
+
+.submit {
+    font-size: 16px
+}

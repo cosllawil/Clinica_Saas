@@ -121,7 +121,7 @@
             </div>
         </div>
     </div>
-    
+
     <div id="login-loader" class="login-loader" style="display: none;">
         <div class="loader-card">
             <div class="loader-icon-container">
@@ -129,7 +129,7 @@
                     <circle class="spinner-outer-ring" cx="50" cy="50" r="49" fill="none"></circle>
                     <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255, 255, 255, 0.15)" stroke-width="4"></circle>
                     <circle cx="50" cy="50" r="46" fill="none" stroke="#3b82f6" stroke-width="4" stroke-dasharray="0 289" stroke-linecap="round" class="spinner-path"></circle>
-                    
+
                 </svg>
                 <div class="shield-icon">
                     <svg xmlns="http://www.w3.org/2000/svg" style="width: 32px; height: 32px; margin-top: 3px; fill: none !important; stroke: currentColor;" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -140,7 +140,7 @@
             </div>
             <h2 id="loader-title">Acceso al sistema</h2>
             <p id="loader-text">Por favor, espera un momento...</p>
-            
+
             <div class="progress-wrapper">
                 <div class="progress-track">
                     <div class="progress-fill" id="progress-bar">
@@ -175,4 +175,3 @@
 </body>
 
 </html>
-

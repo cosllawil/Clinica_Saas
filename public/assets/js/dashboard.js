@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const icon = link.querySelector('.nav-icon');
         if (icon && menuIcons[index]) icon.outerHTML = `<i class="nav-icon" data-lucide="${menuIcons[index]}"></i>`;
     });
-    
+
     if (typeof lucide !== 'undefined') {
         lucide.createIcons({
             attrs: {
@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     document.querySelectorAll('.clinical-menu > .dash-section-label').forEach(label => label.remove());
-    
+
     const sectionStarts = {
         0: 'MÓDULOS',
         4: 'OPERACIONES',
@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
         15: 'REPORTES',
         17: 'CONFIGURACIÓN'
     };
-    
+
     document.querySelectorAll('.clinical-menu .menu-group').forEach((group, index) => {
         if (sectionStarts[index]) {
             const title = document.createElement('p');
@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const headerActions = document.querySelector('.dash-header-actions');
     const welcome = document.getElementById('main-dashboard-welcome');
-    
+
     if (welcome) {
         const box = welcome.querySelector('div');
         if (box && !box.querySelector('.welcome-badge')) {
@@ -43,17 +43,31 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         const shortcuts = document.createElement('div');
         shortcuts.className = 'welcome-shortcuts';
-        shortcuts.innerHTML = '<div><i data-lucide="calendar-days"></i><strong>Agenda</strong><small>Citas y horarios</small></div><div><i data-lucide="users-round"></i><strong>Pacientes</strong><small>Gestión completa</small></div><div><i data-lucide="clipboard-plus"></i><strong>Historias</strong><small>Clínicas y reportes</small></div><div><i data-lucide="chart-column"></i><strong>Reportes</strong><small>Indicadores y análisis</small></div>';
+        const sucursalesShortcut = document.body.dataset.userRole === 'SUPERADMIN'
+            ? '<div><i data-lucide="chart-column"></i><strong>Reportes</strong><small>Indicadores y análisis</small></div>'
+            : '<div data-sucursales-link role="link" tabindex="0"><i data-lucide="building-2"></i><strong>Sucursales</strong><small>Sucursal activos</small></div>';
+        shortcuts.innerHTML = '<div><i data-lucide="calendar-days"></i><strong>Agenda</strong><small>Citas y horarios</small></div><div><i data-lucide="users-round"></i><strong>Pacientes</strong><small>Gestión completa</small></div><div><i data-lucide="clipboard-plus"></i><strong>Historias</strong><small>Clínicas y reportes</small></div>' + sucursalesShortcut;
         welcome.insertBefore(shortcuts, welcome.querySelector('.welcome-doctor'));
+        const sucursalesLink = shortcuts.querySelector('[data-sucursales-link]');
+        if (sucursalesLink) {
+            const goToSucursales = () => { window.location.href = '/Clinica_Saas/dashboard/sucursales'; };
+            sucursalesLink.addEventListener('click', goToSucursales);
+            sucursalesLink.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    goToSucursales();
+                }
+            });
+        }
     }
-    
+
     if (welcome && !welcome.querySelector('.welcome-stars-layer')) {
         const layer = document.createElement('div');
         layer.className = 'welcome-stars-layer';
         layer.innerHTML = '<span></span><span></span><span></span><span></span><span></span><span></span><i class="falling-particle"></i><i class="falling-particle"></i><i class="falling-particle"></i><i class="falling-particle"></i><i class="falling-particle"></i><i class="falling-particle"></i><i class="falling-particle"></i><i class="falling-particle"></i><i class="falling-particle"></i><i class="falling-particle"></i>';
         welcome.append(layer);
     }
-    
+
     const notificationButton = headerActions?.querySelector('.header-action');
     if (notificationButton) {
         notificationButton.innerHTML = '<i data-lucide="bell"></i><b>3</b>';
@@ -62,18 +76,35 @@ document.addEventListener('DOMContentLoaded', () => {
         themeButton.className = 'header-action theme-toggle';
         themeButton.setAttribute('aria-label', 'Cambiar modo');
         themeButton.innerHTML = '<i data-lucide="moon"></i>';
-        
+
         const dateButton = document.createElement('button');
         dateButton.id = 'btn-date-control';
         dateButton.className = 'date-control';
-        dateButton.innerHTML = `<i data-lucide="calendar-days"></i><span>${new Intl.DateTimeFormat('es-PE',{day:'numeric',month:'long',year:'numeric'}).format(new Date())}</span>`;
-        
+        dateButton.style.width = '198px';
+        dateButton.style.minWidth = '0';
+        dateButton.style.flex = '0 0 198px';
+        dateButton.style.boxSizing = 'border-box';
+        dateButton.innerHTML = `<i data-lucide="calendar"></i><span>${new Intl.DateTimeFormat('es-PE', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date())}</span>`;
+
         headerActions.insertBefore(themeButton, notificationButton);
         headerActions.insertBefore(dateButton, themeButton);
-        
+
+        const branchSwitcher = document.querySelector('.branch-switcher');
+        if (branchSwitcher) {
+            const branchDivider = document.createElement('span');
+            branchDivider.className = 'header-divider branch-divider';
+            headerActions.insertBefore(branchDivider, themeButton);
+            headerActions.insertBefore(branchSwitcher, themeButton);
+            const existingDivider = headerActions.querySelector('.header-divider');
+            const userProfile = headerActions.querySelector('#dropdown-user-profile');
+            headerActions.append(branchSwitcher, branchDivider, dateButton, themeButton, notificationButton);
+            if (existingDivider) headerActions.append(existingDivider);
+            if (userProfile) headerActions.append(userProfile);
+        }
+
         themeButton.addEventListener('click', () => {
             document.body.classList.toggle('dark-mode');
-            themeButton.innerHTML = `<i data-lucide="${document.body.classList.contains('dark-mode')?'sun':'moon'}"></i>`;
+            themeButton.innerHTML = `<i data-lucide="${document.body.classList.contains('dark-mode') ? 'sun' : 'moon'}"></i>`;
             if (typeof lucide !== 'undefined') {
                 lucide.createIcons({
                     attrs: {
@@ -82,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             }
         });
-        
+
         if (typeof lucide !== 'undefined') {
             lucide.createIcons({
                 attrs: {
@@ -90,19 +121,35 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
         }
+        const dateIcon = dateButton.querySelector('svg');
+        if (dateIcon) {
+            dateIcon.style.width = '25px';
+            dateIcon.style.height = '25px';
+            dateIcon.style.transform = 'scale(1.2)';
+        }
     }
-    
+
     const userBox = document.querySelector('.dash-user');
     if (userBox) {
         const userName = userBox.dataset.name || 'Usuario';
         const userEmail = userBox.dataset.email || '';
-        
+        const needsSetup = userBox.dataset.needsSetup === 'true';
+
         const dropdown = document.createElement('div');
         dropdown.id = 'menu-user-profile';
         dropdown.className = 'profile-dropdown';
         dropdown.innerHTML = `<div class="profile-dropdown-head"><strong>${userName}</strong><small>${userEmail}</small></div><a href="/Clinica_Saas/perfil"><i data-lucide="user-round"></i><span>Mi Perfil</span></a><a href="/Clinica_Saas/logout"><i data-lucide="log-out"></i><span>Cerrar Sesión</span></a>`;
         userBox.appendChild(dropdown);
-        
+        if (needsSetup) {
+            const profileLink = dropdown.querySelector('a[href="/Clinica_Saas/perfil"]');
+            if (profileLink) {
+                profileLink.removeAttribute('href');
+                profileLink.classList.add('profile-link-disabled');
+                profileLink.setAttribute('aria-disabled', 'true');
+                profileLink.tabIndex = -1;
+            }
+        }
+
         if (typeof lucide !== 'undefined') {
             lucide.createIcons({
                 attrs: {
@@ -110,20 +157,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
         }
-        
+
         userBox.addEventListener('click', e => {
-            // Removemos e.stopPropagation() para no bloquear clics en los enlaces internos
+
             userBox.classList.toggle('profile-open');
         });
     }
-    
+
     if (welcome && !welcome.querySelector('.welcome-space-canvas')) {
         const canvas = document.createElement('canvas');
         canvas.className = 'welcome-space-canvas';
         welcome.append(canvas);
         const ctx = canvas.getContext('2d');
         const stars = [];
-        
+
         const resize = () => {
             const d = window.devicePixelRatio || 1;
             canvas.width = welcome.clientWidth * d;
@@ -132,7 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
             canvas.style.height = welcome.clientHeight + 'px';
             ctx.setTransform(d, 0, 0, d, 0, 0);
         };
-        
+
         const seed = () => {
             stars.length = 0;
             for (let i = 0; i < 42; i++) stars.push({
@@ -145,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 s: Math.random() * 1.8 + .5
             });
         };
-        
+
         const draw = () => {
             const w = welcome.clientWidth,
                 h = welcome.clientHeight;
@@ -167,7 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ctx.globalAlpha = 1;
             requestAnimationFrame(draw);
         };
-        
+
         resize();
         seed();
         window.addEventListener('resize', () => {
@@ -176,9 +223,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         draw();
     }
-    
+
     document.addEventListener('click', (e) => {
-        // Solo cerrar el menú de usuario si el clic ocurrió FUERA del dash-user
+
         if (!e.target.closest('.dash-user')) {
             document.querySelector('.dash-user')?.classList.remove('profile-open');
         }
@@ -192,7 +239,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Cerrar menú móvil al hacer clic fuera
+
     document.addEventListener('click', (e) => {
         if (window.innerWidth <= 768 && document.body.classList.contains('mobile-menu-open')) {
             const sidebar = document.querySelector('.dash-sidebar');
@@ -202,7 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Modal de cierre de sesión
+
     const logoutModal = document.getElementById('logout-modal');
     const logoutModalContent = document.getElementById('logout-modal-content');
     const btnCancelLogout = document.getElementById('btn-cancel-logout');
@@ -212,9 +259,9 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             logoutModal.classList.remove('hidden');
             logoutModal.classList.add('flex');
-            
-            void logoutModal.offsetWidth; // Reflow
-            
+
+            void logoutModal.offsetWidth;
+
             logoutModal.classList.remove('opacity-0');
             logoutModalContent.classList.remove('scale-95', 'opacity-0');
             logoutModalContent.classList.add('scale-100', 'opacity-100');
@@ -224,7 +271,7 @@ document.addEventListener('DOMContentLoaded', () => {
             logoutModal.classList.add('opacity-0');
             logoutModalContent.classList.remove('scale-100', 'opacity-100');
             logoutModalContent.classList.add('scale-95', 'opacity-0');
-            
+
             setTimeout(() => {
                 logoutModal.classList.remove('flex');
                 logoutModal.classList.add('hidden');
@@ -235,7 +282,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const link = e.target.closest('a');
             if (link) {
                 const href = link.getAttribute('href');
-                // Si el enlace lleva a logout y NO está dentro del modal, prevenir y mostrar modal
+
                 if (href && href.includes('logout') && !logoutModal.contains(link)) {
                     openLogoutModal(e);
                 }
@@ -249,31 +296,29 @@ document.addEventListener('DOMContentLoaded', () => {
         const btnConfirmLogout = document.getElementById('btn-confirm-logout');
         const logoutProgressOverlay = document.getElementById('logout-progress-overlay');
         const logoutProgressCard = document.getElementById('logout-progress-card');
-        
+
         if (btnConfirmLogout && logoutProgressOverlay) {
             btnConfirmLogout.addEventListener('click', (e) => {
                 e.preventDefault();
-                
-                // Ocultar modal de confirmación
+
+
                 closeLogoutModal();
-                
+
                 setTimeout(() => {
-                    // Mostrar overlay de progreso al estilo login
+
                     logoutProgressOverlay.style.display = 'flex';
-                    void logoutProgressOverlay.offsetHeight; // Reflow
+                    void logoutProgressOverlay.offsetHeight;
                     logoutProgressOverlay.classList.add('is-visible');
-                    
-                    // Iniciar animación
                     let progress = 0;
                     const progressBar = document.getElementById('logout-progress-bar');
                     const progressText = document.getElementById('logout-progress-text');
                     const spinnerPath = document.getElementById('logout-spinner-path');
                     const statusSection = document.getElementById('logout-status-section');
-                    
+
                     const interval = setInterval(() => {
                         progress += 2;
                         if (progress > 100) progress = 100;
-                        
+
                         if (progressBar) progressBar.style.width = `${progress}%`;
                         if (progressText) progressText.textContent = `${progress}%`;
                         if (spinnerPath) {
@@ -281,19 +326,19 @@ document.addEventListener('DOMContentLoaded', () => {
                             const filled = (progress / 100) * circumference;
                             spinnerPath.setAttribute('stroke-dasharray', `${filled} ${circumference}`);
                         }
-                        
+
                         if (progress > 2 && progressBar) {
                             progressBar.classList.add('is-moving');
                         }
-                        
+
                         if (progress === 100) {
                             clearInterval(interval);
-                            
-                            // Asegurarse de que el status-section sea siempre visible al inicio, o usar is-visible
+
+
                             if (statusSection) {
                                 statusSection.classList.add('is-visible');
                             }
-                            
+
                             setTimeout(() => {
                                 window.location.href = btnConfirmLogout.getAttribute('href');
                             }, 1000);
@@ -310,12 +355,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Bloquear el clic derecho en el dashboard
-    document.addEventListener('contextmenu', e => e.preventDefault());
 
-    // Bloquear botón atrás del navegador
+    document.addEventListener('contextmenu', e => e.preventDefault());
     window.history.pushState(null, "", window.location.href);
-    window.onpopstate = function() {
+    window.onpopstate = function () {
         window.history.pushState(null, "", window.location.href);
     };
 });

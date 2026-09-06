@@ -1,0 +1,280 @@
+.historia-page {
+    padding-bottom: 24px;
+}
+
+.historia-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    margin-top: 0;
+}
+
+
+.dark .historia-card {
+    background-color: #1e293b;
+    border-color: rgba(51, 65, 85, 0.5);
+}
+
+body.dark-mode .historia-card {
+    background-color: #1e293b;
+    border-color: #274365;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+}
+
+.historia-section-title {
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.dark .historia-section-title {
+    border-color: rgba(51, 65, 85, 0.5);
+}
+
+body.dark-mode .historia-section-title {
+    border-color: #274365;
+}
+
+.historia-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+
+    gap: 32px;
+    margin-bottom: 24px;
+}
+
+@media (max-width: 1024px) {
+    .historia-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.historia-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.historia-grid {
+    display: grid;
+    gap: 16px;
+}
+
+.historia-grid.two {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.historia-grid.three {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.historia-grid.four {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 768px) {
+
+    .historia-grid.two,
+    .historia-grid.three,
+    .historia-grid.four {
+        grid-template-columns: 1fr;
+    }
+}
+
+.historia-photo-wrapper {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dark .historia-photo-wrapper {
+    background-color: #1e293b;
+    border-color: rgba(51, 65, 85, 0.5);
+}
+
+body.dark-mode .historia-photo-wrapper {
+    background-color: #1e293b;
+    border-color: #274365;
+}
+
+.historia-photo {
+    width: 197px;
+    height: 277px;
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    background-color: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.dark .historia-photo {
+    border-color: #475569;
+    background-color: #0f172a;
+}
+
+body.dark-mode .historia-photo {
+    border-color: #475569;
+    background-color: #0f172a;
+}
+
+.historia-photo:hover {
+    border-color: #3b82f6;
+    background-color: #eff6ff;
+}
+
+.dark .historia-photo:hover {
+    background-color: rgba(59, 130, 246, 0.1);
+}
+
+body.dark-mode .historia-photo:hover {
+    background-color: rgba(59, 130, 246, 0.1);
+}
+
+.historia-photo i {
+    width: 48px;
+    height: 48px;
+    color: #94a3b8;
+}
+
+.dark .historia-photo i {
+    color: #64748b;
+}
+
+body.dark-mode .historia-photo i {
+    color: #94a3b8;
+}
+
+.historia-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    margin-top: 32px;
+    padding-top: 0;
+}
+
+.btn-rojo {
+    background-color: #ef4444;
+    color: #ffffff;
+    border: 1px solid #ef4444;
+}
+
+.btn-rojo:hover {
+    background-color: #dc2626;
+    border-color: #dc2626;
+    color: #ffffff;
+}
+
+.dark .btn-rojo {
+    background-color: #ef4444;
+    border-color: #ef4444;
+    color: #ffffff;
+}
+
+body.dark-mode .historia-select2,
+body.dark-mode .historia-select2 option {
+    background-color: #0f172a !important;
+    color: #e2e8f0 !important;
+}
+
+body.dark-mode .historia-fields label,
+body.dark-mode .historia-form-grid label {
+    color: #cbd5e1;
+}
+
+.dark .btn-rojo:hover {
+    background-color: #dc2626;
+    border-color: #dc2626;
+}
+
+.select2-container--default .select2-selection--single {
+    background-color: transparent !important;
+    border: none !important;
+    height: 100% !important;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #243b5e !important;
+    line-height: 42px !important;
+    padding-left: 0 !important;
+}
+
+.dark .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #e2e8f0 !important;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+    display: none !important;
+
+}
+
+.clinic-dashboard .branch-switcher .select2-selection--single {
+    background: #fff !important;
+    border: 1px solid #dce7f4 !important;
+    height: 46px !important;
+}
+
+.clinic-dashboard .branch-switcher .select2-selection--single .select2-selection__rendered {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 30px 0 35px !important;
+    line-height: 44px !important;
+    color: #19345b !important;
+}
+
+.clinic-dashboard .branch-switcher .select2-selection--single .select2-selection__arrow {
+    display: block !important;
+    right: 10px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+}
+
+.photo-remove-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background-color: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 20;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.2s;
+}
+
+.photo-remove-btn:hover {
+    background-color: #dc2626;
+}
+
+.photo-remove-btn i {
+    width: 16px !important;
+    height: 16px !important;
+    color: white !important;
+}
+
+.card-header-bg {
+    background-color: #f1f5f9;
+}
+
+.dark .card-header-bg,
+body.dark-mode .card-header-bg {
+    background-color: rgba(30, 41, 59, 0.5);
+}

@@ -24,7 +24,7 @@ final class UserRepository
         $stmtUuid = $this->db->query("SELECT UUID() AS uuid");
         $uuid = $stmtUuid->fetchColumn();
 
-        // Adivinador Silencioso de Sexo
+
         $firstWord = preg_split('/\s+/', trim($data['nombres']))[0] ?? '';
         $sexoInferred = (strtolower(substr($firstWord, -1)) === 'a') ? 'F' : 'M';
 
@@ -41,7 +41,7 @@ final class UserRepository
             ':clinica_id' => $clinicaId,
             ':sede_id' => $sedeId,
             ':uuid' => $uuid,
-            ':username' => $data['email'], // Using email as username
+            ':username' => $data['email'],
             ':email' => $data['email'],
             ':password_hash' => password_hash($data['password'], PASSWORD_BCRYPT),
             ':nombres' => $data['nombres'],

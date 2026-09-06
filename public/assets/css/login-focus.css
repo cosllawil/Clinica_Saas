@@ -11,6 +11,7 @@
 .login-card .input-wrap input:focus {
     outline: none !important;
 }
+
 .login-subtitle {
     font-size: 14px !important;
     font-weight: 400 !important;

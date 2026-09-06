@@ -95,7 +95,6 @@
                     <circle cx="50" cy="50" r="46" fill="none" stroke="#3b82f6" stroke-width="4" stroke-dasharray="0 289" stroke-linecap="round" class="spinner-path"></circle>
                 </svg>
                 <div class="shield-icon">
-                    <!-- Icono de correo enviado (check) en vez del escudo -->
                     <svg xmlns="http://www.w3.org/2000/svg" style="width: 32px; height: 32px; margin-top: 3px; fill: none !important; stroke: currentColor;" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
                         <polyline points="22 4 12 14.01 9 11.01"></polyline>

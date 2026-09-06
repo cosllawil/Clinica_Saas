@@ -5,14 +5,13 @@ document.querySelector('.toggle-password')?.addEventListener('click', (event) =>
     button.setAttribute('aria-label', input.type === 'password' ? 'Mostrar contraseña' : 'Ocultar contraseña');
 });
 
-// Deshabilita el clic derecho y el menú contextual del navegador.
+
 const disableContextMenu = (event) => {
     event.preventDefault();
     event.stopPropagation();
     return false;
 };
 window.addEventListener('contextmenu', disableContextMenu, true);
-document.addEventListener('contextmenu', disableContextMenu, true);
 
 document.querySelector('#username')?.focus();
 const form = document.querySelector('.auth-form');
@@ -36,25 +35,25 @@ const showError = (text, field) => {
 form?.addEventListener('submit', async (event) => {
     event.preventDefault();
     event.stopImmediatePropagation();
-    
+
     const username = usernameInput?.value.trim() || '';
     const password = passwordInput?.value.trim() || '';
-    
+
     if (username === '') {
         showError('Por favor, ingresa tu correo electrónico.', 'username');
         return;
     }
-    
+
     if (password === '') {
         showError('Por favor, ingresa el campo de contraseña.', 'password');
         return;
     }
-    
-    // Show loading overlay
+
+
     const loader = document.querySelector('#login-loader');
     if (loader) {
         loader.style.display = 'flex';
-        // force reflow
+
         loader.offsetHeight;
         loader.classList.add('is-visible');
     }
@@ -68,18 +67,18 @@ form?.addEventListener('submit', async (event) => {
                 'X-Requested-With': 'XMLHttpRequest'
             }
         });
-        
+
         const data = await response.json();
-        
+
         let progress = 0;
         const progressBar = document.querySelector('#progress-bar');
         const progressText = document.querySelector('#progress-text');
         const spinnerPath = document.querySelector('.spinner-path');
-        
+
         const interval = setInterval(() => {
             progress += 1;
             if (progress > 100) progress = 100;
-            
+
             if (progressBar) {
                 progressBar.style.width = `${progress}%`;
             }
@@ -91,26 +90,26 @@ form?.addEventListener('submit', async (event) => {
                 const filled = (progress / 100) * circumference;
                 spinnerPath.setAttribute('stroke-dasharray', `${filled} ${circumference}`);
             }
-            
-            // Add a style to show the glowing dot via pseudo-element if needed
+
+
             if (progress > 2 && progressBar) {
-                // Not possible to style ::after directly via inline style, 
-                // so we add a class to trigger opacity: 1 on ::after
+
+
                 progressBar.classList.add('is-moving');
             }
-            
+
             if (progress === 100) {
                 clearInterval(interval);
-                
+
                 if (data.success) {
                     const statusSection = document.querySelector('#status-section');
                     if (statusSection) {
                         statusSection.classList.add('is-visible');
                     }
-                    
+
                     setTimeout(() => {
                         window.location.href = data.redirect;
-                    }, 1200); // Wait longer so user can see the success state
+                    }, 1200);
                 } else {
                     if (loader) {
                         loader.classList.remove('is-visible');
@@ -122,8 +121,8 @@ form?.addEventListener('submit', async (event) => {
                     }
                 }
             }
-        }, 20); // Slightly slower to appreciate the animation
-        
+        }, 20);
+
     } catch (error) {
         if (loader) {
             loader.classList.remove('is-visible');

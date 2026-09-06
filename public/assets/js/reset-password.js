@@ -12,7 +12,6 @@ const disableContextMenu = (event) => {
     return false;
 };
 window.addEventListener('contextmenu', disableContextMenu, true);
-document.addEventListener('contextmenu', disableContextMenu, true);
 
 document.querySelector('#password')?.focus();
 const form = document.querySelector('.auth-form');
@@ -36,21 +35,21 @@ const showError = (text, field) => {
 form?.addEventListener('submit', async (event) => {
     event.preventDefault();
     event.stopImmediatePropagation();
-    
+
     const password = passwordInput?.value || '';
     const confirmation = confirmationInput?.value || '';
-    
+
     if (password === '') {
         showError('Por favor, ingresa tu nueva contraseña.', 'password');
         return;
     }
-    
+
     if (password !== confirmation) {
         showError('Las contraseñas no coinciden. Inténtalo de nuevo.', 'password_confirmation');
         return;
     }
-    
-    // Show loading overlay
+
+
     const loader = document.querySelector('#login-loader');
     if (loader) {
         loader.style.display = 'flex';
@@ -67,18 +66,18 @@ form?.addEventListener('submit', async (event) => {
                 'X-Requested-With': 'XMLHttpRequest'
             }
         });
-        
+
         const data = await response.json();
-        
+
         let progress = 0;
         const progressBar = document.querySelector('#progress-bar');
         const progressText = document.querySelector('#progress-text');
         const spinnerPath = document.querySelector('.spinner-path');
-        
+
         const interval = setInterval(() => {
             progress += 1;
             if (progress > 100) progress = 100;
-            
+
             if (progressBar) progressBar.style.width = `${progress}%`;
             if (progressText) progressText.textContent = `${progress}%`;
             if (spinnerPath) {
@@ -86,23 +85,23 @@ form?.addEventListener('submit', async (event) => {
                 const filled = (progress / 100) * circumference;
                 spinnerPath.setAttribute('stroke-dasharray', `${filled} ${circumference}`);
             }
-            
+
             if (progress > 2 && progressBar) {
                 progressBar.classList.add('is-moving');
             }
-            
+
             if (progress === 100) {
                 clearInterval(interval);
-                
+
                 if (data.success) {
                     const statusSection = document.querySelector('#status-section');
                     if (statusSection) {
                         statusSection.classList.add('is-visible');
                     }
-                    
+
                     setTimeout(() => {
                         window.location.href = data.redirect || '/Clinica_Saas/';
-                    }, 2000); 
+                    }, 2000);
                 } else {
                     if (loader) {
                         loader.classList.remove('is-visible');
@@ -114,8 +113,8 @@ form?.addEventListener('submit', async (event) => {
                     }
                 }
             }
-        }, 20); 
-        
+        }, 20);
+
     } catch (error) {
         if (loader) {
             loader.classList.remove('is-visible');

@@ -22,10 +22,7 @@ final class RegisterService
         $this->userRepo = new UserRepository($this->db);
     }
 
-    /**
-     * @param array $data All data collected from the registration wizard
-     * @return bool True if successful, throws Exception otherwise
-     */
+    
     public function registerTenant(array $data): bool
     {
         if (!empty($data['ruc']) && $this->clinicRepo->existsByRuc($data['ruc'])) {
@@ -39,16 +36,16 @@ final class RegisterService
         try {
             $this->db->beginTransaction();
 
-            // 1. Create Clinic
+            
             $clinicaId = $this->clinicRepo->create($data);
 
-            // 2. Create Default Branch (Sede)
+            
             $sedeId = $this->branchRepo->create($data, $clinicaId);
 
-            // 3. Create User
+            
             $usuarioId = $this->userRepo->createTenantUser($data, $clinicaId, $sedeId);
 
-            // 4. Assign User as Owner of the Clinic
+            
             $this->userRepo->assignOwnerToClinic($usuarioId, $clinicaId);
 
             $this->db->commit();

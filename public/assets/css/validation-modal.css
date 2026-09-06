@@ -9,7 +9,9 @@
     background: rgba(31, 41, 55, .50);
 }
 
-.validation-modal.is-visible { display: flex; }
+.validation-modal.is-visible {
+    display: flex;
+}
 
 .validation-modal__dialog {
     width: 100%;
@@ -40,12 +42,39 @@
     color: #ef1d2d;
 }
 
-.validation-modal__icon svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.validation-modal__icon-mark { stroke-width: 2; }
+.validation-modal__icon svg {
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
 
-.validation-modal__content { min-width: 0; }
-.validation-modal__content h2 { margin: 1px 0 5px; color: #111827; font-size: 20px; line-height: 28px; font-weight: 700; }
-.validation-modal__content p { margin: 0; color: #52627a; font-size: 16px; line-height: 24px; font-weight: 400; }
+.validation-modal__icon-mark {
+    stroke-width: 2;
+}
+
+.validation-modal__content {
+    min-width: 0;
+}
+
+.validation-modal__content h2 {
+    margin: 1px 0 5px;
+    color: #111827;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 700;
+}
+
+.validation-modal__content p {
+    margin: 0;
+    color: #52627a;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 400;
+}
 
 .validation-modal__footer {
     display: flex;
@@ -67,9 +96,35 @@
     cursor: pointer;
 }
 
-.validation-modal__footer button:hover { background: #c91820; }
+.validation-modal__footer button:hover {
+    background: #c91820;
+}
+
+body.dark-mode .validation-modal__dialog {
+    background: #0f172a;
+    border: 1px solid #334155;
+}
+
+body.dark-mode .validation-modal__content h2 {
+    color: #f8fafc;
+}
+
+body.dark-mode .validation-modal__content p {
+    color: #bfdbfe;
+}
+
+body.dark-mode .validation-modal__footer {
+    background: #172033;
+    border-top-color: #273449;
+}
 
 @media (max-width: 500px) {
-    .validation-modal__body { gap: 14px; padding: 24px 20px 20px; }
-    .validation-modal__footer { padding-right: 20px; }
+    .validation-modal__body {
+        gap: 14px;
+        padding: 24px 20px 20px;
+    }
+
+    .validation-modal__footer {
+        padding-right: 20px;
+    }
 }

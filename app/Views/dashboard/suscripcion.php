@@ -22,7 +22,6 @@
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/validation-modal.css?v=1">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/app.css?v=2.0">
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/suscripcion.css?v=1">
 </head>
 
 <body oncontextmenu="return false;">
@@ -35,16 +34,13 @@
             <span>Cargando...</span>
         </div>
     </div>
-    <!-- Partículas de fondo idénticas al login -->
-    <canvas id="particles-background" aria-hidden="true"></canvas>
 
+    <canvas id="particles-background" aria-hidden="true"></canvas>
     <main class="login-shell">
         <section class="login-card" aria-labelledby="login-title" style="text-align: center; padding-top: 3rem;">
-
             <header class="brand">
                 <img class="login-logo" src="/Clinica_Saas/public/assets/img/LogoLogin.png" alt="CliniSaaS - Sistema Clínico">
             </header>
-
             <div class="intro" style="margin-bottom: 2rem;">
                 <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-red-50 text-red-600 text-[11px] font-semibold mb-3 border border-red-100" style="font-family: inherit;">
                     <i data-lucide="clock" class="w-3 h-3"></i> Período de gracia finalizado
@@ -54,21 +50,15 @@
                     El período de gracia de tu suscripción ha finalizado. Para continuar usando CliniSaaS y acceder a todas las funcionalidades, regulariza tu pago.
                 </p>
             </div>
-
             <div class="auth-form" style="width: 100%;">
-                <!-- Botón primario -->
                 <button class="submit w-full" type="button" style="height: 48px; margin-bottom: 12px; gap: 8px; font-size: 14px; display: flex; justify-content: center; align-items: center;">
                     Renovar Suscripción Ahora <span>→</span>
                 </button>
-
-                <!-- Botón secundario -->
                 <button class="submit secondary-btn w-full" type="button" onclick="window.location.href='/Clinica_Saas/logout'" style="height: 48px; gap: 8px; font-size: 14px; display: flex; justify-content: center; align-items: center; background: #dc2626 !important; color: white !important; border: none !important; font-weight: 600;">
                     <i data-lucide="log-out" class="w-4 h-4"></i> Cerrar sesión
                 </button>
             </div>
-
         </section>
-
         <footer>
             <small>Copyright © <?= date('Y') ?> | Desarrollado por <a href="https://wcoscol.com/" target="_blank" rel="noopener noreferrer">wcoscol</a></small>
         </footer>

@@ -52,12 +52,16 @@ const lookupRuc = async (ruc) => {
         wizardCard.appendChild(lookupOverlay);
     }
     try {
-        const response = await fetch('/Clinica_Saas/public/ruc-lookup.php?ruc=' + encodeURIComponent(ruc), {
+        const response = await fetch('/Clinica_Saas/api/consulta-ruc', {
+            method: 'POST',
             signal: rucLookupController.signal,
-            headers: { Accept: 'application/json' },
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ ruc: ruc })
         });
         if (!response.ok) return;
-        const data = await response.json();
+        const jsonResponse = await response.json();
+        if (!jsonResponse.success || !jsonResponse.data) return;
+        const data = jsonResponse.data;
         if (data.ddp_numruc && String(data.ddp_numruc) !== ruc) return;
         const razonSocialInput = document.querySelector('input[name="ruc"]')?.form?.querySelector('input[name="razon_social"]');
         const direccionInput = document.querySelector('input[name="ruc"]')?.form?.querySelector('input[name="direccion"]');
@@ -304,7 +308,6 @@ if (verificationInput) {
 
 
 const wizardForm = document.querySelector('.auth-form');
-document.querySelector('.portal-link')?.remove();
 const currentStep = Number(wizardForm?.querySelector('input[name="step"]')?.value || 1);
 if (wizardForm) wizardForm.noValidate = true;
 
@@ -427,7 +430,7 @@ if (currentStep === 4) {
         const format = (date) => `${date.getDate().toString().padStart(2, '0')}/${(date.getMonth() + 1).toString().padStart(2, '0')}/${date.getFullYear()}`;
         const startStr = format(today);
         const endStr = format(endDate);
-        
+
         trialBox.className = 'trial-premium-box';
         trialBox.innerHTML = `<div class="trial-premium-main"><div class="trial-premium-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#08a7b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><rect x="7" y="13" width="2" height="2" fill="#08a7b4" stroke="none"></rect><rect x="11" y="13" width="2" height="2" fill="#08a7b4" stroke="none"></rect><rect x="15" y="13" width="2" height="2" fill="#08a7b4" stroke="none"></rect><rect x="7" y="17" width="2" height="2" fill="#08a7b4" stroke="none"></rect><rect x="11" y="17" width="2" height="2" fill="#08a7b4" stroke="none"></rect><rect x="15" y="17" width="2" height="2" fill="#08a7b4" stroke="none"></rect></svg><div class="clock-badge"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" stroke="#08a7b4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div></div><div class="trial-premium-info"><h3 class="trial-title">Plan de Prueba</h3><h2 class="trial-days">15 días restantes</h2><p class="trial-desc">Disfruta de todas las funcionalidades de CliniSaaS</p><div class="trial-progress-wrapper"><div class="trial-progress-track"><div class="trial-progress-fill" style="width: 0%;"></div></div><span class="trial-progress-text">0% utilizado</span></div></div></div><div class="trial-premium-footer"><div class="trial-detail-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#08a7b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg><div><small>Inicio</small><strong>${startStr}</strong></div></div><div class="trial-detail-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#08a7b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg><div><small>Vencimiento</small><strong>${endStr}</strong></div></div><div class="trial-detail-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#08a7b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg><div><small>Acceso</small><strong>Todos los módulos</strong></div></div></div>`;
     }
@@ -569,7 +572,6 @@ if (currentStep >= 1 && continueButton) {
             window.location.href = '/Clinica_Saas/';
         }
     });
-    backLink.textContent = '← Atrás';
     backLink.textContent = '';
     backLink.append(backArrow, ' Atr\u00e1s');
     backLink.style.setProperty('display', 'inline-flex', 'important');

@@ -32,7 +32,7 @@ final class RegisterController
                 $session['register_verification_code'] = $code;
                 $session['register_code_sent_at'] = time();
                 $session['register_resend_notice'] = true;
-                
+
                 require_once __DIR__ . '/../Services/MailService.php';
                 $mailService = new MailService();
                 $mailService->sendVerificationCode($session['register_data']['email'] ?? '', $code);
@@ -59,11 +59,11 @@ final class RegisterController
                     $code = (string) random_int(100000, 999999);
                     $session['register_verification_code'] = $code;
                     $session['register_code_sent_at'] = time();
-                    
+
                     require_once __DIR__ . '/../Services/MailService.php';
                     $mailService = new MailService();
                     $mailService->sendVerificationCode($data['email'], $code);
-                    
+
                     $session['register_step'] = 2;
                     header('Location: /Clinica_Saas/register');
                     exit;
@@ -71,7 +71,7 @@ final class RegisterController
             } elseif ($postedStep === 2) {
                 $inputCode = $request['verification_code'] ?? '';
                 $savedCode = $session['register_verification_code'] ?? null;
-                
+
                 if (!$savedCode || $inputCode !== $savedCode) {
                     $errors[] = "El código de verificación ingresado es incorrecto.";
                     $session['register_step'] = 2;
@@ -85,7 +85,7 @@ final class RegisterController
                 try {
                     $service = new RegisterService();
                     $service->registerTenant($data);
-                    
+
                     $session['register_step'] = 4;
                     $session['register_complete'] = true;
                     header('Location: /Clinica_Saas/register');

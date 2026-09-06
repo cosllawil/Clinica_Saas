@@ -1,11 +1,10 @@
-// Deshabilita el clic derecho y el menú contextual del navegador.
+
 const disableContextMenu = (event) => {
     event.preventDefault();
     event.stopPropagation();
     return false;
 };
 window.addEventListener('contextmenu', disableContextMenu, true);
-document.addEventListener('contextmenu', disableContextMenu, true);
 
 document.querySelector('#username')?.focus();
 const form = document.querySelector('.auth-form');
@@ -28,24 +27,24 @@ const showError = (text, field) => {
 form?.addEventListener('submit', async (event) => {
     event.preventDefault();
     event.stopImmediatePropagation();
-    
+
     const username = usernameInput?.value.trim() || '';
-    
+
     if (username === '') {
         showError('Por favor, ingresa tu correo electrónico.', 'username');
         return;
     }
-    
+
     if (!username.includes('@')) {
         showError('Por favor, ingresa un correo electrónico válido (debe contener "@").', 'username');
         return;
     }
-    
-    // Show loading overlay
+
+
     const loader = document.querySelector('#login-loader');
     if (loader) {
         loader.style.display = 'flex';
-        // force reflow
+
         loader.offsetHeight;
         loader.classList.add('is-visible');
     }
@@ -59,18 +58,18 @@ form?.addEventListener('submit', async (event) => {
                 'X-Requested-With': 'XMLHttpRequest'
             }
         });
-        
+
         const data = await response.json();
-        
+
         let progress = 0;
         const progressBar = document.querySelector('#progress-bar');
         const progressText = document.querySelector('#progress-text');
         const spinnerPath = document.querySelector('.spinner-path');
-        
+
         const interval = setInterval(() => {
             progress += 1;
             if (progress > 100) progress = 100;
-            
+
             if (progressBar) {
                 progressBar.style.width = `${progress}%`;
             }
@@ -82,24 +81,24 @@ form?.addEventListener('submit', async (event) => {
                 const filled = (progress / 100) * circumference;
                 spinnerPath.setAttribute('stroke-dasharray', `${filled} ${circumference}`);
             }
-            
+
             if (progress > 2 && progressBar) {
                 progressBar.classList.add('is-moving');
             }
-            
+
             if (progress === 100) {
                 clearInterval(interval);
-                
+
                 if (data.success) {
                     const statusSection = document.querySelector('#status-section');
                     if (statusSection) {
                         statusSection.classList.add('is-visible');
                     }
-                    
+
                     setTimeout(() => {
-                        // After success, we might want to redirect to login or show a success message
+
                         window.location.href = data.redirect || '/Clinica_Saas/';
-                    }, 2000); // Wait longer so user can read the success message
+                    }, 2000);
                 } else {
                     if (loader) {
                         loader.classList.remove('is-visible');
@@ -111,8 +110,8 @@ form?.addEventListener('submit', async (event) => {
                     }
                 }
             }
-        }, 20); 
-        
+        }, 20);
+
     } catch (error) {
         if (loader) {
             loader.classList.remove('is-visible');

@@ -48,9 +48,7 @@
 
 
             <div style="text-align: center;">
-                <!-- Info Box -->
                 <div style="background-color: #fff1f2; border: 1px solid #ffe4e6; border-radius: 8px; padding: 18px 15px; text-align: left; margin-bottom: 25px; display: flex; gap: 12px; align-items: flex-start;">
-                    <!-- i icon -->
                     <svg style="min-width: 24px; width: 24px; height: 24px; color: #e11d48; flex-shrink: 0;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <circle cx="12" cy="12" r="10"></circle>
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-4m0-4h.01" />
@@ -64,7 +62,6 @@
                     </div>
                 </div>
 
-                <!-- Buttons -->
                 <a href="/Clinica_Saas/forgot-password" class="submit" style="text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px;">
                     <svg style="width: 20px; height: 20px;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />

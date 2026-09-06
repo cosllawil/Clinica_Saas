@@ -18,7 +18,7 @@ final class BranchRepository
         $stmtUuid = $this->db->query("SELECT UUID() AS uuid");
         $uuid = $stmtUuid->fetchColumn();
 
-        // Count branches for this clinic to generate code
+
         $stmtCount = $this->db->prepare("SELECT COUNT(*) FROM sedes WHERE clinica_id = ?");
         $stmtCount->execute([$clinicaId]);
         $count = (int) $stmtCount->fetchColumn() + 1;
@@ -35,7 +35,7 @@ final class BranchRepository
             ':clinica_id' => $clinicaId,
             ':uuid' => $uuid,
             ':codigo' => $codigo,
-            ':nombre' => 'Sede Principal',
+            ':nombre' => $data['nombre_comercial'] ?? 'Sede Central',
             ':direccion' => $data['direccion'] ?? null,
             ':telefono' => $data['clinica_telefono'] ?? null,
             ':correo' => $data['clinica_email'] ?? null,

@@ -7,3 +7,6 @@ RewriteRule ^index\.php$ public/index.php [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.*)$ public/index.php [QSA,L]
+
+php_value upload_max_filesize 20M
+php_value post_max_size 25M
