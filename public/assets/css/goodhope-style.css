@@ -1,53 +1,53 @@
-.login-card form>label {
-    font-size: 16px !important;
-    font-weight: 500 !important;
-    color: #0d2b55;
-    margin-bottom: 8px
+.login-card form > label {
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  color: #0d2b55;
+  margin-bottom: 8px;
 }
 
 .input-wrap {
-    height: 56px;
-    border: 1px solid #d2d9e3;
-    border-radius: 10px;
-    margin-bottom: 27px;
-    padding: 0 19px
+  height: 56px;
+  border: 1px solid #d2d9e3;
+  border-radius: 10px;
+  margin-bottom: 27px;
+  padding: 0 19px;
 }
 
 .input-wrap input {
-    font-size: 16px;
-    color: #0d2b55
+  font-size: 16px;
+  color: #0d2b55;
 }
 
 .input-wrap input::placeholder {
-    color: #8c9bb4
+  color: #8c9bb4;
 }
 
 .form-options {
-    font-size: 16px;
-    color: #0d2b55;
-    margin: 0 0 27px
+  font-size: 16px;
+  color: #0d2b55;
+  margin: 0 0 27px;
 }
 
 .remember {
-    font-size: 16px !important
+  font-size: 16px !important;
 }
 
 .remember input {
-    width: 24px;
-    height: 24px;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px
+  width: 24px;
+  height: 24px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
 }
 
 .form-options a {
-    font-size: 16px;
-    color: #075eb5;
-    font-weight: 500
+  font-size: 16px;
+  color: #075eb5;
+  font-weight: 500;
 }
 
 .submit {
-    height: 56px;
-    border-radius: 10px;
-    font-size: 16px;
-    font-weight: 600
+  height: 56px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
 }

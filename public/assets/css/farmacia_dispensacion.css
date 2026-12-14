@@ -1,0 +1,16 @@
+#recetas-container .fd-filters{grid-template-columns:repeat(4,minmax(0,1fr))}#recetas-container .fd-filters label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}#recetas-container .fd-field{display:flex;align-items:center;gap:8px;height:45px;padding:0 12px;border:1.5px solid #d7e0eb;border-radius:8px;background:white;color:#243b5e}#recetas-container .fd-field:focus-within{border-color:#3b82f6;box-shadow:0 0 0 2px #3b82f633}#recetas-container .fd-field svg{width:18px;height:18px;flex:none;color:#647892}#recetas-container .fd-field input{width:100%;min-width:0;background:transparent;border:0;color:inherit;outline:none;font:inherit}#recetas-container .fd-select{position:relative;display:flex;align-items:center;width:100%}#recetas-container .fd-select select{width:100%}#recetas-container .fd-arrow{position:absolute;right:4px;pointer-events:none}#recetas-container .fd-blue{background:#2563eb}#recetas-container .fd-blue:not(:disabled):hover{background:#1d4ed8}#recetas-container .fr-completa{background:#dcfce7;color:#166534}#recetas-container .fr-anulada{background:#fee2e2;color:#991b1b}:is(.dark,.dark-mode) #recetas-container .fd-field{background:#0f172a;border-color:#334155;color:#e2e8f0;color-scheme:dark}:is(.dark,.dark-mode) #recetas-container .fr-completa{background:#14532d;color:#bbf7d0}:is(.dark,.dark-mode) #recetas-container .fr-anulada{background:#7f1d1d;color:#fecaca}@media(max-width:900px){#recetas-container .fd-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){#recetas-container .fd-filters{grid-template-columns:1fr}}
+
+/* Detalle: estructura compartida de listado; solo dimensiones y desplazamiento. */
+#fi-root.fd-detail-root #fd-detail-status:not([hidden]){padding:12px}
+#fi-root.fd-detail-root #fd-detail-dialog{width:min(1180px,calc(100% - 32px));max-height:calc(100dvh - 40px);overflow:hidden}
+#fi-root.fd-detail-root #fd-detail-dialog[open]{display:flex;flex-direction:column}
+#fi-root.fd-detail-root #fd-detail-dialog>.ft-modal-header,#fi-root.fd-detail-root #fd-detail-dialog>.ft-actions{flex-shrink:0}
+#fi-root.fd-detail-root #fd-detail-dialog>.ft-modal-body{flex:1 1 auto;min-height:0;min-width:0;max-height:none;overflow:auto}
+#fi-root.fd-detail-root #fd-detail-content:not([hidden]){display:block}
+#fi-root.fd-detail-root #fd-detail-search-heading{flex-wrap:wrap;gap:12px}
+#fi-root.fd-detail-root .fd-items-wrap{overflow-x:auto}
+#fi-root.fd-detail-root .fd-items-table{width:max-content;min-width:100%;table-layout:auto}
+#fi-root.fd-detail-root .fd-items-table th,#fi-root.fd-detail-root .fd-items-table td:not(.empty-state-cell){white-space:nowrap;overflow-wrap:normal;word-break:normal;max-width:none}
+#fi-root.fd-detail-root .fd-items-table .paciente-item{cursor:default}
+#fi-root.fd-detail-root .table-footer-pagination{flex-wrap:wrap;gap:8px}
+@media(max-width:560px){#fi-root.fd-detail-root #fd-detail-search-heading .paciente-search-wrapper,#fi-root.fd-detail-root #fd-detail-search-heading .search-input{width:100%}}

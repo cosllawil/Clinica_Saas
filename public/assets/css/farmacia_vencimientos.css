@@ -1,0 +1,29 @@
+#fi-root .fv-green{background:#047857}#fi-root .fv-neutral{background:#e2e8f0;color:#334155}#fi-root .fv-select+.select2 .select2-selection__arrow{display:none}#fi-root #fv-detail-title:focus{outline:none}#fi-root .fv-green:not(:disabled):hover{background:#065f46}:is(.dark,.dark-mode) #fi-root .fv-neutral{background:#334155;color:#e2e8f0}#fi-root #fv-confirm-dialog{max-width:460px}
+
+
+
+
+
+/* Cards: estructura compartida con Recetas Pendientes; colores originales en modo claro. */
+body:not(.dark-mode):not(.dark) #fi-root .dash-stats:not(.interconsulta-cards) > .stat-card-blue {background:#2563eb;}
+body:not(.dark-mode):not(.dark) #fi-root .dash-stats:not(.interconsulta-cards) > .stat-card-green {background:#047857;}
+body:not(.dark-mode):not(.dark) #fi-root .dash-stats:not(.interconsulta-cards) > .stat-card-amber {background:#b45309;}
+body:not(.dark-mode):not(.dark) #fi-root .dash-stats:not(.interconsulta-cards) > .stat-card-cancelled {background:#dc2626;}
+:is(.dark,.dark-mode) #fi-root .dash-stats:not(.interconsulta-cards) > .stat-card {background:#122442;color:#f4f8ff;border-color:#274365;}
+
+
+#fi-root .fv-detail-dialog{width:min(1220px,calc(100% - 32px));max-height:calc(100dvh - 40px)}
+#fi-root .fv-detail-dialog .fv-detail-table{width:max-content;min-width:100%;table-layout:auto}
+#fi-root .fv-detail-dialog .fv-detail-table :is(th,td){white-space:nowrap}
+
+/* Detalle del lote: ajustes de distribución del listado original. */
+#fi-root #fv-detail-dialog{overflow:hidden}
+#fi-root #fv-detail-dialog[open]{display:flex;flex-direction:column}
+#fi-root #fv-detail-dialog>.ft-modal-header,#fi-root #fv-detail-dialog>.ft-actions{flex-shrink:0}
+#fi-root #fv-detail-dialog>.ft-modal-body{flex:1 1 auto;min-height:0;min-width:0;max-height:none;overflow:auto}
+#fi-root #fv-detail-search-heading{flex-wrap:wrap;gap:12px}
+#fi-root #fv-detail-dialog .op-table-wrap{overflow-x:auto;overflow-y:hidden;max-height:none}
+:is(.dark,.dark-mode) #fi-root #fv-detail-dialog .op-table-wrap{scrollbar-color:#5b7492 #17304c}
+#fi-root #fv-detail-dialog .fv-detail-table :is(th,td){max-width:none;word-break:normal;overflow-wrap:normal}
+#fi-root #fv-detail-dialog .paciente-item{cursor:default}
+@media(max-width:560px){#fi-root #fv-detail-search-heading .paciente-search-wrapper,#fi-root #fv-detail-search-heading .search-input{width:100%}}

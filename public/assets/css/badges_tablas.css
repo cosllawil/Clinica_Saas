@@ -1,0 +1,31 @@
+/* Geometría de paciente.css (.badge): 4px 8px, 4px, 11px, 600. */
+:is(#tipos-prestacion-page,#tarifas-container,#procedimientos-container,#insumos-container,#medicamentos-container,#recetas-container,#fi-root,#farmacia-pos,#series-catalog,#sunat-assignment-page) .table-cell :is(.cb-success,.cb-danger,.cb-price,.cb-stock,.catalog-stock,.procedure-status-badge,.fr-status,.fi-badge,.fp-cash-badge,.receta-estado-pendiente,.receta-estado-parcial,.receta-estado-atendida,.receta-estado-anulada) {
+  display:inline-block!important;
+  padding:4px 8px!important;
+  border-radius:4px!important;
+  font-size:11px!important;
+  font-weight:600!important;
+  min-width:0!important;
+  width:auto!important;
+  white-space:nowrap!important;
+  border:0;
+}
+:is(#tipos-prestacion-page,#tarifas-container,#procedimientos-container,#insumos-container,#medicamentos-container,#recetas-container,#fi-root,#farmacia-pos,#series-catalog,#sunat-assignment-page) .table-cell .cb-success {background:#dcfce7;color:#166534}
+:is(#tipos-prestacion-page,#tarifas-container,#procedimientos-container,#insumos-container,#medicamentos-container,#recetas-container,#fi-root,#farmacia-pos,#series-catalog,#sunat-assignment-page) .table-cell .cb-danger {background:#fee2e2;color:#b91c1c}
+:is(#tipos-prestacion-page,#tarifas-container,#procedimientos-container,#insumos-container,#medicamentos-container,#recetas-container,#fi-root,#farmacia-pos,#series-catalog,#sunat-assignment-page) .table-cell :is(.cb-price,.cb-stock) {background:#e0f2fe;color:#0369a1}
+:is(.dark,.dark-mode) :is(#tipos-prestacion-page,#tarifas-container,#procedimientos-container,#insumos-container,#medicamentos-container,#recetas-container,#fi-root,#farmacia-pos,#series-catalog,#sunat-assignment-page) .table-cell .cb-success {background:#14532d;color:#bbf7d0}
+:is(.dark,.dark-mode) :is(#tipos-prestacion-page,#tarifas-container,#procedimientos-container,#insumos-container,#medicamentos-container,#recetas-container,#fi-root,#farmacia-pos,#series-catalog,#sunat-assignment-page) .table-cell .cb-danger {background:#7f1d1d;color:#fecaca}
+:is(.dark,.dark-mode) :is(#tipos-prestacion-page,#tarifas-container,#procedimientos-container,#insumos-container,#medicamentos-container,#recetas-container,#fi-root,#farmacia-pos,#series-catalog,#sunat-assignment-page) .table-cell :is(.cb-price,.cb-stock) {background:#164e63;color:#bae6fd}
+#recetas-container .table-cell .fr-anulada {background:#fee2e2;color:#b91c1c}
+:is(.dark,.dark-mode) #recetas-container .table-cell .fr-anulada {background:#7f1d1d;color:#fecaca}
+
+/* Estados de las prestaciones de Caja POS; mismo formato que Pacientes. */
+#caja-cobros .table-cell .badge {display:inline-block;white-space:nowrap}
+#caja-cobros .table-cell .cb-success {background:#dcfce7;color:#166534}
+#caja-cobros .table-cell .cb-danger {background:#fee2e2;color:#b91c1c}
+#caja-cobros .table-cell .cb-warning {background:#fef3c7;color:#92400e}
+#caja-cobros .table-cell .cb-neutral {background:#e2e8f0;color:#475569}
+:is(.dark,.dark-mode) #caja-cobros .table-cell .cb-success {background:#14532d;color:#bbf7d0}
+:is(.dark,.dark-mode) #caja-cobros .table-cell .cb-danger {background:#7f1d1d;color:#fecaca}
+:is(.dark,.dark-mode) #caja-cobros .table-cell .cb-warning {background:#78350f;color:#fde68a}
+:is(.dark,.dark-mode) #caja-cobros .table-cell .cb-neutral {background:#334155;color:#e2e8f0}

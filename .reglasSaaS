@@ -2875,3 +2875,39 @@ RESPETE PERMISOS
 PROTEJA LA INFORMACIÓN CLÍNICA
 +
 NO ROMPA OTROS MÓDULOS.
+====================================================
+REGLAS DE PRECEDENCIA — STACK REAL Y OPERACIÓN ACTUAL
+====================================================
+
+Este archivo debe mantenerse alineado con el código existente. Distinguir siempre:
+
+- IMPLEMENTADO: existe en el repositorio y está conectado a una ruta.
+- PLANIFICADO: todavía no debe inventarse ni simularse.
+- LEGADO: conservar hasta confirmar que no tiene referencias.
+
+Stack actual del proyecto:
+
+- PHP 8.x con Apache.
+- MySQL/MariaDB mediante PDO.
+- MVC personalizado con Controllers, Services y Repositories.
+- Vistas PHP, HTML y CSS personalizado.
+- JavaScript ES6+ vanilla y Fetch API.
+- jQuery únicamente para Select2 y plugins existentes.
+- Tailwind CSS 3.4 compilado con NPM desde src/input.css hacia public/assets/css/app.css.
+- Composer para PHPMailer y Dompdf.
+- APIs externas actuales: RUC, DNI/Reniec y SMTP.
+
+No asumir que existen SQL Server, DTO, interfaces para todos los repositorios,
+middlewares, colas, workers, API REST versionada o Clean Architecture si no están
+implementados en el repositorio. No crear capas o tablas solo por cumplir una
+arquitectura teórica.
+
+JavaScript vanilla es el estándar para código nuevo. jQuery se conserva solo donde
+lo necesite Select2 o un plugin existente; no duplicar la misma funcionalidad en ambos.
+
+Esta sección prevalece sobre cualquier requisito aspiracional anterior que contradiga
+el stack o la estructura real del repositorio.
+
+Toda modificación debe reutilizar la estructura actual, mantener las rutas existentes,
+proteger los datos multi-tenant y validarse con PHP lint, node --check, npm run build
+y una comprobación HTTP básica.

@@ -1,0 +1,729 @@
+.btn-plan-hover:hover .icon-arrow-wrapper {
+  transform: translateX(6px) !important;
+}
+
+.icon-arrow-wrapper {
+  display: inline-flex;
+  transition: transform 0.3s ease-in-out !important;
+}
+
+.planes-header-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  margin-top: 32px;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+.planes-header-card__header {
+  background-color: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.planes-header-card__body {
+  background-color: #ffffff;
+  padding: 24px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.planes-toggle-container {
+  background-color: #f1f5f9;
+  padding: 4px;
+  border-radius: 9999px;
+  display: inline-flex;
+  position: relative;
+  border: 1px solid #e2e8f0;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.planes-toggle-btn {
+  position: relative;
+  z-index: 10;
+  padding: 7px 24px;
+  font-size: 13.5px;
+  font-weight: 600;
+  border-radius: 9999px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.planes-toggle-btn.active {
+  background-color: #ffffff;
+  color: #0f172a;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.05),
+    0 0 0 1px rgba(0, 0, 0, 0.02);
+}
+
+.planes-toggle-btn.inactive {
+  background-color: transparent;
+  color: #64748b;
+  box-shadow: none;
+}
+
+.planes-toggle-btn--anual {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.planes-toggle-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: #059669;
+  background-color: #ecfdf5;
+  padding: 2px 6px;
+  border: 1px solid #a7f3d0;
+  border-radius: 9999px;
+}
+
+.planes-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: stretch;
+  margin-top: 30px;
+}
+
+.plan-card {
+  flex: 1;
+  min-width: 260px;
+  border-radius: 16px;
+  background-color: #ffffff;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.plan-card--trial {
+  border: 1px solid #94a3b8;
+  box-shadow: 0 4px 20px -2px rgba(100, 116, 139, 0.05);
+}
+
+.plan-card--basic {
+  border: 1px solid #bbf7d0;
+}
+
+.plan-card--pro {
+  border: 2px solid #2563eb;
+  padding-top: 36px;
+  box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.15);
+}
+
+.plan-card--enterprise {
+  border: 1px solid #e9d5ff;
+}
+
+.plan-card-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.plan-icon-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.plan-icon-box svg {
+  width: 24px !important;
+  height: 24px !important;
+}
+
+.plan-icon-box i {
+  width: 24px;
+  height: 24px;
+}
+
+.icon-nudge-send {
+  transform: translate(-2px, 2px);
+}
+
+.plan-icon-box--trial {
+  background-color: #64748b;
+}
+
+.plan-icon-box--basic {
+  background-color: #15803d;
+}
+
+.plan-icon-box--pro {
+  background-color: #2563eb;
+}
+
+.plan-icon-box--enterprise {
+  background-color: #7e22ce;
+}
+
+.plan-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.plan-title--trial {
+  color: #0f172a;
+}
+
+.plan-title--basic {
+  color: #0f172a;
+}
+
+.plan-title--pro {
+  color: #2563eb;
+}
+
+.plan-title--enterprise {
+  color: #0f172a;
+}
+
+.plan-subtitle {
+  font-size: 13px;
+  color: #64748b;
+  margin: 0;
+}
+
+.plan-price-container {
+  margin-bottom: 16px;
+}
+
+.plan-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.plan-price-currency {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.plan-price-amount {
+  font-size: 32px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1;
+}
+
+.plan-price-period {
+  font-size: 14px;
+  color: #64748b;
+}
+
+.plan-description {
+  font-size: 13.5px;
+  color: #475569;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.plan-description--short {
+  margin-bottom: 20px;
+}
+
+.plan-features-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.plan-features-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-grow: 1;
+}
+
+.plan-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  color: #334155;
+}
+
+.plan-feature-item--highlight {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.plan-feature-icon {
+  width: 18px;
+  height: 18px;
+  color: #16a34a;
+  flex-shrink: 0;
+}
+
+.plan-feature-icon svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+.plan-badge-popular {
+  position: absolute;
+  top: -1px;
+  right: 20px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 16px;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+.btn-bg-trial {
+  background-color: #64748b !important;
+}
+
+.btn-bg-basic {
+  background-color: #15803d !important;
+}
+
+.btn-bg-pro {
+  background-color: #2563eb !important;
+}
+
+.btn-bg-enterprise {
+  background-color: #7e22ce !important;
+}
+
+.planes-features-banner {
+  background-color: #f4f9ff;
+  border: 1px solid #e0efff;
+  border-radius: 12px;
+  padding: 20px 32px;
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+  min-width: 220px;
+}
+
+.feature-icon-wrapper {
+  width: 44px;
+  height: 44px;
+  background-color: #dbeafe;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #1d4ed8;
+  flex-shrink: 0;
+}
+
+.feature-icon-wrapper i,
+.feature-icon-wrapper svg {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+.feature-text h4 {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  margin-bottom: 2px;
+}
+
+.feature-text p {
+  font-size: 13px;
+  color: #64748b;
+  margin: 0;
+}
+
+.feature-divider {
+  width: 1px;
+  height: 40px;
+  background-color: #dbeafe;
+  display: block;
+}
+
+@media (max-width: 1024px) {
+  .feature-divider {
+    display: none;
+  }
+}
+
+.planes-payment-banner {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px 32px;
+  margin-top: 16px;
+  margin-bottom: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.payment-info-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+  min-width: 260px;
+}
+
+.payment-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  background-color: #e0f2fe;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #0284c7;
+  flex-shrink: 0;
+}
+
+.payment-text h4 {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  margin-bottom: 2px;
+}
+
+.payment-text p {
+  font-size: 13px;
+  color: #64748b;
+  margin: 0;
+}
+
+.payment-methods-logos {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.payment-logo-visa {
+  color: #1434cb;
+  font-size: 24px;
+  font-weight: 900;
+  font-style: italic;
+  font-family: Arial, sans-serif;
+  letter-spacing: -1px;
+}
+
+.payment-logo-amex {
+  background-color: #2671b9;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: bold;
+  text-align: center;
+  padding: 4px 6px;
+  border-radius: 4px;
+  line-height: 1.1;
+  width: 60px;
+}
+
+.payment-logo-yape {
+  color: #742384;
+  font-size: 24px;
+  font-weight: 800;
+  font-style: italic;
+  font-family: "Trebuchet MS", sans-serif;
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.payment-logo-plin {
+  background-color: #00c8e6;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  border-radius: 50%;
+  border-bottom-left-radius: 4px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  line-height: 1;
+}
+
+.payment-divider {
+  width: 1px;
+  height: 40px;
+  background-color: #e2e8f0;
+}
+
+.payment-bank-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.payment-bank-section i,
+.payment-bank-section svg {
+  width: 24px !important;
+  height: 24px !important;
+  color: #0f172a;
+}
+
+.payment-bank-section span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  line-height: 1.2;
+}
+
+@media (max-width: 1024px) {
+  .payment-divider {
+    display: none;
+  }
+}
+
+body.dark-mode .planes-header-card {
+  border-color: rgba(51, 65, 85, 0.5);
+}
+
+body.dark-mode .planes-header-card__header {
+  background-color: #1e293b;
+  border-color: rgba(51, 65, 85, 0.5);
+}
+
+body.dark-mode .planes-header-card__body {
+  background-color: #0f172a;
+}
+
+body.dark-mode .planes-toggle-container {
+  background-color: #1e293b;
+  border-color: #334155;
+}
+
+body.dark-mode .planes-toggle-btn.active {
+  background-color: #334155;
+  color: #f8fafc;
+}
+
+body.dark-mode .planes-toggle-btn.inactive {
+  color: #94a3b8;
+}
+
+body.dark-mode .plan-card {
+  background-color: #1e293b;
+}
+
+body.dark-mode .plan-title--trial,
+body.dark-mode .plan-title--basic,
+body.dark-mode .plan-title--enterprise {
+  color: #f8fafc;
+}
+
+body.dark-mode .plan-price-currency,
+body.dark-mode .plan-price-amount {
+  color: #f8fafc;
+}
+
+body.dark-mode .plan-description {
+  color: #cbd5e1;
+}
+
+body.dark-mode .plan-features-title {
+  color: #f8fafc;
+}
+
+body.dark-mode .plan-feature-item {
+  color: #cbd5e1;
+}
+
+body.dark-mode .plan-feature-item--highlight {
+  color: #f8fafc;
+}
+
+body.dark-mode .planes-features-banner {
+  background-color: #1e293b;
+  border-color: rgba(51, 65, 85, 0.5);
+}
+
+body.dark-mode .feature-icon-wrapper {
+  background-color: #334155;
+  color: #60a5fa;
+}
+
+body.dark-mode .feature-text h4 {
+  color: #f8fafc;
+}
+
+body.dark-mode .feature-text p {
+  color: #94a3b8;
+}
+
+body.dark-mode .feature-divider {
+  background-color: rgba(51, 65, 85, 0.5);
+}
+
+body.dark-mode .planes-payment-banner {
+  background-color: #1e293b;
+  border-color: rgba(51, 65, 85, 0.5);
+}
+
+body.dark-mode .payment-icon-wrapper {
+  background-color: #334155;
+  color: #38bdf8;
+}
+
+body.dark-mode .payment-text h4 {
+  color: #f8fafc;
+}
+
+body.dark-mode .payment-text p {
+  color: #94a3b8;
+}
+
+body.dark-mode .payment-divider {
+  background-color: rgba(51, 65, 85, 0.5);
+}
+
+body.dark-mode .payment-bank-section i,
+body.dark-mode .payment-bank-section svg {
+  color: #f8fafc;
+}
+
+body.dark-mode .payment-bank-section span {
+  color: #cbd5e1;
+}
+
+body.dark-mode .plan-card--trial {
+  border-color: #475569;
+}
+
+body.dark-mode .plan-card--basic {
+  border-color: #166534;
+}
+
+body.dark-mode .plan-card--pro {
+  border-color: #1d4ed8;
+}
+
+body.dark-mode .plan-card--enterprise {
+  border-color: #7e22ce;
+}
+
+.plan-actual-body {
+  background-color: #ffffff;
+}
+
+body.dark-mode .plan-actual-body {
+  background-color: #0f172a;
+}
+
+.plan-icon-box-main {
+  background-color: #e5f0ff;
+  color: #0066ff;
+}
+
+body.dark-mode .plan-icon-box-main {
+  background-color: #1e3a8a;
+  color: #60a5fa;
+}
+
+.plan-badge-main {
+  background-color: #0066ff;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  display: inline-block;
+  line-height: 1;
+}
+
+.plan-text-primary {
+  color: #0f172a;
+}
+
+body.dark-mode .plan-text-primary {
+  color: #f8fafc;
+}
+
+.plan-text-secondary {
+  color: #64748b;
+}
+
+body.dark-mode .plan-text-secondary {
+  color: #94a3b8;
+}
+
+.plan-divider {
+  background-color: #e2e8f0;
+}
+
+body.dark-mode .plan-divider {
+  background-color: #334155;
+}
+
+.plan-icon-box-small {
+  background-color: #e5f0ff;
+  color: #0066ff;
+}
+
+body.dark-mode .plan-icon-box-small {
+  background-color: rgba(30, 58, 138, 0.5);
+  color: #60a5fa;
+}
+
+.plan-badge-success {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+body.dark-mode .plan-badge-success {
+  background-color: rgba(21, 128, 61, 0.2);
+  color: #4ade80;
+}
+
+.plan-badge-danger {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+body.dark-mode .plan-badge-danger {
+  background-color: rgba(185, 28, 28, 0.2);
+  color: #f87171;
+}

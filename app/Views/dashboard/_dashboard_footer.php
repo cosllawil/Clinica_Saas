@@ -1,0 +1,1 @@
+                <footer class="dash-footer"><span>Copyright © <?= date('Y') ?></span><span>Desarrollado por <a href="https://wcoscol.com/" target="_blank" rel="noopener noreferrer">wcoscol</a></span></footer>

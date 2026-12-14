@@ -1,0 +1,12 @@
+@import url("procesamiento_compartido.css");
+#fi-root .ft-btn.fe-mail-color{background:#0e7490;color:#fff}
+#fi-root .ft-btn.fe-mail-color:not(:disabled):hover{background:#155e75}
+#fi-root .ft-btn.fe-mail-color:disabled{opacity:.5;cursor:not-allowed}
+#fi-root .ft-btn.ca-green{background:#047857!important;color:#fff!important}#fi-root .ft-btn.ca-green svg{color:inherit!important;stroke:currentColor}
+
+/* Listados Sandbox: historia-fields ya aporta los 24px de separacion.
+   Evitar acumular el margin-top de paciente-panel sobre ese gap. */
+#fi-root #fe-test-list > .paciente-panel,
+#fi-root #fe-summary-panel > .paciente-panel {
+    margin-top: 0;
+}

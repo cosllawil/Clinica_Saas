@@ -1,0 +1,40 @@
+/* Dimensions and overflow only; visual components reuse the institutional classes. */
+:is(#sunat-assignment-page,#medicamentos-container,#insumos-container,#procedimientos-container,#especialidades-container,#servicios-container) .paciente-panel {min-width:0;max-width:100%;}
+:is(#sunat-assignment-page,#medicamentos-container,#insumos-container,#procedimientos-container,#especialidades-container,#servicios-container) .sunat-assignment-table {flex:none;width:100%;min-width:0;max-width:100%;height:auto;max-height:none;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#a8b8ca #eef2f7;}
+:is(#sunat-assignment-page,#medicamentos-container,#insumos-container,#procedimientos-container,#especialidades-container,#servicios-container) .sunat-assignment-table > .pacientes-table {width:max-content;min-width:100%;max-width:none;table-layout:auto;}
+:is(#sunat-assignment-page,#medicamentos-container,#insumos-container,#procedimientos-container,#especialidades-container,#servicios-container) .pacientes-table :is(.table-header-cell,.table-cell) {white-space:nowrap;overflow-wrap:normal;word-break:normal;max-width:none;}
+:is(#sunat-assignment-page,#medicamentos-container,#insumos-container,#procedimientos-container,#especialidades-container,#servicios-container) .sunat-assignment-table::-webkit-scrollbar {height:7px;}
+:is(#sunat-assignment-page,#medicamentos-container,#insumos-container,#procedimientos-container,#especialidades-container,#servicios-container) .sunat-assignment-table::-webkit-scrollbar-track {background:#eef2f7;border-radius:10px;}
+:is(#sunat-assignment-page,#medicamentos-container,#insumos-container,#procedimientos-container,#especialidades-container,#servicios-container) .sunat-assignment-table::-webkit-scrollbar-thumb {background:#a8b8ca;border-radius:10px;}
+:is(#sunat-assignment-page,#medicamentos-container,#insumos-container,#procedimientos-container,#especialidades-container,#servicios-container) .sunat-assignment-table::-webkit-scrollbar-thumb:hover {background:#8296ad;}
+:is(#sunat-assignment-page,#medicamentos-container,#insumos-container,#procedimientos-container,#especialidades-container,#servicios-container) .sunat-assignment-table::-webkit-scrollbar-button {display:none;}
+:is(.dark,.dark-mode) :is(#sunat-assignment-page,#medicamentos-container,#insumos-container,#procedimientos-container,#especialidades-container,#servicios-container) .sunat-assignment-table {scrollbar-color:#64748b #1e293b;}
+:is(.dark,.dark-mode) :is(#sunat-assignment-page,#medicamentos-container,#insumos-container,#procedimientos-container,#especialidades-container,#servicios-container) .sunat-assignment-table::-webkit-scrollbar-track {background:#1e293b;}
+:is(.dark,.dark-mode) :is(#sunat-assignment-page,#medicamentos-container,#insumos-container,#procedimientos-container,#especialidades-container,#servicios-container) .sunat-assignment-table::-webkit-scrollbar-thumb {background:#64748b;}
+#sunat-assignment-page :is(.paciente-panel-heading,.table-footer-pagination) {flex-wrap:wrap;gap:8px;}
+#sunat-assignment-page .search-input {max-width:100%;}
+#sunat-assignment-page :is(#sunat-cancel,#sunat-apply) {white-space:nowrap;}
+:is(#medicamentos-container,#insumos-container,#procedimientos-container,#especialidades-container,#servicios-container) #btn-asignar-sunat, #fi-root #btn-emitir-nota { --catalog-action-bg: #0891b2; display:inline-flex !important; visibility:visible !important; background:#0891b2 !important; color:#fff !important; white-space: nowrap; }
+:is(#medicamentos-container,#insumos-container,#procedimientos-container,#especialidades-container,#servicios-container) #btn-asignar-sunat:hover, #fi-root #btn-emitir-nota:not(:disabled):hover { --catalog-action-bg: #0e7490; background:#0e7490 !important; }
+
+/* Extend the shared catalog checkbox appearance to the standalone page. */
+#sunat-assignment-page .catalog-confirm-checkbox {appearance:auto;flex:0 0 18px;width:18px;height:18px;margin:0;accent-color:#2563eb;cursor:pointer;vertical-align:middle;}
+#sunat-assignment-page .catalog-confirm-checkbox:focus-visible {outline:2px solid #2563eb;outline-offset:3px;}
+#sunat-assignment-page .sunat-assignment-filters label {cursor:pointer;min-height:32px;}
+#sunat-assignment-page .catalog-confirm-checkbox:disabled {cursor:not-allowed;}
+/* Keep the shared green action visible even when the selection is empty. */
+#sunat-assignment-page .sunat-assignment-actions > #sunat-apply {display:inline-flex !important;visibility:visible !important;align-items:center;justify-content:center;background-color:#16a34a !important;color:#fff !important;}
+#sunat-assignment-page .sunat-assignment-actions > #sunat-apply:not(:disabled):hover {background-color:#15803d !important;}
+#sunat-assignment-page .sunat-assignment-actions > #sunat-apply:disabled {opacity:.55 !important;cursor:not-allowed !important;}
+#sunat-assignment-page .sunat-assignment-actions > #sunat-cancel {background-color:#dc2626;color:#fff;}
+#sunat-assignment-page .sunat-assignment-actions > #sunat-cancel:hover {background-color:#b91c1c;}
+
+/* Preserve the institutional empty state across the full visible table. */
+:is(#sunat-assignment-page,#medicamentos-container,#insumos-container,#procedimientos-container,#especialidades-container,#servicios-container) .sunat-assignment-table:has(tbody .empty-state-cell) > .pacientes-table {width:100%;min-width:100%;}
+
+/* Standalone SUNAT picker: keep only the Select2 UI in the table's normal flow. */
+#sunat-assignment-page .sunat-manual-field {width:300px; min-width:300px; max-width:300px; box-sizing:border-box;}
+#sunat-assignment-page .sunat-manual-field > select.select2-hidden-accessible {display:none !important;}
+#sunat-assignment-page .sunat-manual-field > .select2-container {display:block !important; width:100% !important; min-width:0;}
+#sunat-assignment-page .sunat-manual-field .select2-selection__arrow {display:none !important;}
+#sunat-assignment-page .sunat-manual-field .select2-selection__rendered {min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}

@@ -1,0 +1,59 @@
+.suscripcion-card {
+  text-align: center;
+  padding-top: 3rem;
+}
+
+.suscripcion-intro {
+  margin-bottom: 2rem;
+}
+
+.suscripcion-badge {
+  font-family: inherit;
+}
+
+.suscripcion-title {
+  color: #0c2143;
+  margin-bottom: 1.2rem !important;
+}
+
+.suscripcion-subtitle {
+  color: #647892;
+  font-size: 13.5px;
+  line-height: 1.5;
+  padding: 0 10px;
+}
+
+.suscripcion-form {
+  width: 100%;
+}
+
+.btn-suscripcion-renew {
+  height: 48px;
+  margin-bottom: 12px;
+  gap: 8px;
+  font-size: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn-suscripcion-logout {
+  height: 48px;
+  gap: 8px;
+  font-size: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #dc2626 !important;
+  color: white !important;
+  border: none !important;
+  font-weight: 600;
+}
+.btn-suscripcion-renew span {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.btn-suscripcion-renew:hover span {
+  transform: translateX(6px);
+}

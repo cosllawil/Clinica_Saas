@@ -1,42 +1,42 @@
 .register-prompt {
-    margin: 14px 0 0;
-    text-align: center;
-    font-size: 13px;
-    color: #526783
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: #526783;
 }
 
 .remember,
 .remember span,
 .remember input {
-    font-size: 13px !important;
-    cursor: pointer
+  font-size: 13px !important;
+  cursor: pointer;
 }
 
 .register-prompt a,
 .form-options a {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    margin-left: 8px;
-    padding: 6px 10px;
-    border: 1px solid #dfe3e8;
-    border-radius: 14px;
-    background: #f7f8f9;
-    color: #20252b !important;
-    font-weight: 500;
-    font-size: 13px !important;
-    text-decoration: none !important
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 8px;
+  padding: 6px 10px;
+  border: 1px solid #dfe3e8;
+  border-radius: 14px;
+  background: #f7f8f9;
+  color: #20252b !important;
+  font-weight: 500;
+  font-size: 13px !important;
+  text-decoration: none !important;
 }
 
 .register-prompt a::before,
 .form-options a::before {
-    content: '🔒';
-    font-size: 12px;
-    line-height: 1
+  content: "🔒";
+  font-size: 12px;
+  line-height: 1;
 }
 
 .register-prompt a:hover,
 .form-options a:hover {
-    text-decoration: none !important;
-    background: #eef1f4
+  text-decoration: none !important;
+  background: #eef1f4;
 }

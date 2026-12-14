@@ -9,7 +9,6 @@
         </div>
     </section>
 <?php endif; ?>
-
 <section class="dash-stats" style="margin-bottom: 16px !important;">
     <article class="stat-card">
         <div class="stat-top"><span class="stat-icon stat-icon-saas-blue" style="background:#e0e7ff;color:#3b82f6;display:flex;align-items:center;justify-content:center;border-radius:50%;width:40px;height:40px;"><i data-lucide="building-2"></i></span></div>
@@ -36,7 +35,6 @@
         <p class="stat-trend" style="color:var(--green-600);font-weight: 500;font-size:12px;margin-top:6px;">+<?= $crecimiento_ingresos ?? 0 ?>% vs. mes anterior</p>
     </article>
 </section>
-
 <section class="dash-grid-main" style="margin-bottom: 16px !important;">
     <article class="dash-panel chart-panel">
         <div class="panel-heading">
@@ -84,7 +82,6 @@
                 <h2 class="clinicas-title" style="font-size: 16px; font-weight: 500; color: #102442; font-family: Inter, Arial, sans-serif; margin: 0;">Próximas a vencer</h2>
             </div>
         </div>
-
         <?php if (!empty($clinicas_por_vencer)): ?>
             <div style="max-height: 320px; overflow-y: auto; padding-right: 8px; margin-right: -8px;">
                 <?php foreach ($clinicas_por_vencer as $i => $cv): ?>
@@ -92,13 +89,11 @@
                     $fechaFinStr = $cv['ends_at'] ?: $cv['trial_ends_at'];
                     $fechaFin = $fechaFinStr ? new DateTime($fechaFinStr) : null;
                     $hoy = new DateTime();
-
                     $dias = 0;
                     $textoDias = '';
                     if ($fechaFin) {
                         $interval = $hoy->diff($fechaFin);
                         $dias = $interval->invert ? -$interval->days : $interval->days;
-
                         if ($dias < 0) {
                             $diasText = abs($dias);
                             $diasSub = "Atraso";
@@ -129,17 +124,14 @@
                     ?>
                     <div class="subs-row" style="display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #f1f5f9; gap: 12px;">
                         <div style="display: flex; align-items: center; gap: 14px; flex: 1;">
-
                             <div style="background-color: <?= $badgeBg ?>; color: <?= $badgeText ?>; padding: 4px 8px; border-radius: 8px; text-align: center; min-width: 60px; display: flex; flex-direction: column; justify-content: center;">
                                 <div style="font-size: <?= is_numeric($diasText) ? '18px' : '14px' ?>; font-weight: 800; line-height: 1; margin-top: 4px;"><?= $diasText ?></div>
                                 <div style="font-size: 10px; font-weight: 800; text-transform: uppercase; margin-top: 2px; letter-spacing: 0.5px; opacity: 0.9;"><?= $diasSub ?></div>
                             </div>
-
                             <div style="display: flex; flex-direction: column; justify-content: center;">
                                 <strong class="subs-clinic-name" style="color: #0f172a; font-size: 14px; font-weight: 500;"><?= htmlspecialchars($cv['nombre_comercial'], ENT_QUOTES, 'UTF-8') ?></strong>
                             </div>
                         </div>
-
                         <div>
                             <?php if ($dias <= 5 && $dias !== 0 && $diasText !== '-'): ?>
                                 <button style="background: #fee2e2; color: #ef4444; border: 1px solid #fca5a5; padding: 6px 14px; border-radius: 6px; font-weight: 500; font-size: 12px; cursor: pointer;">¡Avisar!</button>
@@ -163,7 +155,6 @@
                 <span class="empty-state-text" style="font-size: 15px; font-weight: 500;">No hay suscripciones activas registradas</span>
             </div>
         <?php endif; ?>
-
         <?php if (!empty($clinicas_por_vencer)): ?>
             <button class="outline-button subs-btn" style="border-color:#1e3a8a; color:#1e3a8a; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
                 Ver historial de pagos
@@ -190,13 +181,11 @@
                 <h2 class="clinicas-title" style="font-size: 16px; font-weight: 500; color: #102442; font-family: Inter, Arial, sans-serif; margin: 0;">Distribución de clínicas por plan</h2>
             </div>
         </div>
-
         <div style="display: flex; flex-direction: column; gap: 24px; position: relative;">
             <div class="chart-axis-line" style="position: absolute; left: 100px; top: 0; bottom: 0; width: 1px; background-color: #e2e8f0; z-index: 0;"></div>
             <?php foreach ($distribucion_planes as $plan): ?>
                 <div style="display: flex; align-items: center; gap: 16px; position: relative; z-index: 1;">
                     <span class="chart-plan-name" style="font-size: 14px; font-weight: 500; color: #0f172a; width: 84px; text-align: left;"><?= htmlspecialchars($plan['nombre'], ENT_QUOTES, 'UTF-8') ?></span>
-
                     <div style="flex: 1; display: flex; align-items: center; gap: 12px;">
                         <?php $width = $plan['porcentaje'] > 0 ? max($plan['porcentaje'], 2) : 0; ?>
                         <?php if ($width > 0): ?>
@@ -206,7 +195,6 @@
                             <span style="font-size: 14px; font-weight: 800; color: #94a3b8; margin-left: 4px;">0</span>
                         <?php endif; ?>
                     </div>
-
                     <span class="chart-pct" style="font-size: 13px; font-weight: 500; color: #64748b; width: 45px; text-align: right;"><?= $plan['porcentaje'] ?>%</span>
                 </div>
             <?php endforeach; ?>
@@ -261,7 +249,6 @@
                 <span style="font-size: 15px; font-weight: 400; color: #ef4444;"><?= $backups_fallidos_fmt ?></span>
             </div>
         </div>
-
         <?php if (!empty($backups_stats['ultimo_backup'])): ?>
             <button class="outline-button backups-btn" style="border-color:#1e3a8a; color:#1e3a8a; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
                 Ver historial de backups
@@ -281,7 +268,6 @@
         <?php endif; ?>
     </article>
 </section>
-
 <section style="margin-bottom: 24px;">
     <article class="dash-panel" style="padding: 0; display: flex; flex-direction: column; overflow: hidden;">
         <div class="panel-heading" style="padding: 20px 24px 16px 24px;">
@@ -364,6 +350,5 @@
         </div>
     </article>
 </section>
-
-<link rel="stylesheet" href="/Clinica_Saas/public/assets/css/dashboard_saas.css?v=<?= time() ?>">
-<script src="/Clinica_Saas/public/assets/js/dashboard_saas.js?v=<?= time() ?>"></script>
+<link rel="stylesheet" href="/Clinica_Saas/public/assets/css/dashboard_saas.css?v=<?= assetVersion('public/assets/css/dashboard_saas.css') ?>">
+<script src="/Clinica_Saas/public/assets/js/dashboard_saas.js?v=<?= assetVersion('public/assets/js/dashboard_saas.js') ?>"></script>

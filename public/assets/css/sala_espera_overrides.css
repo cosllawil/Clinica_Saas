@@ -1,0 +1,26 @@
+.sala-espera-page{padding-bottom:24px}
+.sala-espera-shell{margin-top:20px}
+.sala-espera-shell .sala-espera-card{margin-top:24px}
+.sala-espera-card{margin-top:20px}
+.sala-espera-card{margin-top:24px;border-radius:8px;box-shadow:0 2px 8px rgba(15,23,42,.05)}
+.sala-espera-card .paciente-panel-heading{padding:14px 24px;gap:18px}
+.sala-espera-card .sala-espera-toolbar{display:flex;align-items:center;gap:10px;padding:0;margin:0;background:transparent;border:0}
+.sala-espera-card .sala-espera-toolbar>div{display:flex;align-items:center;gap:8px}
+.sala-espera-card .sala-espera-toolbar>div:first-child{flex:0 1 260px}
+.sala-espera-card .sala-espera-toolbar label{display:none}
+.sala-espera-card .sala-espera-toolbar input,.sala-espera-card .sala-espera-toolbar select{height:34px;padding:0 10px;border:1px solid #e2e8f0;border-radius:6px;font:500 13px Inter,Arial,sans-serif;color:#334155;background:#fff;outline:none}
+.sala-espera-card .sala-espera-toolbar input{width:245px}
+.sala-espera-card .sala-espera-toolbar input:focus,.sala-espera-card .sala-espera-toolbar select:focus{border-color:#93c5fd;box-shadow:0 0 0 2px rgba(37,99,235,.12)}
+.sala-espera-card .sala-espera-toolbar button{height:34px;padding:0 13px;font-size:13px}
+.sala-espera-card .sala-espera-table{min-width:980px}
+.sala-espera-card .sala-espera-table .table-header-cell{padding:12px 18px}
+.sala-espera-card .sala-espera-table .table-cell{padding:13px 18px}
+.sala-espera-card .sala-espera-table .patient-name{font-size:13px;font-weight:600;color:#334155}
+.sala-espera-card .sala-espera-table .sala-action{height:30px;padding:0 11px;border:0;border-radius:6px;background:#2563eb;color:#fff;font:600 12px Inter,Arial,sans-serif;cursor:pointer}
+.sala-espera-card .sala-espera-table .sala-action:hover{background:#1d4ed8}
+.sala-espera-card .sala-status{padding:4px 8px;border-radius:4px}
+.sala-espera-card .sala-espera-empty{padding:35px!important}
+body.dark-mode .sala-espera-card .sala-espera-toolbar input,body.dark-mode .sala-espera-card .sala-espera-toolbar select{background:#122442;border-color:#345274;color:#eef5ff}
+body.dark-mode .sala-espera-card .sala-espera-table .patient-name{color:#eef5ff}
+@media(max-width:900px){.sala-espera-card .paciente-panel-heading{align-items:stretch;flex-direction:column}.sala-espera-card .sala-espera-toolbar{flex-wrap:wrap}.sala-espera-card .sala-espera-toolbar>div:first-child{flex:1 1 240px}}
+.sala-espera-heading{gap:16px}.sala-espera-search{display:flex;align-items:center;gap:8px}.sala-espera-search .search-input{width:260px;padding-left:36px}.sala-espera-filter{height:34px;border:1px solid #e2e8f0;border-radius:6px;padding:0 9px;color:#64748b;background:#fff;font:500 13px Inter,Arial,sans-serif}.sala-date{display:block;margin-top:5px;color:#64748b;font-size:12px}.sala-espera-table{min-width:920px}.sala-espera-table .table-cell{white-space:nowrap}.sala-espera-table .sala-action{height:30px;padding:0 12px;border:0;border-radius:6px;background:#2563eb;color:#fff;font-size:12px;font-weight:700;cursor:pointer}.sala-espera-table .sala-action:hover{background:#1d4ed8}body.dark-mode .sala-espera-filter{background:#122442;border-color:#345274;color:#eef5ff}

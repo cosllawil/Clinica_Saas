@@ -1,0 +1,32 @@
+.sv-module{--sv-border:#d7e0eb;--sv-text:#243b5e;--sv-muted:#647892;--sv-surface:#f4f7fb;--sv-field:#fff;color:var(--sv-text)}
+.dark-mode .sv-module{--sv-border:#334b69;--sv-text:#e2e8f0;--sv-muted:#a8bad2;--sv-surface:#162b49;--sv-field:#0f172a}
+.sv-actions,.sv-filters{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:24px}.sv-filters{align-items:end;margin-bottom:0}.sv-filters .sv-field{flex:0 1 240px;max-width:100%}.sv-filters .sv-period-field{flex-basis:200px}.sv-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:8px;color:#fff!important;font-size:14.5px;font-weight:700;line-height:1.5;border:0;cursor:pointer;transition:background .18s,opacity .18s;text-decoration:none}.sv-btn svg{width:18px;height:18px;flex:none}.sv-btn:disabled{opacity:.5;cursor:not-allowed}.sv-blue{background:#2563eb}.sv-blue:not(:disabled):hover{background:#1d4ed8}.sv-amber{background:#f59e0b}.sv-amber:not(:disabled):hover{background:#d97706}.sv-green{background:#059669}.sv-green:not(:disabled):hover{background:#047857}.sv-red{background:#ef4444}.sv-red:hover{background:#dc2626}.sv-neutral{background:#64748b}.sv-neutral:hover{background:#475569}.sv-actions-end{justify-content:flex-end;margin-top:24px;margin-bottom:0}.sv-notice{display:flex;gap:14px;align-items:center;padding:16px 18px;border:1px solid var(--sv-border);border-radius:12px;background:var(--sv-surface)}.sv-help{font-size:13px;color:var(--sv-muted)}
+.sv-form-section{margin-top:20px;border:1px solid var(--sv-border);border-radius:9px;overflow:hidden}.sv-form-section h4{padding:14px 18px;background:var(--sv-surface);border-bottom:1px solid var(--sv-border);font-size:13.5px;font-weight:600}.sv-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:20px}.sv-field{min-width:0}.sv-field label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}.sv-input{display:flex;align-items:center;gap:8px;height:45px;border:1.5px solid var(--sv-border);border-radius:8px;background:var(--sv-field);padding:0 12px;min-width:0}.sv-input:focus-within{border-color:#3b82f6;box-shadow:0 0 0 2px rgb(59 130 246 / 20%)}.sv-input svg{width:18px;height:18px;flex:none;color:var(--sv-muted)}.sv-input input,.sv-input select{width:100%;min-width:0;border:0;background:transparent;outline:none;color:var(--sv-text);font-size:14px;height:100%;padding:0}.dark-mode .sv-input input{color-scheme:dark}.sv-input input[readonly]{color:#397bd5;font-weight:600}.sv-help{margin-top:12px}.sv-module .pagination-controls svg{width:14px;height:14px}.sv-module .sv-status-green{background:#dcfce7;color:#166534}.sv-module .sv-status-amber{background:#fef3c7;color:#92400e}.sv-module .sv-status-gray{background:#e2e8f0;color:#475569}.dark-mode .sv-module .sv-status-green{background:#164535;color:#bbf7d0}.dark-mode .sv-module .sv-status-amber{background:#503b19;color:#fde68a}.dark-mode .sv-module .sv-status-gray{background:#334155;color:#e2e8f0}.sv-module .paciente-item:focus-visible{outline:2px solid #3b82f6;outline-offset:-2px}.sv-module .paciente-item{cursor:pointer}.sv-module .search-input{max-width:100%}@media(max-width:800px){.sv-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.sv-fields{grid-template-columns:1fr}.sv-module .panel-heading{flex-wrap:wrap;gap:12px}.sv-module .paciente-search-wrapper{width:100%}.sv-actions .sv-btn{flex:1 1 auto}}
+
+/* Match the shared Select2 field layout without changing other modules. */
+.sv-select-field .sv-select-inner{flex:1;min-width:0;width:100%}
+.sv-select-field .sv-select-chevron{flex:0 0 16px;width:16px;height:16px;pointer-events:none;color:var(--sv-muted)}
+
+/* Reuse the Consulta Externa patient card; only module-specific adjustments. */
+.sv-module .ce-demographic-item svg{width:17px;height:17px;color:#0284c7}
+.sv-module .ce-meta-icon svg{width:20px;height:20px;color:#0284c7}
+.sv-module .ce-patient-avatar svg{width:34px;height:34px;color:#397bd5}
+.sv-module .sv-ce-cancelled{background:#dc2626}
+.sv-module .ce-financer-pill{white-space:nowrap;text-transform:uppercase}
+.sv-module .ce-account-box{min-width:165px;max-width:30%}
+.sv-module .ce-financer-group,.sv-module .ce-financer-info{min-width:0}
+.sv-module .ce-financer-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sv-module .ce-demographic-item svg,.sv-module .ce-meta-icon svg{stroke:#0284c7}
+@media(max-width:1100px){.sv-module .ce-metadata-box{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.sv-module .ce-meta-col-divider{display:none}}
+@media(max-width:900px){.sv-module .ce-divider{display:none}.sv-module .ce-patient-left{width:100%}.sv-module .ce-account-box{width:100%;max-width:none;padding-top:12px;border-top:1px solid var(--sv-border)}}
+@media(max-width:600px){.sv-module .ce-patient-left{align-items:flex-start}.sv-module .ce-patient-header-row,.sv-module .ce-patient-subline{flex-wrap:wrap}.sv-module .ce-patient-name{white-space:normal}.sv-module .ce-metadata-box{grid-template-columns:1fr}.sv-module .ce-pipe{display:none}}
+
+/* Evaluación obstétrica: reutiliza la cuadrícula y el contenedor de campos existentes. */
+.sv-ob-grid > .sv-ob-choice,.sv-ob-grid > #sv-ob-fields{grid-column:1/-1;min-width:0}
+.sv-ob-grid > #sv-ob-fields > .sv-fields{padding:0}
+.sv-ob-grid > #sv-ob-fields[hidden]{display:none}
+.sv-radio-group .sv-radio-option{display:inline-flex;align-items:center;gap:8px;margin:0;cursor:pointer;font-weight:600}
+.sv-radio-option input[type="radio"]{appearance:auto;width:16px;height:16px;flex:0 0 16px;accent-color:#2563eb;margin:0;cursor:inherit}
+.sv-radio-option:has(input:checked){border-color:#3b82f6;box-shadow:0 0 0 1px rgb(59 130 246 / 20%)}
+.sv-radio-option:has(input:disabled){cursor:default;opacity:.65}
+.sv-radio-option input:focus-visible{outline:2px solid #3b82f6;outline-offset:3px}

@@ -1,8 +1,8 @@
 .wizard-card .auth-form input:-webkit-autofill,
 .wizard-card .auth-form input:-webkit-autofill:hover,
 .wizard-card .auth-form input:-webkit-autofill:focus {
-    -webkit-text-fill-color: #243b5e !important;
-    -webkit-box-shadow: 0 0 0 1000px #fff inset !important;
-    box-shadow: 0 0 0 1000px #fff inset !important;
-    transition: background-color 9999s ease-out 0s;
+  -webkit-text-fill-color: #243b5e !important;
+  -webkit-box-shadow: 0 0 0 1000px #fff inset !important;
+  box-shadow: 0 0 0 1000px #fff inset !important;
+  transition: background-color 9999s ease-out 0s;
 }

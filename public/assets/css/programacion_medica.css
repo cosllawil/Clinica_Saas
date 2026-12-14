@@ -1,0 +1,102 @@
+/* Layout only: reuse Clínica SaaS fields, buttons, cards and Select2 theme. */
+.pm-agenda-layout { display:grid; grid-template-columns:minmax(265px, 330px) minmax(0, 1fr); align-items:start; gap:16px; }
+.pm-agenda-sidebar { min-width:0; }
+/* Si el espacio real del módulo es reducido, priorizar el ancho del listado. */
+#programaciones-container { container-type:inline-size; }
+@container (max-width:1050px) { .pm-agenda-layout { grid-template-columns:minmax(0,1fr); } }
+.pm-month-controls { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; }
+.pm-calendar { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px; margin-top:12px; }
+.pm-calendar-weekday { text-align:center; font-size:11px; font-weight:600; color:#64748b; padding:5px 0; }
+.pm-calendar-day { min-height:48px; padding:5px 2px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; background:#fff; border:1px solid #e2e8f0; color:#334155; border-radius:6px; font-size:12px; line-height:1.15; cursor:pointer; }
+.pm-calendar-day:hover { border-color:#93c5fd; background:#eff6ff; }
+.pm-calendar-day[aria-pressed="true"] { border-color:#2563eb; background:#dbeafe; color:#1e40af; }
+.pm-calendar-day.is-today { box-shadow:inset 0 0 0 1px #2563eb; }
+.pm-calendar-day.is-past { opacity:.8; }
+.pm-calendar-day.is-other { opacity:.35; cursor:default; }
+.pm-calendar-actions { display:flex; flex-wrap:wrap; gap:6px; }
+.pm-secondary-btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:32px; padding:6px 10px; border:1px solid #d7e0eb; border-radius:7px; background:#fff; color:#334155; font-size:12px; font-weight:600; cursor:pointer; }
+.pm-secondary-btn:hover { border-color:#93c5fd; background:#eff6ff; }
+.pm-secondary-btn[aria-pressed="true"] { border-color:#2563eb; color:#1d4ed8; }
+.pm-agenda-layout button:disabled { opacity:.5; cursor:not-allowed; }
+#pm-resultados.pm-loading { opacity:.65; pointer-events:none; }
+/* Tabla con ancho intrínseco y desplazamiento horizontal, sin partir textos. */
+#pm-resultados { container-type:inline-size; }
+#pm-resultados .pm-table-scroll { width:100%; min-width:0; max-width:100%; overflow-x:auto; scrollbar-width:thin; scrollbar-color:#a8b8ca #eef2f7; overscroll-behavior-x:contain; }
+:is(.dark, body.dark-mode) #pm-resultados .pm-table-scroll { scrollbar-color:#64748b #1e293b; }
+#pm-resultados .pm-table-scroll::-webkit-scrollbar { height:7px; }
+#pm-resultados .pm-table-scroll::-webkit-scrollbar-track { background:#eef2f7; border-radius:10px; }
+#pm-resultados .pm-table-scroll::-webkit-scrollbar-thumb { background:#a8b8ca; border-radius:10px; }
+#pm-resultados .pm-table-scroll::-webkit-scrollbar-thumb:hover { background:#8296ad; }
+#pm-resultados .pm-table-scroll::-webkit-scrollbar-button { display:none; }
+:is(.dark, body.dark-mode) #pm-resultados .pm-table-scroll::-webkit-scrollbar-track { background:#1e293b; }
+:is(.dark, body.dark-mode) #pm-resultados .pm-table-scroll::-webkit-scrollbar-thumb { background:#64748b; }
+#pm-resultados .pacientes-table { width:max-content; min-width:100%; max-width:none; table-layout:auto; font-size:13px; }
+#pm-resultados .pacientes-table :is(.table-header-cell,.table-cell) { padding:9px 12px; line-height:1.4; white-space:nowrap; overflow-wrap:normal; word-break:normal; max-width:none; vertical-align:middle; }
+#pm-resultados .table-header-cell { font-size:11px; }
+#pm-resultados .table-cell, #pm-resultados .patient-name { font-size:12px; line-height:1.4; }
+#pm-resultados .patient-name { white-space:nowrap; overflow-wrap:normal; word-break:normal; max-width:none; overflow:visible; text-overflow:clip; }
+#pm-resultados .table-cell small { display:inline; font-size:11px; white-space:nowrap; }
+#pm-resultados .table-cell > div:not(.patient-name) { display:inline; }
+#pm-resultados .table-cell .badge { display:inline-block; max-width:none; box-sizing:border-box; padding:3px 6px; font-size:10px; white-space:nowrap; overflow-wrap:normal; word-break:normal; }
+#pm-resultados .table-action-toolbar { flex-wrap:wrap; }
+#pm-resultados #btn-consultar-programacion { display:inline-flex; background:#0e5bc5; color:#fff; }
+#pm-resultados #btn-consultar-programacion:not(:disabled):hover { background:#0b4da8; }
+#pm-resultados .paciente-search-wrapper { min-width:0; }
+#pm-resultados .search-input { width:220px; max-width:100%; }
+#pm-resultados .table-footer-pagination { flex-wrap:wrap; gap:8px; padding:12px 14px; }
+
+/* Modal de agenda: mismo patrón de encabezado y cierre de Citas,
+   cuerpo desplazable y acciones visibles como los diálogos de Farmacia.
+   No altera los componentes de campo ni la lógica del formulario. */
+.pm-form-dialog { position:fixed; inset:0; width:min(960px,calc(100% - 32px)); max-width:none; max-height:calc(100dvh - 16px); padding:0; margin:auto; border:1px solid #e2e8f0; color:#334155; overflow:visible; }
+.pm-form-dialog[open] { display:flex; flex-direction:column; }
+.pm-form-dialog::backdrop { background:rgba(31,41,55,.55); backdrop-filter:blur(3px); }
+.pm-dialog-heading { flex:0 0 auto; border-radius:12px 12px 0 0; }
+.pm-dialog-body { display:flex; flex-direction:column; min-height:0; flex:1 1 auto; }
+.pm-dialog-body > .historia-card { display:flex; flex-direction:column; flex:1 1 auto; min-height:0; margin:0; padding:0; border:0; border-radius:0 0 12px 12px; box-shadow:none; background:transparent; }
+.pm-dialog-body #pm-form-fechas { display:none !important; }
+.pm-dialog-body .historia-section-title { display:none; }
+.pm-dialog-body .historia-fields { padding:16px; gap:16px; }
+.pm-dialog-body .historia-grid { gap:14px; }
+.pm-dialog-body .historia-grid.three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.pm-dialog-body .historia-grid.three:has(> :nth-child(2):last-child) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.pm-dialog-body .historia-grid > *, .pm-dialog-body .historia-grid .flex-1 { min-width:0; }
+.pm-dialog-body .historia-actions { flex:0 0 auto; flex-wrap:wrap; gap:12px; margin:8px 0 0; padding:14px 20px; border-top:1px solid #e2e8f0; border-radius:0 0 12px 12px; }
+.pm-form-dialog > .select2-container--open { z-index:20; }
+.pm-form-dialog .select2-results > .select2-results__options { max-height:min(250px,38dvh)!important; overflow-y:auto!important; }
+.pm-dialog-body > .pm-detail { min-height:0; overflow:auto; overscroll-behavior:contain; padding:20px; }
+:is(.dark, body.dark-mode) .pm-dialog-body .historia-actions { border-color:#334155; }
+.pm-detail { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.pm-detail dt { color:#64748b; font-size:12px; font-weight:600; }
+.pm-detail dd { margin:5px 0 0; overflow-wrap:anywhere; font-size:14px; }
+:is(.dark, body.dark-mode) .pm-calendar-day,:is(.dark, body.dark-mode) .pm-secondary-btn { background:#122442; border-color:#274365; color:#cbd5e1; }
+:is(.dark, body.dark-mode) .pm-calendar-day:hover,:is(.dark, body.dark-mode) .pm-secondary-btn:hover { background:#1b3a65; border-color:#60a5fa; }
+:is(.dark, body.dark-mode) .pm-calendar-day[aria-pressed="true"] { background:#1e3a8a; color:#dbeafe; border-color:#60a5fa; }
+:is(.dark, body.dark-mode) .pm-form-dialog { background:#122442; color:#e2e8f0; border-color:#274365; }
+@media(max-width:1150px) { .pm-agenda-layout { grid-template-columns:minmax(0,1fr); } .pm-agenda-sidebar { max-width:none; } }
+@media(max-width:768px) { .pm-dialog-body .historia-grid.three, .pm-dialog-body .historia-grid.three:has(> :nth-child(2):last-child) { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) { .pm-form-dialog { width:calc(100% - 16px); max-height:calc(100dvh - 16px); } .pm-dialog-heading { padding:12px 16px; } .pm-dialog-body .historia-fields { padding:12px; } .pm-dialog-body .historia-grid.three, .pm-dialog-body .historia-grid.three:has(> :nth-child(2):last-child), .pm-detail { grid-template-columns:1fr; } .pm-dialog-body .historia-actions { padding:12px; margin-top:12px; } }
+
+/* Días con programación: color de fondo, sin contador visible. */
+.pm-calendar-day.is-occupied { background:#dbeafe; border-color:#bfdbfe; color:#1e40af; }
+.pm-calendar-day.is-occupied:hover { background:#bfdbfe; border-color:#60a5fa; }
+.pm-calendar-day.is-occupied.is-past { opacity:1; }
+.pm-calendar-day[aria-pressed="true"] { background:#2563eb; border-color:#1d4ed8; color:#fff; }
+:is(.dark, body.dark-mode) .pm-calendar-day.is-occupied { background:#1e3a5f; border-color:#365b91; color:#bfdbfe; }
+:is(.dark, body.dark-mode) .pm-calendar-day.is-occupied:hover { background:#254d7c; border-color:#60a5fa; }
+:is(.dark, body.dark-mode) .pm-calendar-day[aria-pressed="true"] { background:#2563eb; border-color:#60a5fa; color:#fff; }
+.pm-calendar-day.is-occupied[aria-pressed="true"] { background:#2563eb; border-color:#1d4ed8; color:#fff; }
+:is(.dark, body.dark-mode) .pm-calendar-day.is-occupied[aria-pressed="true"] { background:#2563eb; border-color:#60a5fa; color:#fff; }
+
+/* Ambas tarjetas comparten el único cuerpo desplazable del formulario. */
+.pm-form-cards { display:flex; flex-direction:column; gap:16px; min-width:0; }
+.pm-form-cards > div { flex:0 0 auto; width:100%; min-width:0; box-sizing:border-box; }
+.pm-dialog-body .pm-form-cards { flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#94a3b8 transparent; padding:16px 20px 0; }
+.pm-dialog-body .pm-form-cards > div { box-shadow:none; }
+.pm-dialog-body .pm-form-cards > div > .card-header-bg { padding:12px 16px; }
+:is(.dark, body.dark-mode) .pm-dialog-body .pm-form-cards { scrollbar-color:#64748b transparent; }
+@media(max-width:600px) { .pm-dialog-body .pm-form-cards { padding:12px 12px 0; gap:12px; } }
+
+/* Centrar solamente los resultados de Tiempo (min) y Cupos. */
+#pm-resultados #programaciones-list > tr > td.table-cell:nth-child(7),
+#pm-resultados #programaciones-list > tr > td.table-cell:nth-child(8) { text-align:center; }

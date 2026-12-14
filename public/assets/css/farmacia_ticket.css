@@ -1,0 +1,39 @@
+body{margin:0;background:#525659;font:12px Arial,sans-serif;color:#000}.ticket{box-sizing:border-box;width:80mm;max-width:100%;margin:12px auto;background:white;padding:5mm}header,footer{text-align:center}header h2{font-size:17px;margin:12px 0}p{line-height:1.5}table{border-collapse:collapse;width:100%;font-size:11px}th{text-align:left;border-top:1px solid #333;border-bottom:1px solid #333}td,th{padding:4px 2px;vertical-align:top}td:nth-child(n+2),th:nth-child(n+2){text-align:right}.total{border-top:1px solid #333;margin-top:12px;padding-top:4px;line-height:1.45}footer{font-size:10px}@page{size:80mm auto;margin:0}@media print{body{background:white}.ticket{margin:0;max-width:none}}
+
+.hospital-info {
+  flex: 1;
+  text-align: center;
+  width: 100%;
+}
+
+.hospital-name {
+  font-size: 13.5px;
+  font-weight: 900;
+  letter-spacing: -0.2px;
+  line-height: 1.15;
+  color: #0c1a2e;
+  text-transform: uppercase;
+}
+
+.hospital-web {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #000000;
+  margin-top: 2px;
+}
+
+.hospital-address,
+.hospital-phone {
+  font-size: 9.5px;
+  font-weight: 500;
+  color: #000000;
+  line-height: 1.25;
+}
+
+
+.total-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;text-align:left}.total-row span:last-child{text-align:right;flex-shrink:0}.total-paid{font-weight:700}.ticket-footer{border-top:1px solid #333;margin-top:8px;padding-top:5px;text-align:left;font-size:11px;line-height:1.35;overflow-wrap:anywhere}.amount-words{font-weight:700;text-transform:uppercase;margin-bottom:3px}
+
+/* Sección QR exclusivamente para comprobantes electrónicos. */
+.electronic-ticket-qr{border-top:1px solid #333;margin-top:8px;padding-top:7px;text-align:center;font:11px/1.35 Arial,sans-serif;color:#000;break-inside:avoid;page-break-inside:avoid}
+.electronic-ticket-qr img{display:block;width:32mm;height:32mm;margin:5px auto;background:#fff;object-fit:contain}
+.electronic-ticket-qr-unavailable{margin:8px 0}

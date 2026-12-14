@@ -1,51 +1,53 @@
 #page-loader {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    display: grid;
-    place-items: center;
-    background: #fff;
-    opacity: 1;
-    visibility: visible;
-    transition: opacity .25s ease, visibility .25s ease
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease;
 }
 
 #page-loader.is-hidden {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .page-loader-card {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 155px;
-    padding: 14px 20px;
-    color: #193b68;
-    background: #fff;
-    border: 1px solid #e5e7eb;
-    border-radius: 14px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
-    font-size: 16px
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 155px;
+  padding: 14px 20px;
+  color: #193b68;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  font-size: 16px;
 }
 
 .page-loader-spinner {
-    width: 18px;
-    height: 18px;
-    animation: page-loader-spin .9s linear infinite
+  width: 18px;
+  height: 18px;
+  animation: page-loader-spin 0.9s linear infinite;
 }
 
 .spinner-track {
-    fill: #e5e7eb
+  fill: #e5e7eb;
 }
 
 .spinner-value {
-    fill: #2563eb
+  fill: #2563eb;
 }
 
 @keyframes page-loader-spin {
-    to {
-        transform: rotate(360deg)
-    }
+  to {
+    transform: rotate(360deg);
+  }
 }

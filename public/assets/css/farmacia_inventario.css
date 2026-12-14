@@ -1,0 +1,64 @@
+#fi-root .ft-actions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:12px}
+#fi-root .ft-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 16px;border:0;border-radius:8px;font-size:14.5px;font-weight:700;line-height:1.5;color:white;cursor:pointer}
+#fi-root .ft-btn svg{width:18px;height:18px;flex:none}
+#fi-root .ft-blue{background:#2563eb}#fi-root .ft-blue:hover{background:#1d4ed8}
+#fi-root .ft-red{background:#dc2626}#fi-root .ft-red:hover{background:#b91c1c}
+#fi-root .ft-btn:disabled{opacity:.45;cursor:not-allowed}
+:is(.dark,.dark-mode) #fi-root .table-footer-pagination{background:#122442;border-color:#334155;color:#cbd5e1}
+:is(.dark,.dark-mode) #fi-root .pagination-info{color:#cbd5e1}
+:is(.dark,.dark-mode) #fi-root :is(.btn-page,.page-current){background:#172b47;border-color:#415772;color:#e2e8f0}
+
+#fi-root .ft-btn{box-sizing:border-box;min-height:40px;padding:8px 16px;font-size:14.5px;line-height:1.5;border-radius:8px;font-weight:700}
+#fi-root .ft-dialog{position:fixed;inset:0;margin:auto;width:min(650px,calc(100% - 32px));max-height:90dvh;overflow:auto;padding:0;border:1px solid #e2e8f0;border-radius:12px;background:#fff;color:#1e293b;box-shadow:0 24px 55px #0f172a40}
+#fi-root .ft-dialog::backdrop{background:rgba(31,41,55,.55);backdrop-filter:blur(3px)}
+#fi-root .ft-modal-header{display:flex;align-items:center;gap:10px;padding:16px 24px;border-bottom:1px solid #e2e8f0;font-size:18px;font-weight:700}
+#fi-root .ft-modal-header>svg{width:20px;height:20px}
+#fi-root .ft-modal-close{margin-left:auto;width:32px;height:32px;display:grid;place-items:center;border:1px solid #e2e8f0;border-radius:50%;color:#64748b;background:transparent}
+#fi-root .ft-modal-close svg{width:16px;height:16px}
+#fi-root .ft-modal-body{padding:24px;background:#f8fafc}
+#fi-root .ft-modal-card{border:1px solid #e2e8f0;border-radius:8px;background:white}
+#fi-root .ft-modal-card-heading{padding:16px 20px;background:#eef2f7;border-bottom:1px solid #e2e8f0;border-radius:8px 8px 0 0;font-size:13.5px;font-weight:600}
+#fi-root .ft-dialog>.ft-actions{padding:16px 24px;border-top:1px solid #e2e8f0}
+:is(.dark,.dark-mode) #fi-root .ft-dialog{background:#122442;color:#f1f5f9;border-color:#274365}
+:is(.dark,.dark-mode) #fi-root :is(.ft-modal-header,.ft-modal-close,.ft-dialog>.ft-actions,.ft-modal-card,.ft-modal-card-heading){border-color:#334155}
+:is(.dark,.dark-mode) #fi-root .ft-modal-body{background:#101d33}
+:is(.dark,.dark-mode) #fi-root .ft-modal-card{background:#0f172a}
+:is(.dark,.dark-mode) #fi-root .ft-modal-card-heading{background:#1e304c}
+#fi-root #fi-editor > .ft-modal-header,
+#fi-root #fi-editor > .ft-actions{flex:0 0 auto}
+#fi-root #fi-editor > .ft-modal-body{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+#fi-root #fi-editor .ft-modal-header{border-radius:12px 12px 0 0}
+#fi-root #fi-editor > .ft-actions{border-radius:0 0 12px 12px}
+#fi-root .fi-dialog{width:min(650px,calc(100vw - 32px));overflow:visible;max-height:calc(100dvh - 32px)}
+#fi-root .fi-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:20px}
+#fi-root .fi-full{grid-column:1/-1;min-width:0}
+#fi-root .fi-form textarea{display:block;width:100%;margin-top:6px;border:1px solid #d7e0eb;border-radius:8px;padding:12px;background:white;color:#243b5e;font:inherit;resize:vertical}
+#fi-root .fi-form textarea:focus{outline:2px solid #93c5fd}
+#fi-root .fi-form label{font-size:13.5px;font-weight:600}
+#fi-root .fi-badge{display:inline-block;border-radius:5px;padding:4px 8px;font-size:12px;font-weight:600;white-space:nowrap}
+#fi-root .fi-active{background:#dcfce7;color:#166534}#fi-root .fi-warning{background:#fef3c7;color:#92400e}#fi-root .fi-inactive{background:#fee2e2;color:#991b1b}
+#fi-root .fi-error{color:#b91c1c;margin:12px 20px}#fi-root .fi-empty{text-align:center;padding:40px 10px}
+:is(.dark,.dark-mode) #fi-root .fi-form textarea{background:#0f172a;border-color:#334155;color:#e2e8f0}:is(.dark,.dark-mode) #fi-root .fi-error{color:#fca5a5}:is(.dark,.dark-mode) #fi-root .fi-active{background:#14532d;color:#bbf7d0}:is(.dark,.dark-mode) #fi-root .fi-warning{background:#78350f;color:#fde68a}:is(.dark,.dark-mode) #fi-root .fi-inactive{background:#7f1d1d;color:#fecaca}
+#fi-root .fi-dialog .select2-container--open{z-index:10010}#fi-root .fi-dialog .select2-results__options{max-height:180px}
+#fi-root .fi-dialog .ft-modal-body{overflow:auto;max-height:calc(100dvh - 180px)}
+@media(min-height:780px){#fi-root .fi-dialog .ft-modal-body{overflow:visible}}
+@media(max-width:560px){#fi-root .fi-form{grid-template-columns:1fr}}
+
+#fi-root #fi-title:focus{outline:none}
+#fi-root #fi-editor[open]{display:flex;flex-direction:column}
+#fi-root #fi-editor>.ft-modal-body{min-height:0;overflow-y:auto}
+#fi-root #fi-editor>.ft-modal-header,#fi-root #fi-editor>.ft-actions{flex:0 0 auto}
+#fi-root #fi-editor .select2-results__options{max-height:min(180px,30dvh)!important}
+#fi-root #fi-editor .select2-selection__arrow{display:none}
+
+/* Estados de paginación: mismas clases que Procedimientos. */
+#fi-root .btn-page.btn-page-disabled{color:#94a3b8;cursor:not-allowed;}
+:is(.dark,.dark-mode) #fi-root .btn-page.btn-page-disabled{color:#8290a3;background:transparent;border-color:#274365;cursor:not-allowed;}
+
+#fi-root #fi-editor > .validation-modal{position:fixed;inset:0;z-index:11000;}
+
+/* Editar almacén: color diferenciado, mismo tamaño y estado deshabilitado. */
+#fi-root .ft-amber{background:#dc2626}
+#fi-root .ft-amber:not(:disabled):hover{background:#b91c1c}
+
+.farm-annul-red{background:#dc2626;color:white} .farm-annul-red:disabled{opacity:.45;cursor:not-allowed}

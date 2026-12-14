@@ -6,21 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/png" href="/Clinica_Saas/public/assets/img/favicon.png">
     <title>Acceso Suspendido | CliniSaaS</title>
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/login.css?v=48">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/icons.css?v=3">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/login-icon-match.css?v=1">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/security-card.css?v=8">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/font-sizes.css">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/goodhope-style.css">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/reference-compact.css">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/particles.css">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/brand-link.css">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/auth-form.css?v=4">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/login-focus.css?v=2">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/register-prompt.css">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/page-loader.css">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/validation-modal.css?v=1">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/app.css?v=2.0">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/auth-bundle.css?v=<?= assetVersion('public/assets/css/auth-bundle.css') ?>">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/icons.css?v=<?= assetVersion('public/assets/css/icons.css') ?>">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/security-card.css?v=<?= assetVersion('public/assets/css/security-card.css') ?>">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/font-sizes.css?v=<?= assetVersion('public/assets/css/font-sizes.css') ?>">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/particles.css?v=<?= assetVersion('public/assets/css/particles.css') ?>">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/brand-link.css?v=<?= assetVersion('public/assets/css/brand-link.css') ?>">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/register-prompt.css?v=<?= assetVersion('public/assets/css/register-prompt.css') ?>">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/page-loader.css?v=<?= assetVersion('public/assets/css/page-loader.css') ?>">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/validation-modal.css?v=<?= assetVersion('public/assets/css/validation-modal.css') ?>">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/app.css?v=<?= assetVersion('public/assets/css/app.css') ?>">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/suscripcion.css?v=<?= assetVersion('public/assets/css/suscripcion.css') ?>">
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
@@ -34,27 +30,22 @@
             <span>Cargando...</span>
         </div>
     </div>
-
     <canvas id="particles-background" aria-hidden="true"></canvas>
     <main class="login-shell">
-        <section class="login-card" aria-labelledby="login-title" style="text-align: center; padding-top: 3rem;">
+        <section class="login-card suscripcion-card" aria-labelledby="login-title">
             <header class="brand">
                 <img class="login-logo" src="/Clinica_Saas/public/assets/img/LogoLogin.png" alt="CliniSaaS - Sistema Clínico">
             </header>
-            <div class="intro" style="margin-bottom: 2rem;">
-                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-red-50 text-red-600 text-[11px] font-semibold mb-3 border border-red-100" style="font-family: inherit;">
+            <div class="intro suscripcion-intro">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-red-50 text-red-600 text-[11px] font-semibold mb-3 border border-red-100 suscripcion-badge">
                     <i data-lucide="clock" class="w-3 h-3"></i> Período de gracia finalizado
                 </span>
-                <h1 class="text-2xl font-bold text-slate-900 tracking-tight" style="color: #0c2143; margin-bottom: 1.2rem !important;">Acceso suspendido</h1>
-                <p class="login-subtitle" style="color: #647892; font-size: 13.5px; line-height: 1.5; padding: 0 10px;">
-                    El período de gracia de tu suscripción ha finalizado. Para continuar usando CliniSaaS y acceder a todas las funcionalidades, regulariza tu pago.
-                </p>
+                <h1 class="text-2xl font-bold text-slate-900 tracking-tight suscripcion-title">Acceso suspendido</h1>
+                <p class="login-subtitle suscripcion-subtitle">El período de gracia de tu suscripción ha finalizado. Para continuar usando CliniSaaS y acceder a todas las funcionalidades, regulariza tu pago.</p>
             </div>
-            <div class="auth-form" style="width: 100%;">
-                <button class="submit w-full" type="button" style="height: 48px; margin-bottom: 12px; gap: 8px; font-size: 14px; display: flex; justify-content: center; align-items: center;">
-                    Renovar Suscripción Ahora <span>→</span>
-                </button>
-                <button class="submit secondary-btn w-full" type="button" onclick="window.location.href='/Clinica_Saas/logout'" style="height: 48px; gap: 8px; font-size: 14px; display: flex; justify-content: center; align-items: center; background: #dc2626 !important; color: white !important; border: none !important; font-weight: 600;">
+            <div class="auth-form suscripcion-form">
+                <button class="submit w-full btn-suscripcion-renew" type="button">Renovar Suscripción Ahora <span>→</span></button>
+                <button id="btn-suscripcion-logout" class="submit secondary-btn w-full btn-suscripcion-logout" type="button">
                     <i data-lucide="log-out" class="w-4 h-4"></i> Cerrar sesión
                 </button>
             </div>
@@ -63,12 +54,11 @@
             <small>Copyright © <?= date('Y') ?> | Desarrollado por <a href="https://wcoscol.com/" target="_blank" rel="noopener noreferrer">wcoscol</a></small>
         </footer>
     </main>
-
-    <script src="/Clinica_Saas/public/assets/js/particles.js"></script>
-    <script src="/Clinica_Saas/public/assets/js/page-loader.js"></script>
-    <script>
-        lucide.createIcons();
-    </script>
+    <script src="/Clinica_Saas/public/assets/js/particles.js?v=<?= assetVersion('public/assets/js/particles.js') ?>"></script>
+    <script src="/Clinica_Saas/public/assets/js/page-loader.js?v=<?= assetVersion('public/assets/js/page-loader.js') ?>"></script>
+    <script src="/Clinica_Saas/public/assets/js/suscripcion.js?v=<?= assetVersion('public/assets/js/suscripcion.js') ?>"></script>
+    <?php require __DIR__ . '/../components/validation_modal.php'; ?>
+    <script defer src="/Clinica_Saas/public/assets/js/access-response.js?v=<?= assetVersion('public/assets/js/access-response.js') ?>"></script>
 </body>
 
 </html>

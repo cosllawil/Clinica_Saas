@@ -1,0 +1,16 @@
+#fi-root[data-mode="pagos"] .gp-table{overflow:auto;max-height:560px}
+/* Comprobantes: el listado paginado crece con sus filas; solo desplazamiento horizontal. */
+#fi-root[data-mode="comprobantes"] .gp-table{height:auto;max-height:none;overflow-x:auto;overflow-y:hidden}
+#fi-root:is([data-mode="pagos"],[data-mode="comprobantes"]) .gp-table .pacientes-table{width:max-content;min-width:100%;table-layout:auto}
+#fi-root:is([data-mode="pagos"],[data-mode="comprobantes"]) .gp-table :is(th,td){white-space:nowrap;width:auto;max-width:none}
+#fi-root:is([data-mode="pagos"],[data-mode="comprobantes"]) .gp-paid{background:#dcfce7;color:#166534}
+#fi-root:is([data-mode="pagos"],[data-mode="comprobantes"]) .gp-void{background:#fee2e2;color:#991b1b}
+body.dark-mode #fi-root:is([data-mode="pagos"],[data-mode="comprobantes"]) .gp-paid{background:#14532d;color:#bbf7d0}
+body.dark-mode #fi-root:is([data-mode="pagos"],[data-mode="comprobantes"]) .gp-void{background:#7f1d1d;color:#fecaca}
+#fi-root:is([data-mode="pagos"],[data-mode="comprobantes"]) .ft-green{background:#16a34a;color:#fff}
+#fi-root:is([data-mode="pagos"],[data-mode="comprobantes"]) .ft-green:not(:disabled):hover{background:#15803d}
+
+/* Keep the existing native date picker as the single calendar control. */
+#fi-root:is([data-mode="pagos"],[data-mode="comprobantes"]) .gp-filters :has(> input[type=date]) > span{display:none}
+
+@media(min-width:1100px){#fi-root[data-mode="comprobantes"] .gp-filters{grid-template-columns:repeat(4,minmax(0,1fr))}}

@@ -6,17 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/png" href="/Clinica_Saas/public/assets/img/favicon.png">
     <title>Enlace Inválido | CliniSaaS</title>
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/login.css?v=48">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/auth-bundle.css?v=<?= assetVersion('public/assets/css/auth-bundle.css') ?>">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/icons.css?v=3">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/login-icon-match.css?v=1">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/security-card.css?v=8">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/font-sizes.css">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/goodhope-style.css">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/reference-compact.css">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/particles.css">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/brand-link.css">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/auth-form.css?v=4">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/login-focus.css?v=2">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/register-prompt.css">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/page-loader.css">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/custom-list.css">
@@ -39,14 +34,11 @@
             <header class="brand">
                 <img class="login-logo" src="/Clinica_Saas/public/assets/img/LogoLogin.png" alt="CliniSaaS - Sistema Clínico">
             </header>
-
             <div class="intro">
                 <h2 style="color: #0c2143; font-size: 24px; font-weight: 700; margin-bottom: 12px; text-align: center;">Enlace Inválido</h2>
                 <hr style="width: 35px; height: 3px; background-color: #e11d48; border: none; margin: 0 auto 15px auto; border-radius: 2px;">
                 <p class="login-subtitle">El token ha expirado o ya fue utilizado anteriormente.</p>
             </div>
-
-
             <div style="text-align: center;">
                 <div style="background-color: #fff1f2; border: 1px solid #ffe4e6; border-radius: 8px; padding: 18px 15px; text-align: left; margin-bottom: 25px; display: flex; gap: 12px; align-items: flex-start;">
                     <svg style="min-width: 24px; width: 24px; height: 24px; color: #e11d48; flex-shrink: 0;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -61,24 +53,19 @@
                         </ul>
                     </div>
                 </div>
-
                 <a href="/Clinica_Saas/forgot-password" class="submit" style="text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px;">
                     <svg style="width: 20px; height: 20px;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                     </svg>
                     Solicitar nuevo enlace
                 </a>
-
-                <p class="register-prompt">
-                    <a href="/Clinica_Saas/">Volver al inicio de sesión</a>
-                </p>
+                <p class="register-prompt"><a href="/Clinica_Saas/">Volver al inicio de sesión</a></p>
             </div>
         </section>
         <footer>
             <small>Copyright © <?= date('Y') ?> | Desarrollado por <a href="https://wcoscol.com/" target="_blank" rel="noopener noreferrer">wcoscol</a></small>
         </footer>
     </main>
-
     <script src="/Clinica_Saas/public/assets/js/particles.js"></script>
     <script src="/Clinica_Saas/public/assets/js/page-loader.js"></script>
 </body>

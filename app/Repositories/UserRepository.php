@@ -23,8 +23,6 @@ final class UserRepository
     {
         $stmtUuid = $this->db->query("SELECT UUID() AS uuid");
         $uuid = $stmtUuid->fetchColumn();
-
-
         $firstWord = preg_split('/\s+/', trim($data['nombres']))[0] ?? '';
         $sexoInferred = (strtolower(substr($firstWord, -1)) === 'a') ? 'F' : 'M';
 
@@ -65,6 +63,12 @@ final class UserRepository
             ':usuario_id' => $usuarioId,
             ':clinica_id' => $clinicaId,
         ]);
+        $role = $this->db->prepare("SELECT id_rol FROM roles WHERE codigo='ADMIN_CLINICA' AND estado=1");
+        $role->execute();
+        $roleId = (int)$role->fetchColumn();
+        if (!$roleId) throw new RuntimeException('Rol ADMIN_CLINICA no disponible.');
+        $assign = $this->db->prepare('INSERT INTO usuario_rol (clinica_id, usuario_id, rol_id) VALUES (?, ?, ?)');
+        $assign->execute([$clinicaId, $usuarioId, $roleId]);
     }
 
     public function updatePassword(int $userId, string $newPasswordHash): void

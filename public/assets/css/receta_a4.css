@@ -1,0 +1,96 @@
+/* Receta A4 horizontal, identidad visual de ficha de afiliación. */
+:root { --rx-blue:#075486; --rx-dark:#123e65; --rx-light:#e1f0fa; --rx-border:#a3c8e6; }
+* { box-sizing:border-box; }
+body { margin:0; padding:16px; background:#525659; color:#101b2b; font: 14px/1.32 Arial,Helvetica,sans-serif; }
+.rx-page { position:relative; isolation:isolate; width:281mm; max-width:none; height:193mm; min-height:0; margin:0 auto; padding:4mm 5mm 9mm; background:white; box-shadow:0 4px 15px #0004; display:flex; flex-direction:column; gap:2mm; overflow-wrap:anywhere; }
+.rx-page::before { content:""; position:absolute; z-index:-1; right:0; top:0; width:29%; height:130px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 160' preserveAspectRatio='none'%3E%3Cpath fill='%2395c8ec' d='M0 0 H400 V160 C310 65 155 19 0 0 Z'/%3E%3Cpath fill='%23075486' d='M0 0 H400 V112 C295 35 150 16 0 0 Z'/%3E%3C/svg%3E") no-repeat right top / 100% 100%; }
+.rx-brand { display:flex; align-items:center; gap:20px; min-height:22mm; padding:0 3%; }
+.rx-logo { width:22mm; height:22mm; object-fit:contain; flex-shrink:0; }
+.rx-name { flex:0 1 39%; min-width:0; padding-left:18px; color:var(--rx-blue); font-size:25px; font-weight:800; line-height:1.12; text-transform:uppercase; }
+.rx-name strong { display:block; font-size:34px; font-weight:900; }
+.rx-name .rx-location { margin-top:5px; font-size:15px; font-weight:700; letter-spacing:.5px; color:#187bbd; }
+.rx-name em { display:block; margin-top:6px; font-size:15px; font-weight:400; color:#187bbd; text-transform:none; }
+.rx-contact { border-left:1px solid var(--rx-border); padding-left:24px; display:grid; gap:7px; font-size:16px; max-width:37%; }
+.rx-contact .rx-icon,.rx-meta .rx-icon,.rx-patient .rx-icon { color:#0878b7; margin-right:8px; min-width:16px; text-align:center; }
+.rx-banner { background:var(--rx-blue); color:white; border-radius:12px; padding:6px 14px 8px; text-align:center; }
+.rx-banner h1 { margin:0; font-size:40px; line-height:1.13; font-weight:900; letter-spacing:.7px; }
+.rx-banner p { margin:4px 0 0; font-size:15px; letter-spacing:4px; }
+.rx-meta { display:grid; grid-template-columns:45% 1fr; gap:20px; }
+.rx-meta>div { display:flex; align-items:center; flex-wrap:wrap; gap:6px; background:var(--rx-light); border-radius:13px; padding:7px 20px; font-size:17px; }
+.rx-meta b { color:var(--rx-blue); } .rx-meta strong { font-weight:800; }
+.rx-meta-separator { border-left:1px solid var(--rx-border); align-self:stretch; margin:0 13px; }
+.rx-table-shell { border:1px solid var(--rx-border); border-radius:11px; overflow:hidden; }
+.rx-page table { width:100%; border-collapse:separate; border-spacing:0; table-layout:fixed; }
+.rx-page th,.rx-page td { padding:6px 12px; text-align:left; vertical-align:middle; border-bottom:1px solid var(--rx-border); border-right:1px solid var(--rx-border); }
+.rx-page tr>*:last-child { border-right:0; } .rx-page tbody tr:last-child>* { border-bottom:0; }
+.rx-patient th { color:var(--rx-blue); background:#edf6fc; font-weight:700; }
+.rx-patient td { font-size:15px; }
+.rx-med-shell { margin-top:3px; }
+.rx-meds thead th { background:var(--rx-blue); color:#fff; font-size:17px; font-weight:400; }
+.rx-meds thead .rx-icon { margin-right:8px; } .rx-meds tr>*:nth-child(2) { text-align:center; }
+.rx-meds td { font-size:15px; padding:7px 12px; white-space:pre-line; }
+.rx-bottom { display:flex; justify-content:space-between; gap:30px; align-items:flex-end; margin-top:auto; padding-top:0; }
+.rx-note-block { width:49%; }
+.rx-print-date { margin-bottom:5px; font-size:11px; font-weight:400; font-style:italic; color:var(--rx-dark); }
+.rx-note { display:flex; align-items:center; gap:15px; width:100%; padding:13px 18px; background:var(--rx-light); border-radius:12px; color:var(--rx-dark); }
+.rx-note .rx-icon { width:25px; height:25px; flex-shrink:0; color:var(--rx-blue); }
+.rx-sign { text-align:center; width:30%; margin-right:6%; }
+.rx-sign-image { height:60px; display:flex; align-items:end; justify-content:center; border-bottom:1.5px solid #111; }
+.rx-sign-image img { max-height:58px; max-width:100%; object-fit:contain; }
+.rx-sign strong { display:block; padding-top:5px; font-size:11px; font-weight:400; font-style:italic; white-space:nowrap; overflow-wrap:normal; }
+.rx-footer { position:absolute; bottom:0; left:0; right:0; height:5mm; background:var(--rx-blue); overflow:hidden; }
+.rx-footer::after { content:""; position:absolute; right:0; top:0; width:16%; height:100%; border-radius:60px 0 0 0; background:#93c9ef; }
+.rx-icon { width:1.25em; height:1.25em; vertical-align:-.22em; flex-shrink:0; }
+.rx-patient col:nth-child(1){width:17%}.rx-patient col:nth-child(2){width:35%}.rx-patient col:nth-child(3){width:18%}.rx-patient col:nth-child(4){width:30%}.rx-meds col:nth-child(1){width:40%}.rx-meds col:nth-child(2){width:16.5%}.rx-meds col:nth-child(3){width:43.5%}
+
+
+/* Medidas compartidas por la vista previa, la medición y la impresión.
+   A4 apaisado, márgenes de 8 mm y 1 mm de reserva contra redondeos. */
+@page { size: A4 landscape; margin: 8mm; }
+.rx-page > * { flex-shrink:0; }
+.rx-page + .rx-page { margin-top:16px; }
+.rx-pagination { font-size:11px; color:var(--rx-blue); text-align:right; }
+.rx-pagination[hidden] { display:none; }
+.rx-continuation { margin-top:auto; font-size:12px; font-style:italic; color:var(--rx-blue); text-align:right; }
+.rx-measure { position:absolute; top:0; left:-10000px; width:281mm; visibility:hidden; pointer-events:none; }
+.rx-page.rx-oversize { height:auto; min-height:193mm; }
+@media screen {
+  body > .rx-page { zoom:var(--rx-preview-zoom, 1); }
+}
+@media print {
+  html,body { margin:0; padding:0; background:#fff; }
+  * { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  .rx-page { margin:0; box-shadow:none; zoom:1; break-after:page; break-inside:avoid; }
+  .rx-page:last-of-type { break-after:auto; }
+  .rx-page + .rx-page { margin-top:0; }
+  .rx-page tr,.rx-bottom,.rx-brand,.rx-meta { break-inside:avoid; }
+  .rx-meds thead { display:table-header-group; }
+  /* Si una fila por sí sola excede una hoja, no ocultar indicaciones clínicas. */
+  .rx-page.rx-oversize { break-inside:auto; }
+  .rx-page.rx-oversize .rx-table-shell { overflow:visible; }
+  .rx-page.rx-oversize tr { break-inside:auto; }
+}
+
+/* Distribución de columnas de la orden; conserva la plantilla y paginación compartidas. */
+.rx-meds.rx-order col:nth-child(1){width:14%}
+.rx-meds.rx-order col:nth-child(2){width:86%}
+.rx-meds.rx-order tr>*:nth-child(2){text-align:left}
+
+/* Insumos: distribución de columnas en la plantilla compartida. */
+.rx-meds.rx-supply col:nth-child(1){width:12%}
+.rx-meds.rx-supply col:nth-child(2){width:46%}
+.rx-meds.rx-supply col:nth-child(3){width:15%}
+.rx-meds.rx-supply col:nth-child(4){width:27%}
+.rx-meds.rx-supply tr>*:nth-child(2){text-align:left}
+.rx-meds.rx-supply tr>*:nth-child(3){text-align:center}
+
+/* Cobros POS: mismas dimensiones, cabecera y paginación del documento clínico. */
+.rx-meds.rx-payment-items col:nth-child(1){width:64%}
+.rx-meds.rx-payment-items col:nth-child(2){width:14%}
+.rx-meds.rx-payment-items col:nth-child(3){width:22%}
+.rx-payment-items tr>*:last-child{text-align:right}
+.rx-payment .rx-bottom{align-items:flex-end;gap:5mm}
+.rx-payment .total{flex:0 1 46%;min-width:0;border:1px solid var(--rx-border);border-radius:11px;padding:7px 12px;font-size:14px}
+.rx-payment .total-row{display:flex;justify-content:space-between;gap:12px;line-height:1.5}
+.rx-payment .total-row span:last-child{text-align:right;white-space:nowrap}
+.rx-payment .total-paid{font-weight:800;color:var(--rx-blue)}

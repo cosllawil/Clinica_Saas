@@ -1,0 +1,47 @@
+#fi-root[data-mode="productos"] .fp-purple{background:#7c3aed}#fi-root:is([data-mode="productos"],[data-mode="facturacion"]) .fp-amber{background:#b45309}#fi-root[data-mode="productos"] .fp-purple:not(:disabled):hover{background:#6d28d9}#fi-root:is([data-mode="productos"],[data-mode="facturacion"]) .fp-amber:not(:disabled):hover{background:#92400e}
+#fi-root #fp-related-panel{width:100%;min-width:0;margin:0;overflow:hidden}
+:is(#fi-root[data-mode="productos"] .paciente-panel,#fi-root #fp-related-panel) .pacientes-table{width:max-content;min-width:100%;max-width:none;table-layout:auto}
+:is(#fi-root[data-mode="productos"] .paciente-panel,#fi-root #fp-related-panel) .table-container{width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#a5b4c7 #eef2f7}
+:is(#fi-root[data-mode="productos"] .paciente-panel,#fi-root #fp-related-panel) .table-container::-webkit-scrollbar{height:8px}
+:is(#fi-root[data-mode="productos"] .paciente-panel,#fi-root #fp-related-panel) .table-container::-webkit-scrollbar-track{background:#eef2f7;border-radius:8px}
+:is(#fi-root[data-mode="productos"] .paciente-panel,#fi-root #fp-related-panel) .table-container::-webkit-scrollbar-thumb{background:#a5b4c7;border-radius:8px;border:1px solid #eef2f7}
+:is(#fi-root[data-mode="productos"] .paciente-panel,#fi-root #fp-related-panel) .table-container::-webkit-scrollbar-thumb:hover{background:#8294ad}
+.dark-mode :is(#fi-root[data-mode="productos"] .paciente-panel,#fi-root #fp-related-panel) .table-container{scrollbar-color:#526782 #17263d}
+.dark-mode :is(#fi-root[data-mode="productos"] .paciente-panel,#fi-root #fp-related-panel) .table-container::-webkit-scrollbar-track{background:#17263d}
+.dark-mode :is(#fi-root[data-mode="productos"] .paciente-panel,#fi-root #fp-related-panel) .table-container::-webkit-scrollbar-thumb{background:#526782;border-color:#17263d}
+.dark-mode :is(#fi-root[data-mode="productos"] .paciente-panel,#fi-root #fp-related-panel) .table-container::-webkit-scrollbar-thumb:hover{background:#7890ae}
+:is(#fi-root[data-mode="productos"] .paciente-panel,#fi-root #fp-related-panel) .table-header-cell,:is(#fi-root[data-mode="productos"] .paciente-panel,#fi-root #fp-related-panel) .table-cell:not(.empty-state-cell){white-space:nowrap;overflow-wrap:normal;word-break:normal;max-width:none}
+:is(#fi-root[data-mode="productos"] .paciente-panel,#fi-root #fp-related-panel) .empty-state-cell{white-space:normal}
+#fi-root #fp-related-panel .fp-nowrap{white-space:nowrap}
+#fi-root #fp-related-panel .table-footer-pagination{flex-wrap:wrap;gap:8px}
+#fi-root #fp-related-panel .paciente-item{cursor:default}
+
+
+/* Modal compartido: detalle, lotes y tarifas del producto. */
+#fi-root[data-mode="productos"] #fv-detail-dialog{
+  width:min(1100px,90vw);
+  max-width:calc(100vw - 32px);
+  max-height:calc(100dvh - 32px);
+  overflow:hidden;
+}
+#fi-root[data-mode="productos"] #fv-detail-dialog[open]{display:flex;flex-direction:column}
+#fi-root[data-mode="productos"] #fv-detail-dialog>.ft-modal-header,
+#fi-root[data-mode="productos"] #fv-detail-dialog>.ft-actions{flex-shrink:0}
+#fi-root[data-mode="productos"] #fv-detail-dialog>.ft-modal-body{
+  flex:1 1 auto;
+  min-height:min(390px,48dvh);
+  max-height:none;
+  min-width:0;
+  overflow:auto;
+  scrollbar-width:thin;
+}
+@media(max-width:560px){
+  #fi-root[data-mode="productos"] #fv-detail-dialog{width:calc(100vw - 24px);max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}
+  #fi-root[data-mode="productos"] #fv-detail-dialog>.ft-modal-body{min-height:0}
+}
+
+#fi-root #fp-heading[hidden]{display:none!important}
+#fi-root #fp-detail-search-heading{flex-wrap:wrap;gap:12px}
+@media(max-width:560px){
+  #fi-root #fp-detail-search-heading .paciente-search-wrapper,#fi-root #fp-detail-search-heading .search-input{width:100%}
+}

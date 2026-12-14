@@ -1,0 +1,50 @@
+/* Componente compartido de procesamiento: ancho uniforme y texto adaptable. */
+.procedimientos-import-loading, .fe-mail-loading {
+    position: fixed;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+    background: rgba(15, 23, 42, .48);
+    backdrop-filter: blur(3px);
+}
+.procedimientos-import-loading { display: none; z-index: 10000; }
+.procedimientos-import-loading.is-visible, .fe-mail-loading { display: flex; }
+.fe-mail-loading { z-index: 99999; }
+.fe-mail-loading[hidden] { display: none !important; }
+.procedimientos-import-loading__box, .fe-mail-loading > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 400px;
+    min-width: 0;
+    padding: 28px 32px;
+    border-radius: 16px;
+    background: #fff;
+    color: #172033;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, .25);
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.procedimientos-import-loading__box strong, .fe-mail-loading > div strong { font-size: 16px; line-height: 1.4; }
+.procedimientos-import-loading__box small, .fe-mail-loading > div small { color: #64748b; font-size: 13px; line-height: 1.5; max-width: 100%; }
+.procedimientos-import-loading__spinner, .fe-mail-spinner {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border: 4px solid #dbeafe;
+    border-top-color: #2563eb;
+    border-radius: 50%;
+    animation: processingSpin .8s linear infinite;
+}
+@keyframes processingSpin { to { transform: rotate(360deg); } }
+body.dark-mode .procedimientos-import-loading__box, .dark .procedimientos-import-loading__box,
+body.dark-mode .fe-mail-loading > div, .dark .fe-mail-loading > div { background: #122442; color: #e2e8f0; }
+body.dark-mode .procedimientos-import-loading__box small, .dark .procedimientos-import-loading__box small,
+body.dark-mode .fe-mail-loading small, .dark .fe-mail-loading small { color: #a8bad2; }

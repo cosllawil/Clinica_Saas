@@ -1,0 +1,11 @@
+.fiscal-preparation-body,.fiscal-line-list,#fiscal-preview-form{display:grid;gap:16px}
+.fiscal-line{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center;padding:16px}
+.fiscal-line>div{min-width:0}.fiscal-line-list{max-height:50vh;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+.fiscal-result{padding:16px}.fiscal-result[hidden]{display:none}
+@media(max-width:640px){.fiscal-line{grid-template-columns:minmax(0,1fr)}}
+
+
+#fiscal-preparation{margin-top:24px}.fiscal-footer-actions{margin-top:24px;gap:12px;display:flex;flex-wrap:wrap;align-items:center}.fiscal-footer-actions .btn-rojo,.fiscal-footer-actions button[type="submit"]{min-height:42px}.dash-panel[data-payment-table]{margin-bottom:24px}
+
+
+.dash-panel[data-payment-table] .pacientes-table tbody tr{background:#ffffff;transition:background-color .18s ease, box-shadow .18s ease}.dash-panel[data-payment-table] .pacientes-table tbody tr:hover{background:#f8fbff}.dash-panel[data-payment-table] .pacientes-table tbody tr[data-hc-record]{cursor:pointer}.dash-panel[data-payment-table] .pacientes-table tbody tr[data-hc-record]:hover .table-cell{color:#334155}.fiscal-footer-actions{justify-content:flex-end}

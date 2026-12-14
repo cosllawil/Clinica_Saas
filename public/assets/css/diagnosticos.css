@@ -1,0 +1,28 @@
+
+    #importar-diagnosticos-controls {
+        display: contents !important
+    }
+
+    #btn-importar-diagnostico {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: .5rem !important;
+        box-sizing: border-box !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        background: #059669 !important;
+        color: #fff !important;
+        border: 0 !important;
+        border-radius: .5rem !important;
+        padding: .5rem 1rem !important;
+        font-size: 14.5px !important;
+        font-weight: 700 !important;
+        line-height: 1.5 !important;
+        cursor: pointer !important
+    }
+
+    #btn-importar-diagnostico:hover {
+        background: #047857 !important;
+        color: #fff !important
+    }

@@ -1,0 +1,77 @@
+/* A5 horizontal: proporciones del boceto aprobado. Documentos horizontales compartidos. */
+@page { size:210mm 148mm; margin:0; }
+.rx-page.rx-a5 { width:210mm; height:147.8mm; padding:2.5mm 3.75mm 6mm; gap:1.5mm; font:11px/1.18 Arial,Helvetica,sans-serif; }
+.rx-measure:has(.rx-a5) { width:210mm; }
+.rx-page.rx-a5.rx-oversize { height:auto; min-height:147.8mm; }
+.rx-a5::before { height:25mm; }
+.rx-a5 .rx-brand { gap:3mm; min-height:20mm; padding:0 2%; }
+.rx-a5 .rx-logo { width:16mm; height:16mm; }
+.rx-a5 .rx-name { flex:0 1 38%; padding-left:1mm; font-size:19px; }
+.rx-a5 .rx-name strong { font-size:26px; }
+.rx-a5 .rx-name .rx-location { margin-top:2px; font-size:11px; }
+.rx-a5 .rx-name em { margin-top:3px; font-size:10.5px; }
+.rx-a5 .rx-contact { padding-left:4mm; gap:4px; font-size:11.5px; max-width:39%; }
+.rx-a5 .rx-banner { border-radius:9px; padding:4px 10px 6px; }
+.rx-a5 .rx-banner h1 { font-size:27px; }
+.rx-a5 .rx-banner p { margin-top:3px; font-size:10px; letter-spacing:2.8px; }
+.rx-a5 .rx-meta { grid-template-columns:49% 1fr; gap:2.5mm; }
+.rx-a5 .rx-meta>div { min-height:6.3mm; padding:3px 12px; font-size:12px; border-radius:8px; gap:3px; }
+.rx-a5 .rx-meta .rx-icon,.rx-a5 .rx-patient .rx-icon,.rx-a5 .rx-meds .rx-icon { display:none !important; }
+.rx-a5 .rx-meta>div:nth-child(2) b { font-weight:400; }
+.rx-a5 .rx-meta-separator { margin:0 5px; }
+.rx-a5 .rx-table-shell { border-radius:0; }
+.rx-a5 .rx-med-shell { margin-top:1mm; border:1px solid #a3c8e6; border-radius:5px 5px 0 0; padding:0; overflow:hidden; background:#ffffff; }
+.rx-a5 .rx-med-shell > .rx-meds { width:100%; margin:0; border:0; border-radius:0; border-collapse:separate; border-spacing:0; table-layout:fixed; }
+.rx-a5 .rx-meds thead,.rx-a5 .rx-meds thead tr,.rx-a5 .rx-meds thead th { border-radius:0; }
+.rx-a5.rx-oversize .rx-med-shell { overflow:visible; }
+.rx-a5 .rx-patient th,.rx-a5 .rx-patient td { padding:3px 9px; font-size:11px; height:5.5mm; }
+.rx-a5 .rx-patient th { font-weight:700; color:#075486; }
+.rx-a5 .rx-patient td { font-weight:400; color:#000000; }
+.rx-a5 .rx-patient th,.rx-a5 .rx-patient td { border-right:0.6px solid #a3c8e6; border-bottom:0.6px solid #a3c8e6; }
+.rx-a5 .rx-patient tr>*:last-child { border-right:0; }
+.rx-a5 .rx-patient tbody tr:last-child>* { border-bottom:0; }
+.rx-a5 .rx-patient col:nth-child(1) { width:15.5%; }
+.rx-a5 .rx-patient col:nth-child(2) { width:39.5%; }
+.rx-a5 .rx-patient col:nth-child(3) { width:15%; }
+.rx-a5 .rx-patient col:nth-child(4) { width:30%; }
+.rx-a5 .rx-meds thead th { font-size:12px; font-weight:400; padding:3px 9px; height:5.5mm; }
+.rx-a5 .rx-meds td { font-family:Arial,Helvetica,sans-serif; font-size:10.5px; font-weight:400; color:#000000; background:#ffffff; padding:3px 9px; line-height:1.2; height:5.3mm; }
+.rx-a5 .rx-meds tbody td * { font-family:inherit; font-size:inherit; font-weight:400; color:inherit; }
+.rx-a5 .rx-meds th,.rx-a5 .rx-meds td { border:0; border-right:1px solid #a3c8e6; border-bottom:1px solid #a3c8e6; }
+.rx-a5 .rx-meds tr>*:last-child { border-right:0; }
+.rx-a5 .rx-meds tbody tr:last-child>* { border-bottom:0; }
+.rx-a5 .rx-meds:not(.rx-supply):not(.rx-order):not(.rx-payment-items) col:nth-child(1) { width:41%; }
+.rx-a5 .rx-meds:not(.rx-supply):not(.rx-order):not(.rx-payment-items) col:nth-child(2) { width:14%; }
+.rx-a5 .rx-meds:not(.rx-supply):not(.rx-order):not(.rx-payment-items) col:nth-child(3) { width:45%; }
+.rx-a5 .rx-bottom { gap:12px; }
+.rx-a5 .rx-note-block { width:50%; }
+.rx-a5 .rx-note { gap:8px; padding:6px 10px; border-radius:8px; font-size:10px; }
+.rx-a5 .rx-note .rx-icon { width:18px; height:18px; }
+.rx-a5 .rx-sign { width:36%; margin-right:3%; }
+.rx-a5 .rx-sign-image { height:25px; border-bottom-width:1px; }
+.rx-a5 .rx-sign-image img { max-height:23px; }
+.rx-a5 .rx-sign strong { padding-top:3px; font-size:10px; white-space:normal; }
+.rx-a5 .rx-footer { height:3.5mm; bottom:-.2mm; }
+.rx-a5 .rx-pagination,.rx-a5 .rx-continuation,.rx-a5 .rx-print-date { font-size:9px; }
+
+/* Variantes de la tabla compartida, sin alterar el formato de receta. */
+.rx-a5 .rx-meds.rx-supply col:nth-child(1){width:11%}
+.rx-a5 .rx-meds.rx-supply col:nth-child(2){width:50%}
+.rx-a5 .rx-meds.rx-supply col:nth-child(3){width:14%}
+.rx-a5 .rx-meds.rx-supply col:nth-child(4){width:25%}
+.rx-a5 .rx-meds.rx-order col:nth-child(1){width:14%}
+.rx-a5 .rx-meds.rx-order col:nth-child(2){width:86%}
+.rx-a5 .rx-meds.rx-payment-items col:nth-child(1){width:64%}
+.rx-a5 .rx-meds.rx-payment-items col:nth-child(2){width:14%}
+.rx-a5 .rx-meds.rx-payment-items col:nth-child(3){width:22%}
+.rx-a5 .rx-meds .rx-inter-field{font-size:11px;padding:4px 7px;gap:0}
+.rx-a5 .rx-meds .rx-inter-field b,.rx-a5 .rx-meds td > div > b{font-weight:700;color:#075486}
+.rx-a5.rx-payment .total{font-size:11px;padding:5px 8px}
+.rx-a5 .rx-patient,.rx-a5 .rx-meds{overflow-wrap:anywhere}
+
+/* Contacto institucional: tres iconos originales, alineados en una columna. */
+.rx-a5 .rx-contact > div { display:flex; align-items:center; gap:6px; }
+.rx-a5 .rx-contact > div > .rx-icon { display:inline-block !important; flex:0 0 14px; width:14px; height:14px; min-width:14px; margin:0; color:#0878b7; }
+
+/* Separación de palabras en los encabezados electrónicos de producción. */
+.rx-a5 .rx-electronic-production p { letter-spacing: 2.8px; word-spacing: 6px; font-weight: 400; }

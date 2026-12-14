@@ -1,0 +1,29 @@
+/* Ajustes exclusivos del listado; estilos base en paciente y listado_filtros. */
+:is(#tarifas-container,#farmacia-tarifario) .table-container { scrollbar-width: thin; scrollbar-color: #a8b8ca #eef2f7; overscroll-behavior-x: contain; }
+.dark-mode :is(#tarifas-container,#farmacia-tarifario) .table-container { scrollbar-color: #64748b #1e293b; }
+#tarifas-container .paciente-search-wrapper { max-width: 100%; }
+#tarifas-container .search-form { max-width: 100%; }
+#tarifas-container .search-input { max-width: 100%; }
+#tarifas-container .listado-filtros-doble { grid-template-columns: repeat(3,minmax(0,300px)); }
+/* El ancho intrínseco conserva los textos completos; el contenedor desplaza la tabla. */
+#tarifas-container .table-container {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+}
+#tarifas-container .pacientes-table {
+    width: max-content;
+    min-width: 100%;
+    table-layout: auto;
+}
+#tarifas-container .pacientes-table .table-header-cell,
+#tarifas-container .pacientes-table .table-cell:not(.empty-state-cell) {
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+    vertical-align: middle;
+}
+@media(max-width: 768px){#tarifas-container .listado-filtros-doble {grid-template-columns:minmax(0,1fr);}}
+
+#farmacia-tarifario .pacientes-table { width: max-content; min-width: 100%; }
+#farmacia-tarifario .table-header-cell, #farmacia-tarifario .table-cell:not(.empty-state-cell) { white-space: nowrap; }

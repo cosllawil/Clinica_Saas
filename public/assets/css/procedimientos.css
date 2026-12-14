@@ -1,0 +1,23 @@
+@import url("procesamiento_compartido.css");
+#btn-importar-procedimientos, #btn-importar-medicamentos, #medicamentos-container #btn-asignar-sunat {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: .5rem !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        background: var(--catalog-action-bg, #059669) !important;
+        color: #fff !important;
+        border: 0 !important;
+        border-radius: .5rem !important;
+        padding: .5rem 1rem !important;
+        font-size: 14.5px !important;
+        font-weight: 700 !important;
+        line-height: 1.5 !important;
+        cursor: pointer !important
+    }
+
+    #btn-importar-procedimientos:hover, #btn-importar-medicamentos:hover {
+        background: #047857 !important;
+        color: #fff !important
+    }

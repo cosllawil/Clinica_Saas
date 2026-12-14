@@ -1,0 +1,18 @@
+.historia-page .mt-5:has(textarea[name="descripcion"]){display:none!important}
+.procedimiento-fields-layout{grid-template-columns:1fr 2fr 1fr!important;align-items:end}
+.procedimiento-fields-layout>*:nth-child(2){grid-column:span 2}
+.procedimiento-fields-layout>*:nth-child(3){grid-column:1;grid-row:2;transform:none}
+.procedimiento-fields-layout>*:nth-child(4){grid-column:2;grid-row:2}
+.procedimiento-fields-layout:not(:has(select[name="codigo_sunat"]))>*:nth-child(4){width:270px}
+.procedimiento-fields-layout:has(select[name="codigo_sunat"])>div:has(input[name="nombre"]){width:100%;min-width:0}
+@media (max-width:768px){
+    .procedimiento-fields-layout:has(select[name="codigo_sunat"]){grid-template-columns:minmax(0,1fr)!important}
+    .procedimiento-fields-layout:has(select[name="codigo_sunat"])>div{grid-column:1;grid-row:auto;width:100%;min-width:0}
+}
+.procedure-status-cell{background:transparent!important;text-align:left!important}
+.procedure-status-badge{display:inline-flex!important;width:max-content!important;white-space:nowrap}
+.procedure-price-cell{min-width:125px!important;width:125px!important;white-space:nowrap!important}
+.procedure-price-cell .badge{display:inline-flex!important;white-space:nowrap!important;min-width:max-content}
+
+#procedimientos-container .pacientes-table :is(.procedure-clinic-cell,.procedure-description-cell){display:none}
+#procedimientos-container .pacientes-table .procedure-status-cell{min-width:0;width:auto}

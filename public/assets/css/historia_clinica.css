@@ -1,0 +1,227 @@
+.hc-module { --hc-border:#dce5ef; --hc-surface:#f6f9fd; --hc-text:#183451; --hc-muted:#64748b; --hc-accent:#2563eb; }
+.dark-mode .hc-module { --hc-border:#274365; --hc-surface:#162b49; --hc-text:#e8f0fc; --hc-muted:#a8bad2; --hc-accent:#93c5fd; }
+.hc-summary,.hc-notice { background:var(--hc-surface); border:1px solid var(--hc-border); border-radius:10px; padding:20px; color:var(--hc-text); }
+.hc-summary {display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.hc-summary h3 {font-size:1.15rem;font-weight:700;margin-bottom:6px;}
+.hc-summary p,.hc-muted {color:var(--hc-muted);font-size:.875rem;}
+.hc-summary > .badge {margin-inline-start:auto;}
+.hc-avatar {display:grid;place-items:center;width:58px;height:58px;border:1px solid var(--hc-border);border-radius:50%;color:var(--hc-accent);}
+.hc-avatar svg {width:28px;height:28px;}
+.hc-tabs {display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--hc-border);padding-bottom:8px;}
+.hc-tabs button {padding:10px 14px;border-radius:7px;color:var(--hc-muted);font-weight:600;font-size:.875rem;}
+.hc-tabs button[aria-selected=true] {background:var(--hc-surface);color:var(--hc-accent);box-shadow:inset 0 -2px var(--hc-accent);}
+.hc-tabs button:focus-visible,.hc-button:focus-visible {outline:2px solid var(--hc-accent);outline-offset:2px;}
+.hc-section[hidden] {display:none!important;}
+.hc-button {display:inline-flex;align-items:center;gap:7px;background:#2563eb;color:white!important;padding:8px 12px;border-radius:8px;font-size:.875rem;font-weight:700;white-space:nowrap;}
+.hc-button:hover {background:#1d4ed8;}
+.hc-button svg {width:16px;height:16px;}
+.hc-value {vertical-align:top;}
+.hc-empty {padding:55px 16px;text-align:center;color:var(--hc-muted);}
+.hc-empty svg {width:40px;height:40px;margin:0 auto 12px;opacity:.65;}
+.hc-notice {display:flex;align-items:flex-start;gap:12px;}
+.hc-notice h3 {font-weight:700;}
+.hc-notice svg {flex:none;color:var(--hc-accent);}
+@media(max-width:640px){.hc-summary {padding:14px;}.hc-tabs {flex-wrap:nowrap;overflow-x:auto;}.hc-tabs button {white-space:nowrap;}}
+#btn-ver-historia-clinica:disabled {opacity:.5;cursor:not-allowed;pointer-events:none;}
+#hc-list-body .paciente-item:focus-visible {outline:2px solid var(--hc-accent);outline-offset:-2px;}
+
+/* Shared typography and table components remain inherited from paciente.css. */
+.hc-summary {padding:14px 18px;gap:14px;border-radius:12px;background:#eef3f8;}
+.dark-mode .hc-summary {background:var(--hc-surface);}
+.hc-avatar {position:relative;overflow:hidden;width:64px;height:64px;flex:0 0 64px;}
+.hc-patient-photo {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.hc-patient-photo[hidden],.hc-section tr[hidden]{display:none!important;}
+.hc-identity {flex:1;min-width:0;}
+.hc-summary h3 {font-size:1rem;margin:0 0 5px;}
+.hc-demographics {display:flex;flex-wrap:wrap;gap:6px 0;color:var(--hc-muted);font-size:.875rem;}
+.hc-demographics span {padding:0 12px;border-inline-start:1px solid var(--hc-border);}
+.hc-demographics span:first-child {padding-inline-start:0;border:0;}
+.hc-tabs {padding:8px;gap:6px;border:1px solid var(--hc-border);border-radius:12px;background:var(--hc-surface);}
+.hc-tabs button {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:9px 12px;border:1px solid transparent;transition:background .15s,color .15s;}
+.hc-tabs button svg {width:16px;height:16px;flex:none;}
+.hc-tabs button:hover {background:rgb(37 99 235 / 8%);color:var(--hc-accent);}
+.hc-tabs button[aria-selected=true] {background:#e0edff;color:#1d4ed8;border-color:#bfd5f8;box-shadow:none;}
+.dark-mode .hc-tabs button[aria-selected=true] {background:#203e64;color:#bfdbfe;border-color:#34577e;}
+@media(max-width:640px){.hc-tabs{flex-wrap:nowrap;overflow-x:auto;}.hc-tabs button{flex:none;}.hc-summary>.badge{margin-inline-start:78px;}.hc-section .table-footer-pagination{flex-wrap:wrap;gap:8px;}}
+
+/* Estados clínicos: misma base visual de badges del catálogo. */
+.hc-module .hc-status-badge {display:inline-flex;align-items:center;white-space:nowrap;text-transform:none;}
+.hc-module .hc-status-blue {background:#e0f2fe;color:#075985;}
+.dark-mode .hc-module .hc-status-blue {background:#203e64;color:#bfdbfe;}
+.hc-module .hc-status-amber {background:#fef3c7;color:#92400e;}
+.dark-mode .hc-module .hc-status-amber {background:#503b19;color:#fde68a;}
+.hc-module .hc-status-green {background:#dcfce7;color:#166534;}
+.dark-mode .hc-module .hc-status-green {background:#164535;color:#bbf7d0;}
+.hc-module .hc-status-red {background:#fee2e2;color:#b91c1c;}
+.dark-mode .hc-module .hc-status-red {background:#542630;color:#fecaca;}
+.hc-module .hc-status-orange {background:#ffedd5;color:#9a3412;}
+.dark-mode .hc-module .hc-status-orange {background:#53331e;color:#fed7aa;}
+.hc-module .hc-status-purple {background:#ede9fe;color:#6d28d9;}
+.dark-mode .hc-module .hc-status-purple {background:#3c2c60;color:#ddd6fe;}
+.hc-module .hc-status-gray {background:#f1f5f9;color:#475569;}
+.dark-mode .hc-module .hc-status-gray {background:#334155;color:#e2e8f0;}
+
+
+/* Las tarjetas reutilizan dash-stats/stat-card del dashboard; sin paleta ni tamaños duplicados. */
+
+/* Delimitar cada KPI en modo oscuro sin alterar el diseño compartido. */
+body.clinic-dashboard.dark-mode .hc-module .dash-stats.hc-metrics > .stat-card {
+    border: 1px solid rgba(255, 255, 255, 0.72) !important;
+}
+
+/* Hover de registros clínicos; no afecta encabezados ni filas vacías. */
+.hc-module .hc-section .pacientes-table tbody tr[data-hc-record] > td {
+    transition: background-color 0.2s ease;
+}
+.hc-module .hc-section .pacientes-table tbody tr[data-hc-record]:hover > td {
+    background-color: #eff6ff;
+}
+body.clinic-dashboard.dark-mode .hc-module .hc-section .pacientes-table tbody tr[data-hc-record]:hover > td {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Botón provisional de reimpresión: visible sin depender de Tailwind. */
+.hc-module button.hc-reprint-placeholder:disabled { display: inline-flex; background: #059669; color: #fff; opacity: .5; cursor: not-allowed; }
+
+/* Tablas clínicas: ancho intrínseco y desplazamiento local, sin cortar datos. */
+.hc-module .hc-section,
+.hc-module .hc-section .paciente-panel {
+    min-width: 0;
+    max-width: 100%;
+}
+.hc-module .hc-section .table-container {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #94a3b8 var(--hc-surface);
+}
+.hc-module .hc-section .pacientes-table {
+    width: max-content;
+    min-width: 100%;
+    max-width: none;
+    table-layout: auto;
+}
+.hc-module .hc-section .pacientes-table .table-header-cell,
+.hc-module .hc-section .pacientes-table .hc-value {
+    white-space: nowrap !important;
+    overflow-wrap: normal;
+    word-break: normal;
+    max-width: none;
+}
+.hc-module .hc-section .pacientes-table .hc-value {
+    white-space: pre !important; /* Conserva únicamente saltos escritos en el registro. */
+}
+.hc-module .hc-section .table-container::-webkit-scrollbar { height: 8px; }
+.hc-module .hc-section .table-container::-webkit-scrollbar-track { background: var(--hc-surface); }
+.hc-module .hc-section .table-container::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border: 1px solid var(--hc-surface);
+    border-radius: 999px;
+}
+.hc-module .hc-section .table-container::-webkit-scrollbar-thumb:hover { background: #64748b; }
+.dark-mode .hc-module .hc-section .table-container { scrollbar-color: #64748b var(--hc-surface); }
+.dark-mode .hc-module .hc-section .table-container::-webkit-scrollbar-thumb { background: #64748b; }
+.dark-mode .hc-module .hc-section .table-container::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* Gestión de documentos e imágenes: estilos locales al expediente. */
+/* Same field geometry and modal palette as the dashboard forms and ticket. */
+.hc-file-dialog { width:min(650px,calc(100vw - 32px)); max-height:calc(100dvh - 32px); margin:auto; padding:0; border:1px solid #e2e8f0; border-radius:12px; background:#fff; color:#334155; box-shadow:0 25px 50px -12px #0004; overflow:hidden; }
+.hc-file-dialog::backdrop { background:rgba(15,23,42,.60); backdrop-filter:blur(3px); }
+.hc-file-dialog form { display:flex; flex-direction:column; max-height:calc(100dvh - 32px); }
+.hc-file-dialog-header,.hc-file-dialog-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 24px; border-bottom:1px solid #e2e8f0; flex-shrink:0; }
+.hc-file-dialog-header h2 { display:flex; align-items:center; gap:10px; font-size:18px; font-weight:700; color:#1e293b; }
+.hc-file-dialog-header button { display:grid; place-items:center; width:32px; height:32px; border-radius:50%; border:1px solid #e2e8f0; color:#64748b; }
+.hc-file-dialog-header button:hover { background:#f8fafc; }
+.hc-file-dialog-header button svg { width:16px;height:16px; }
+.hc-file-dialog-body { display:flex; flex-direction:column; gap:24px; padding:24px; overflow-y:auto; min-height:0; max-height:70vh; background:#f8fafc; }
+.hc-file-dialog-body label { display:block; font-size:13.5px; font-weight:600; color:#334155; }
+.hc-file-dialog-body label > :is(input,textarea) { display:block; margin-top:6px; }
+.hc-file-dialog-body :is(input:not([type=hidden]):not([type=file]),textarea),.hc-select-shell { width:100%; border:1.5px solid #d7e0eb; border-radius:8px; color:#243b5e; background:#fff; font-size:14px; font-weight:400; }
+.hc-file-dialog-body :is(input:not([type=hidden]):not([type=file]),textarea) { padding:10px 12px; outline:none; }
+.hc-file-dialog-body input:not([type=hidden]):not([type=file]) { min-height:45px; }
+.hc-file-dialog-body :is(input,textarea):focus,.hc-select-shell:focus-within { border-color:#3b82f6; box-shadow:0 0 0 2px #3b82f633; }
+.hc-select-shell { display:flex; align-items:center; gap:8px; min-height:45px; padding:0 12px; margin-top:6px; position:relative; }
+.hc-select-shell > svg { flex:none; color:#647892; }
+.hc-select-shell select { width:100%; min-width:0; flex:1; height:42px; border:0; outline:0; background:transparent; color:inherit; font:inherit; appearance:none; }
+.hc-select-shell .select2-container { flex:1; min-width:0; }
+.hc-select-shell .select2-selection--single { background:transparent!important; border:0!important; height:42px!important; }
+.hc-select-shell .select2-selection__rendered { line-height:42px!important; padding:0!important; color:inherit!important; }
+.hc-select-shell .select2-selection__arrow { display:none!important; }
+.hc-select-arrow { pointer-events:none; }
+.hc-file-dialog .select2-dropdown { z-index:10000; }
+.hc-file-dialog .select2-search__field { max-width:100%; }
+.hc-file-dialog-body small { font-size:12px; font-weight:400; color:#64748b; }
+.hc-file-dialog-footer { justify-content:flex-end; border-bottom:0; border-top:1px solid #e2e8f0; }
+.hc-file-action:disabled { opacity:.5; cursor:not-allowed; background:#64748b; }
+/* Acciones de imágenes: conservar el color propio incluso cuando están deshabilitadas. */
+.hc-file-actions .hc-file-action-orden { background:#2563eb; }
+.hc-file-actions .hc-file-action-informe { background:#059669; }
+.hc-file-actions .hc-file-action-catalogo { background:#7c3aed; }
+.hc-file-actions .hc-file-action-orden:not(:disabled):hover { background:#1d4ed8; }
+.hc-file-actions .hc-file-action-informe:not(:disabled):hover { background:#047857; }
+.hc-file-actions .hc-file-action-catalogo:not(:disabled):hover { background:#6d28d9; }
+ .hc-upload-zone { position:relative; display:flex; align-items:center; gap:8px; padding:0 12px; min-height:45px; margin-top:6px; border:1.5px solid #d7e0eb; border-radius:8px; background:#fff; }
+.hc-upload-zone:focus-within,.hc-upload-zone:hover { border-color:#3b82f6; }
+.hc-upload-icon { width:18px;height:18px;color:#647892;flex:none; }
+.hc-upload-name { font-size:14px;font-weight:400;overflow-wrap:anywhere;min-width:0;flex:1;color:#243b5e; }
+.hc-upload-zone label.hc-upload-choose { display:inline-flex; align-items:center; gap:7px; border:1px solid #d7e0eb; border-radius:8px; padding:5px 8px; background:#fff; color:#2563eb; cursor:pointer; flex:none; font-size:12px; }
+.hc-file-dialog .hc-upload-input { position:absolute; width:1px;height:1px; opacity:0; bottom:12px; left:50%; padding:0; border:0; }
+@media(max-width:480px){.hc-file-dialog-header,.hc-file-dialog-footer,.hc-file-dialog-body{padding:14px 16px;}}
+.hc-file-links { display:flex; gap:8px; white-space:nowrap; }
+:is(.dark,.dark-mode,[data-theme="dark"]) .hc-file-dialog { background:#1e293b; color:#e2e8f0; border-color:#475569; }
+ :is(.dark,.dark-mode,[data-theme="dark"]) .hc-file-dialog :is(input:not([type=file]),textarea,.hc-select-shell,.hc-upload-zone,.hc-upload-choose) { border-color:#475569; background:#0f172a; color:#e2e8f0; }
+:is(.dark,.dark-mode,[data-theme="dark"]) .hc-file-dialog :is(label,h2,.hc-upload-name) { color:#e2e8f0; }
+:is(.dark,.dark-mode,[data-theme="dark"]) .hc-file-dialog :is(.hc-file-dialog-header,.hc-file-dialog-footer,.hc-file-dialog-header button) { border-color:#475569; }
+:is(.dark,.dark-mode,[data-theme="dark"]) .hc-file-dialog .hc-upload-zone label.hc-upload-choose { background:#1e293b;color:#93c5fd; }
+:is(.dark,.dark-mode,[data-theme="dark"]) .hc-file-dialog option { background:#1e293b; }
+
+/* Geometría del modal Agregar Seguro del Paciente. */
+.hc-file-patient { padding:12px; gap:12px; flex-shrink:0; }
+.hc-file-avatar { width:64px; height:64px; flex:0 0 64px; }
+.hc-file-avatar img { width:100%; height:100%; object-fit:cover; }
+.hc-file-demographics { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:4px; }
+.hc-file-demographics span+span { border-left:1px solid #cbd5e1; padding-left:10px; }
+.hc-file-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; padding:16px; }
+.hc-file-fields > label:has(textarea), .hc-file-fields > .hc-upload-field, .hc-file-fields > p { grid-column:1/-1; }
+.hc-file-fields > .hc-select-field:has(select[name=detalle_id]) { grid-column:1/-1; }
+.hc-upload-help { display:block; margin-top:6px; }
+.hc-file-dialog-header { border-color:#f1f5f9; }
+.hc-file-dialog-footer { border-color:#f1f5f9; }
+:is(.dark,.dark-mode,[data-theme="dark"]) .hc-file-dialog-body { background:#0f172a; }
+@media(max-width:600px) { .hc-file-fields { grid-template-columns:minmax(0,1fr); } .hc-file-dialog-body { padding:16px; gap:16px; } .hc-upload-zone { flex-wrap:wrap; padding:8px 12px; } .hc-file-demographics span+span { border:0; padding:0; } }
+
+/* Adjuntar documento: altura natural, con scroll solo en pantallas pequeñas. */
+#hc-dialog-documento, #hc-dialog-documento form { max-height:calc(100dvh - 16px); }
+#hc-dialog-documento .hc-file-dialog-body { max-height:none; flex:1 1 auto; gap:18px; padding-block:18px; }
+#hc-dialog-documento .hc-file-fields { row-gap:12px; }
+#hc-dialog-documento .hc-file-fields > .hc-select-field { grid-column:1/-1; }
+
+/* Acciones compactas de archivo y visor de la historia clínica. */
+.hc-file-btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:6px 10px; min-height:30px; border:0; border-radius:6px; font:inherit; font-size:12px; font-weight:600; line-height:1.3; color:#fff; text-decoration:none; cursor:pointer; transition:background .15s; }
+.hc-file-btn svg { width:14px; height:14px; flex-shrink:0; }
+.hc-file-btn-view { background:#2563eb; }
+.hc-file-btn-view:hover { background:#1d4ed8; color:#fff; }
+.hc-file-btn-download { background:#16a34a; }
+.hc-file-btn-download:hover { background:#15803d; color:#fff; }
+.hc-file-btn:focus-visible { outline:2px solid #60a5fa; outline-offset:2px; }
+.hc-preview-content { min-height:0; }
+.hc-preview-content iframe { display:block; width:100%; height:100%; border:0; background:#fff; }
+.hc-preview-content img { display:block; max-width:100%; height:auto; margin:0 auto; background:#fff; }
+.hc-preview-error { margin:24px; padding:18px; background:#fff; color:#334155; border-radius:8px; text-align:center; }
+
+/* Acciones externas de Documentos, colores conservados aun deshabilitados. */
+.hc-file-actions .hc-file-action-documento {background:#2563eb;}
+.hc-file-actions .hc-file-action-ver {background:#7c3aed;}
+.hc-file-actions .hc-file-action-descargar {background:#059669;}
+.hc-file-actions .hc-file-action-eliminar {background:#dc2626;}
+.hc-file-actions .hc-file-action-ver:not(:disabled):hover {background:#6d28d9;}
+.hc-file-actions .hc-file-action-descargar:not(:disabled):hover {background:#047857;}
+.hc-file-actions .hc-file-action-eliminar:not(:disabled):hover {background:#b91c1c;}
+/* Confirmación de documentos: misma estructura y utilidades que Cerrar sesión. */
+.hc-document-confirm { width:min(460px,calc(100vw - 32px)); max-height:calc(100dvh - 32px); margin:auto; padding:0; border:0; border-radius:16px; background:transparent; overflow:auto; }
+.hc-document-confirm::backdrop { background:rgba(31,41,55,.50); backdrop-filter:blur(4px); }
+.hc-document-confirm-name { overflow-wrap:anywhere; margin-top:16px; }
+.hc-document-confirm button:disabled { opacity:.5; cursor:not-allowed; }

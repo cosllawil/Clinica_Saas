@@ -1,0 +1,158 @@
+/* Shared corrections, independent of the Select2 theme. */
+#permisos-container .select2-container .select2-selection__arrow {
+  display: block !important;
+  height: 100% !important;
+  position: absolute !important;
+  top: 0 !important;
+  right: 6px !important;
+  width: 20px !important;
+}
+
+#permisos-container .select2-container .select2-selection__arrow b {
+  border-color: #64748b transparent transparent transparent !important;
+  border-style: solid !important;
+  border-width: 5px 4px 0 4px !important;
+  height: 0 !important;
+  left: 50% !important;
+  margin-left: -4px !important;
+  margin-top: -2px !important;
+  position: absolute !important;
+  top: 50% !important;
+  width: 0 !important;
+}
+
+body select.select2-hidden-accessible {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+body .select2-container .select2-dropdown,
+body .select2-container .select2-search--dropdown,
+body .select2-container .select2-search--dropdown .select2-search__field {
+  box-sizing: border-box;
+}
+body .select2-container .select2-search--dropdown,
+body .select2-container .select2-search--dropdown .select2-search__field { width: 100%; }
+body .s2-global-field .s2-global-inner.s2-global-inner,
+body.dark-mode .setup-wizard-layout .s2-global-field .s2-global-inner.s2-global-inner {
+  min-width: 0;
+  background: transparent !important;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+body .s2-global-field .s2-global-inner > .select2-container,
+body .s2-global-field .s2-global-inner .select2-selection.select2-selection {
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+body .s2-global-field:focus-within {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 2px rgb(59 130 246 / 20%) !important;
+}
+/* Standalone controls retain their own border and keyboard focus indicator. */
+body .select2-container--focus .select2-selection:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 1px;
+}
+
+/* Global Select2 results scrollbar: light/dark, all themes and dynamic fields. */
+body .select2-container {
+  --s2-scroll-thumb: #94a3b8;
+  --s2-scroll-hover: #64748b;
+  --s2-scroll-track: transparent;
+}
+html.dark-mode body .select2-container,
+body.dark-mode .select2-container {
+  --s2-scroll-thumb: #52647d;
+  --s2-scroll-hover: #8195b0;
+}
+/* Only the root results list scrolls; optgroup lists remain natural height. */
+body .select2-container .select2-results > .select2-results__options {
+  max-height: 250px !important;
+  max-height: min(250px, 45dvh) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--s2-scroll-thumb) var(--s2-scroll-track);
+}
+/* Long result labels wrap inside the dropdown instead of widening it. */
+body .select2-container .select2-results__option,
+body .select2-container .select2-results__group {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+/* Custom rounded thumb for engines supporting WebKit scrollbar styling. */
+@supports selector(::-webkit-scrollbar) {
+  body .select2-container .select2-results > .select2-results__options {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+  body .select2-container .select2-results > .select2-results__options::-webkit-scrollbar {
+    width: 8px;
+  }
+  body .select2-container .select2-results > .select2-results__options::-webkit-scrollbar-track {
+    background: var(--s2-scroll-track);
+  }
+  body .select2-container .select2-results > .select2-results__options::-webkit-scrollbar-thumb {
+    background: var(--s2-scroll-thumb);
+    background-clip: padding-box;
+    border: 2px solid transparent;
+    border-radius: 999px;
+  }
+  body .select2-container .select2-results > .select2-results__options::-webkit-scrollbar-thumb:hover,
+  body .select2-container .select2-results > .select2-results__options::-webkit-scrollbar-thumb:active {
+    background-color: var(--s2-scroll-hover);
+  }
+}
+@media (forced-colors: active) {
+  body .select2-container .select2-results > .select2-results__options {
+    scrollbar-color: auto;
+    scrollbar-width: auto;
+  }
+}
+
+/* Icon fields with nested forms use the same focus treatment. */
+body .s2-global-field .select2-container .select2-selection.select2-selection {
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* The clear-all action lives inside the dropdown, not in the field. */
+body .select2-container .select2-selection__clear {
+  display: none !important;
+}
+body .select2-container .s2-global-clear-option {
+  display: block;
+  width: calc(100% - 12px);
+  margin: 6px;
+  padding: 8px 10px;
+  border: 1px solid #94a3b8;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+body .select2-container .s2-global-clear-option:hover,
+body .select2-container .s2-global-clear-option:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: -2px;
+}

@@ -1,0 +1,6 @@
+/* Campos propios del catálogo; los botones y alertas reutilizan los estilos compartidos. */
+#medicamentos-container .pacientes-table { min-width: 980px; }
+#medicamentos-container .procedure-status-badge, #medicamentos-container .procedure-price-cell .badge { display: inline-flex; white-space: nowrap; }
+#medicamentos-container .procedure-price-cell { white-space: nowrap; }
+body.dark-mode #medicamentos-import-loading .procedimientos-import-loading__box { background: #122442; color: #e2e8f0; }
+body.dark-mode #medicamentos-import-loading small { color: #a8bad2; }

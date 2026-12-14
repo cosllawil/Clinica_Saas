@@ -1,0 +1,20 @@
+/* Distribución compartida de filtros, basada en Admisión. */
+.listado-filtros{display:grid;grid-template-columns:minmax(0,340px);gap:16px;align-items:end}
+.listado-filtros-doble{grid-template-columns:minmax(0,230px) minmax(0,340px)}
+.listado-filtros label{pointer-events:none}
+.listado-filtros .listado-select-inner{min-width:0}
+.listado-filtros .listado-calendar{width:24px;height:24px}
+.listado-filtros .select2-container{width:100%!important;min-width:0}
+.listado-filtros .select2-selection__arrow{display:none!important}
+.dark-mode .listado-filtros input[type=date]::-webkit-calendar-picker-indicator{filter:invert(1)}
+@media(max-width:600px){.listado-filtros,.listado-filtros-doble{grid-template-columns:minmax(0,1fr)}}
+
+/* Filtros de farmacia: dimensiones proporcionales, sin estirar fechas. */
+.farmacia-filter-card .listado-filtros{grid-template-columns:repeat(auto-fit,minmax(0,230px));justify-content:start;align-items:end;}
+.farmacia-filter-card .listado-filtros-doble{grid-template-columns:minmax(0,230px) minmax(0,340px)}
+#recetas-container .farmacia-filter-card .fd-filters{grid-template-columns:repeat(4,minmax(0,240px))}
+#fi-root .farmacia-filter-card .op-filters{grid-template-columns:repeat(auto-fit,minmax(0,230px))}
+#fi-root:is([data-mode="historial"],[data-mode="devoluciones"]) .farmacia-filter-card .op-filters{grid-template-columns:repeat(2,minmax(0,200px))}
+.farmacia-filter-card .listado-filtros > *{min-width:0}
+@media(max-width:900px){#recetas-container .farmacia-filter-card .fd-filters{grid-template-columns:repeat(2,minmax(0,240px))}}
+@media(max-width:600px){.farmacia-filter-card .listado-filtros,#recetas-container .farmacia-filter-card .fd-filters,#fi-root .farmacia-filter-card .op-filters,#fi-root:is([data-mode="historial"],[data-mode="devoluciones"]) .farmacia-filter-card .op-filters{grid-template-columns:minmax(0,1fr)}}

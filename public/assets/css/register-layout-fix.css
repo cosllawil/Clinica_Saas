@@ -1,13 +1,16 @@
 @media (min-width: 601px) {
-    .wizard-card .auth-form.step-1>.wizard-grid:has(input[name="email"]) {
-        display: block !important;
-    }
+  .wizard-card .auth-form.step-1 > .wizard-grid:has(input[name="email"]) {
+    display: block !important;
+  }
 
-    .wizard-card .auth-form.step-1>.wizard-grid:has(input[name="email"])>label,
-    .wizard-card .auth-form.step-1>label:has(input[name="email"]),
-    .wizard-card .auth-form.step-1>label:has(input[name="telefono"]) {
-        display: block !important;
-        width: 100% !important;
-        margin-bottom: 21px !important;
-    }
+  .wizard-card
+    .auth-form.step-1
+    > .wizard-grid:has(input[name="email"])
+    > label,
+  .wizard-card .auth-form.step-1 > label:has(input[name="email"]),
+  .wizard-card .auth-form.step-1 > label:has(input[name="telefono"]) {
+    display: block !important;
+    width: 100% !important;
+    margin-bottom: 21px !important;
+  }
 }

@@ -1,0 +1,5 @@
+/* Distribución tributaria del formulario de servicios. */
+#form-servicio .servicio-afectacion-field { min-width: 0; }
+@media (min-width: 769px) {
+  #form-servicio .servicio-afectacion-field { grid-column: span 2; }
+}

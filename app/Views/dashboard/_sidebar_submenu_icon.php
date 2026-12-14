@@ -1,0 +1,27 @@
+<?php
+// Presentation only: route keys do not change permissions or navigation.
+$submenuIcons = [
+    'pacientes' => 'user-round', 'citas' => 'calendar-check',
+    'historia-clinica' => 'folder-open', 'signos-vitales' => 'activity',
+    'diagnosticos' => 'clipboard-list', 'procedimientos' => 'clipboard-list', 'insumos' => 'package',
+    'medicamentos' => 'pill', 'recetas-medicas' => 'file-text', 'interconsultas' => 'arrow-left-right',
+    'consulta-externa' => 'stethoscope', 'sedes' => 'building-2', 'medicos' => 'stethoscope',
+    'especialidades' => 'heart-pulse', 'programacion-medica' => 'calendar-days', 'turnos' => 'clock',
+    'consultorios' => 'door-open', 'areas' => 'layout-grid', 'servicios' => 'clipboard-list',
+    'tipos-prestacion' => 'list', 'tarifas' => 'tags', 'empleados' => 'users', 'cargos' => 'briefcase',
+    'roles' => 'shield', 'permisos' => 'key-round', 'turnospersonal' => 'calendar-days',
+    'usuarios' => 'users', 'farmacia/ventas' => 'shopping-cart', 'farmacia/caja' => 'wallet',
+    'caja' => 'wallet', 'caja/pagos' => 'credit-card', 'caja/comprobantes' => 'receipt',
+    'caja/notas-credito' => 'file-minus', 'caja/notas-debito' => 'file-plus',
+    'configuracion/facturacion' => 'receipt', 'configuracion/series-correlativos' => 'list-ordered',
+    'configuracion/correo' => 'mail', 'configuracion/base-datos' => 'database',
+    'caja/apertura-cierre' => 'lock', 'farmacia/recetas' => 'clipboard-list',
+    'farmacia/dispensacion' => 'pill', 'farmacia/tarifario' => 'tags', 'farmacia/almacenes' => 'warehouse',
+    'farmacia/lotes' => 'boxes', 'farmacia/vencimientos' => 'calendar-clock', 'farmacia/productos' => 'package',
+    'farmacia/kardex' => 'clipboard-list', 'farmacia/transferencias' => 'arrow-left-right',
+    'farmacia/ajustes' => 'sliders-horizontal', 'farmacia/fisico' => 'clipboard-check',
+    'farmacia/bajas' => 'package-minus', 'farmacia/devoluciones' => 'undo-2',
+    'farmacia/historial' => 'history', 'farmacia/reportes' => 'chart-bar',
+    'administracion/cajas-principales' => 'wallet', 'administracion/cajas-farmacia' => 'wallet',
+    'configuracion' => 'settings', 'mis-planes' => 'credit-card', 'historial-pagos' => 'history',
+];

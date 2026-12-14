@@ -1,0 +1,24 @@
+/* Estilos exclusivos del documento PDF; la interfaz usa los componentes de Farmacia. */
+@page { margin: 13mm 11mm 16mm; }
+body { font-family: DejaVu Sans, sans-serif; font-size: 8px; color: #243b53; }
+header { background: #17365d; color: #fff; padding: 11px 14px; }
+header strong { font-size: 11px; }
+h1 { font-size: 16px; margin: 5px 0 0; }
+.info { border: 1px solid #d3dce6; margin: 10px 0; padding: 8px 10px; }
+p { margin: 3px 0; }
+.report-meta { table-layout: fixed; }
+.report-meta td { width: 50%; border: 0; padding: 0 10px 0 0; vertical-align: top; }
+.report-meta td + td { padding: 0 0 0 10px; }
+.report-meta p { margin: 0 0 5px; }
+.report-search { margin: 3px 0 5px; }
+.info .note { color: #475569; font-size: 7.5px; border-top: 1px solid #d3dce6; margin: 5px 0 0; padding-top: 6px; }
+h2 { font-size: 10px; background: #eaf1f8; padding: 6px; margin: 10px 0 5px; }
+table { width: 100%; border-collapse: collapse; table-layout: auto; }
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+th, td { border: 1px solid #d3dce6; padding: 5px 4px; vertical-align: top; overflow-wrap: break-word; word-wrap: break-word; }
+th { color: #fff; background: #24476c; font-size: 7.5px; font-weight: normal; text-align: left; }
+tr.alt td { background: #f0f4f8; }
+.summary td { width: 25%; background: #f0f4f8; font-size: 8px; }
+.summary strong { display: block; font-size: 11px; margin-top: 3px; }
+footer { position: fixed; left: 0; right: 0; bottom: -10mm; border-top: 1px solid #d3dce6; padding-top: 4px; color: #64748b; font-size: 7px; }

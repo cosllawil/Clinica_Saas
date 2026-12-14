@@ -1,0 +1,64 @@
+/* Only layout corrections; shared Select2 theme supplies borders and colors. */
+#tipos-prestacion-page .historia-grid > div { min-width: 0; }
+#tipos-prestacion-page .select2-container:not(.select2-container--open) { max-width: 100%; }
+/* Keep the shared theme's chips, colors and focus; lay out the two
+   Select2 4.1 siblings (selected items and inline search) on one line. */
+#tipos-prestacion-page .tipo-items-field .select2-selection--multiple {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 43px;
+  max-height: 43px;
+  min-width: 0;
+  overflow: hidden;
+}
+#tipos-prestacion-page .tipo-items-field .select2-selection__rendered {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto !important;
+  scrollbar-width: none;
+}
+#tipos-prestacion-page .tipo-items-field .select2-selection__rendered:empty {
+  display: none !important;
+}
+#tipos-prestacion-page .tipo-items-field .select2-selection__rendered::-webkit-scrollbar {
+  display: none;
+}
+#tipos-prestacion-page .tipo-items-field .select2-selection__choice {
+  max-width: min(100%, 360px);
+  min-width: 0;
+  overflow: hidden;
+  margin-block: 0 !important;
+}
+#tipos-prestacion-page .tipo-items-field .select2-selection__choice__remove {
+  flex-shrink: 0;
+}
+#tipos-prestacion-page .tipo-items-field .select2-selection__choice__display {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#tipos-prestacion-page .tipo-items-field .select2-search--inline {
+  flex: 1 0 64px !important;
+  min-width: 0;
+  max-width: 100%;
+}
+#tipos-prestacion-page .tipo-items-field .select2-search--inline .select2-search__field {
+  width: 100% !important;
+  height: 22px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  line-height: 22px !important;
+  vertical-align: middle;
+  resize: none;
+}
+
+#tipos-prestacion-page .tipo-fields-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+#tipos-prestacion-page .tipo-fields-grid > div { min-width:0; }
+#tipos-prestacion-page .tipo-fields-grid > div:nth-child(2) { grid-column:span 3; }
+#tipos-prestacion-page .tipo-fields-grid > div:nth-child(n+3) { grid-column:span 2; }
+#tipos-prestacion-page tr[hidden] { display:none !important; }
+@media(max-width:540px) { #tipos-prestacion-page .tipo-fields-grid { grid-template-columns:minmax(0,1fr); } #tipos-prestacion-page .tipo-fields-grid > div:nth-child(n) { grid-column:span 1; } }

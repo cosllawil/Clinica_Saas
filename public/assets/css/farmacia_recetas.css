@@ -1,0 +1,15 @@
+#recetas-container .fr-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 16px;border:0;border-radius:8px;color:#fff;font-size:14.5px;font-weight:700;line-height:1.5;cursor:pointer}
+#recetas-container .fr-action svg{width:18px;height:18px;flex:none}
+#recetas-container .fr-green{background:#047857}#recetas-container .fr-green:not(:disabled):hover{background:#065f46}
+#recetas-container .receta-action:disabled{opacity:.5;cursor:not-allowed}
+#recetas-container .fr-filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#recetas-container .fr-filter{font:inherit;color:#334155;background:#fff;border:1px solid #d7e0eb;border-radius:8px;padding:9px 12px;min-height:40px;max-width:100%}
+#recetas-container .paciente-search-wrapper{width:auto;max-width:100%}
+#recetas-container .fr-status{display:inline-block;padding:4px 8px;border-radius:5px;font-size:12px;font-weight:600;white-space:nowrap}
+#recetas-container .fr-pendiente{background:#fef3c7;color:#92400e}#recetas-container .fr-parcial{background:#dbeafe;color:#1e40af}#recetas-container .fr-atendida{background:#dcfce7;color:#166534}
+:is(.dark,.dark-mode) #recetas-container .fr-filter{background:#122442;color:#e2e8f0;border-color:#334155;color-scheme:dark}
+:is(.dark,.dark-mode) #recetas-container .fr-pendiente{background:#78350f;color:#fde68a}:is(.dark,.dark-mode) #recetas-container .fr-parcial{background:#1e3a8a;color:#bfdbfe}:is(.dark,.dark-mode) #recetas-container .fr-atendida{background:#14532d;color:#bbf7d0}
+
+#recetas-container .fr-state-wrap{width:220px;max-width:100%;min-width:0}
+#recetas-container .fr-state-wrap .select2-selection--single{min-height:40px;border:1px solid #d7e0eb;border-radius:8px;background:#fff}
+:is(.dark,.dark-mode) #recetas-container .fr-state-wrap .select2-selection--single{border-color:#334155;background:#122442}

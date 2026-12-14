@@ -1,0 +1,9 @@
+.sala-espera-actions{display:flex;align-items:center;gap:12px;margin:0 0 24px}
+.sala-espera-filters{display:grid;grid-template-columns:1.5fr 1.5fr 1fr;gap:14px;margin:0 0 6px}
+@media(max-width:900px){.sala-espera-filters{grid-template-columns:1fr}}
+.sala-espera-actions button{min-height:42px}
+.sala-espera-actions button:disabled{opacity:.55;cursor:not-allowed}
+.sala-espera-table thead th:last-child,.sala-espera-table tbody tr.paciente-item td:last-child{display:none}
+.sala-espera-table tr.sala-row.selected td{background:#eff6ff}
+.sala-espera-table tbody td:nth-child(3) .patient-doc{display:none}
+.sala-espera-table .empty-state-cell{padding:44px 20px;text-align:center}

@@ -6,21 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/png" href="/Clinica_Saas/public/assets/img/favicon.png">
     <title>CliniSaaS | Sistema Clínico</title>
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/login.css?v=48">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/icons.css?v=3">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/login-icon-match.css?v=1">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/security-card.css?v=8">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/font-sizes.css">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/goodhope-style.css">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/reference-compact.css">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/particles.css">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/brand-link.css">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/auth-form.css?v=4">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/login-focus.css?v=2">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/register-prompt.css">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/page-loader.css">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/validation-modal.css?v=1">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/app.css?v=2.0">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/auth-bundle.css?v=<?= assetVersion('public/assets/css/auth-bundle.css') ?>">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/icons.css?v=<?= assetVersion('public/assets/css/icons.css') ?>">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/security-card.css?v=<?= assetVersion('public/assets/css/security-card.css') ?>">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/font-sizes.css?v=<?= assetVersion('public/assets/css/font-sizes.css') ?>">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/particles.css?v=<?= assetVersion('public/assets/css/particles.css') ?>">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/brand-link.css?v=<?= assetVersion('public/assets/css/brand-link.css') ?>">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/register-prompt.css?v=<?= assetVersion('public/assets/css/register-prompt.css') ?>">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/page-loader.css?v=<?= assetVersion('public/assets/css/page-loader.css') ?>">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/validation-modal.css?v=<?= assetVersion('public/assets/css/validation-modal.css') ?>">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/app.css?v=<?= assetVersion('public/assets/css/app.css') ?>">
+
 </head>
 
 <body>
@@ -43,6 +39,7 @@
                 <p class="login-subtitle">Ingrese sus credenciales para acceder al Portal.</p>
             </div>
             <form class="auth-form" action="/Clinica_Saas/login" method="post" autocomplete="off" novalidate>
+                <input type="hidden" name="_csrf" value="<?= htmlspecialchars(Csrf::token(), ENT_QUOTES, 'UTF-8') ?>">
                 <?php if (!empty($error)): ?>
                     <script>
                         document.addEventListener('DOMContentLoaded', () => {
@@ -102,26 +99,8 @@
             <small>Copyright © <?= date('Y') ?> | Desarrollado por <a href="https://wcoscol.com/" target="_blank" rel="noopener noreferrer">wcoscol</a></small>
         </footer>
     </main>
-    <div id="validation-modal" class="validation-modal" role="dialog" aria-modal="true" aria-labelledby="validation-modal-title" aria-describedby="validation-modal-message">
-        <div class="validation-modal__dialog">
-            <div class="validation-modal__body">
-                <div class="validation-modal__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" focusable="false">
-                        <path d="M10.3 3.7 2.2 18a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3L13.7 3.7a2 2 0 0 0-3.4 0Z" />
-                        <path class="validation-modal__icon-mark" d="M12 9v4.5M12 17h.01" />
-                    </svg>
-                </div>
-                <div class="validation-modal__content">
-                    <h2 id="validation-modal-title">Validación</h2>
-                    <p id="validation-modal-message"></p>
-                </div>
-            </div>
-            <div class="validation-modal__footer">
-                <button type="button" id="validation-modal-close">✓&nbsp; Entendido</button>
-            </div>
-        </div>
-    </div>
-
+    <?php require __DIR__ . '/../components/validation_modal.php'; ?>
+    <script defer src="/Clinica_Saas/public/assets/js/access-response.js?v=<?= assetVersion('public/assets/js/access-response.js') ?>"></script>
     <div id="login-loader" class="login-loader" style="display: none;">
         <div class="loader-card">
             <div class="loader-icon-container">
@@ -129,7 +108,6 @@
                     <circle class="spinner-outer-ring" cx="50" cy="50" r="49" fill="none"></circle>
                     <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255, 255, 255, 0.15)" stroke-width="4"></circle>
                     <circle cx="50" cy="50" r="46" fill="none" stroke="#3b82f6" stroke-width="4" stroke-dasharray="0 289" stroke-linecap="round" class="spinner-path"></circle>
-
                 </svg>
                 <div class="shield-icon">
                     <svg xmlns="http://www.w3.org/2000/svg" style="width: 32px; height: 32px; margin-top: 3px; fill: none !important; stroke: currentColor;" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -140,7 +118,6 @@
             </div>
             <h2 id="loader-title">Acceso al sistema</h2>
             <p id="loader-text">Por favor, espera un momento...</p>
-
             <div class="progress-wrapper">
                 <div class="progress-track">
                     <div class="progress-fill" id="progress-bar">
@@ -149,7 +126,6 @@
                 </div>
                 <div class="progress-percentage" id="progress-text">0%</div>
             </div>
-
             <div class="status-section" id="status-section">
                 <div class="status-content">
                     <div class="status-icon-success">
@@ -168,10 +144,9 @@
             </div>
         </div>
     </div>
-
-    <script src="/Clinica_Saas/public/assets/js/login.js?v=13"></script>
-    <script src="/Clinica_Saas/public/assets/js/particles.js"></script>
-    <script src="/Clinica_Saas/public/assets/js/page-loader.js"></script>
+    <script src="/Clinica_Saas/public/assets/js/login.js?v=<?= assetVersion('public/assets/js/login.js') ?>"></script>
+    <script src="/Clinica_Saas/public/assets/js/particles.js?v=<?= assetVersion('public/assets/js/particles.js') ?>"></script>
+    <script src="/Clinica_Saas/public/assets/js/page-loader.js?v=<?= assetVersion('public/assets/js/page-loader.js') ?>"></script>
 </body>
 
 </html>

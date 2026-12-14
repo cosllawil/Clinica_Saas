@@ -45,10 +45,7 @@ final class MailService
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
       }
 
-
       $mail->Timeout = 5;
-
-
       $mail->SMTPOptions = array(
         'ssl' => array(
           'verify_peer' => false,
@@ -56,7 +53,6 @@ final class MailService
           'allow_self_signed' => true
         )
       );
-
 
       $fromEmail = getenv('SMTP_FROM_EMAIL') ?: 'no-reply@clinisaas.com';
       $fromName = getenv('SMTP_FROM_NAME') ?: 'CliniSaaS';
@@ -173,7 +169,6 @@ final class MailService
   }
   public function sendPasswordResetLink(string $email, string $name, string $resetUrl): bool
   {
-    error_log("=== RESET PASSWORD LINK PARA $email: $resetUrl ===");
     $pass = getenv('SMTP_PASS') ?: '';
     if (empty($pass) || $pass === 'tu_contraseña_de_aplicacion') {
       error_log("Credenciales SMTP no configuradas. Saltando envio de email.");

@@ -1,0 +1,169 @@
+/* Formularios de facturación: ancho moderado y altura adaptable al contenido. */
+/* Desplazamiento vertical automático, solo cuando el contenido desborda. */
+#fe-action-modal .fe-form-body {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+#fe-action-modal .fe-form-body::-webkit-scrollbar { width: 7px; }
+#fe-action-modal .fe-form-body::-webkit-scrollbar-track { background: transparent; }
+#fe-action-modal .fe-form-body::-webkit-scrollbar-thumb {
+  background-color: #94a3b8;
+  border-radius: 8px;
+}
+#fe-action-modal .fe-form-body::-webkit-scrollbar-thumb:hover { background-color: #64748b; }
+body.dark-mode #fe-action-modal .fe-form-body,
+.dark #fe-action-modal .fe-form-body { scrollbar-color: #64748b transparent; }
+body.dark-mode #fe-action-modal .fe-form-body::-webkit-scrollbar-thumb,
+.dark #fe-action-modal .fe-form-body::-webkit-scrollbar-thumb { background-color: #64748b; }
+
+.fe-confirm-option{display:flex;align-items:flex-start;gap:12px;cursor:pointer;padding:10px 4px;line-height:1.55}
+#fe-action-modal .fe-confirm-checkbox{appearance:none;-webkit-appearance:none;flex:0 0 23px;width:23px;height:23px;border:2px solid #94a3b8;border-radius:7px;background:transparent;margin:2px 0 0;display:grid;place-content:center;cursor:pointer}
+#fe-action-modal .fe-confirm-checkbox:checked{background:#2563eb;border-color:#2563eb}
+.fe-confirm-checkbox:checked:after{content:'';width:6px;height:11px;border:solid white;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.fe-confirm-checkbox:focus-visible{outline:3px solid #60a5fa;outline-offset:3px}
+.fe-file-ready{display:inline-flex;align-items:center;gap:5px;color:#047857;background:#ecfdf5;padding:4px 9px;border-radius:20px;font-size:12px;font-weight:600}.fe-file-ready svg{width:15px;height:15px}
+body.dark-mode .fe-file-ready,.dark .fe-file-ready{color:#86efac;background:#12382f}
+#fe-action-modal .service-status-note svg{color:#2563eb}body.dark-mode #fe-action-modal .service-status-note svg,.dark #fe-action-modal .service-status-note svg{color:#93c5fd}
+
+
+/* Sustento: espacio interior y alineación del icono con la primera línea. */
+#fe-action-modal #fe-note-fields div:has(> #fe-note-support) {
+  padding: 14px 16px;
+  align-items: flex-start;
+}
+#fe-action-modal #fe-note-support {
+  padding: 0;
+  margin: 0;
+  min-height: 72px;
+  line-height: 24px;
+  box-sizing: border-box;
+}
+#fe-action-modal #fe-note-fields div:has(> #fe-note-support) > span {
+  margin-top: 3px;
+  align-self: flex-start;
+}
+
+/* Ajuste exclusivo del modal de facturación. */
+#fe-action-modal.fe-billing-scroll > .fe-form-dialog {
+  width: min(690px, calc(100vw - 32px)) !important;
+  max-width: 690px !important;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  display: flex !important;
+  flex-direction: column;
+  min-height: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+#fe-action-modal.fe-billing-scroll > .fe-form-dialog > :first-child {
+  flex: 0 0 auto;
+}
+#fe-action-modal.fe-billing-scroll #fe-action-form {
+  display: flex !important;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+#fe-action-modal.fe-billing-scroll #fe-action-form > .fe-form-body {
+  display: block !important;
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: none;
+  overflow-anchor: none;
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 transparent;
+  overscroll-behavior-y: contain;
+}
+#fe-action-modal.fe-billing-scroll .fe-form-body > * { min-width: 0; }
+#fe-action-modal.fe-billing-scroll .fe-form-body > :not([hidden]) + :not([hidden]) { margin-top: 24px; }
+#fe-action-modal.fe-billing-scroll #fe-action-form > :last-child { flex: 0 0 auto; }
+
+/* Etapa 4 - espaciado de partidas afectadas */
+#fe-action-modal #fe-note-lines {
+  margin-top: 18px;
+}
+#fe-action-modal #fe-note-lines > .text-sm.font-semibold {
+  margin-bottom: 6px;
+}
+#fe-action-modal #fe-note-lines > .text-sm.text-slate-600,
+#fe-action-modal #fe-note-lines > .text-sm.text-slate-600.dark\:text-slate-300 {
+  margin-bottom: 16px;
+  line-height: 1.55;
+}
+#fe-action-modal #fe-note-line-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+#fe-action-modal #fe-note-line-list .historia-grid.two {
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: #ffffff;
+  align-items: start;
+  row-gap: 10px;
+  column-gap: 18px;
+}
+body.dark-mode #fe-action-modal #fe-note-line-list .historia-grid.two,
+.dark #fe-action-modal #fe-note-line-list .historia-grid.two {
+  border-color: #334155;
+  background: #0f172a;
+}
+#fe-action-modal #fe-note-line-list label.text-sm {
+  display: block;
+  line-height: 1.6;
+  padding-top: 2px;
+  padding-right: 8px;
+}
+#fe-action-modal #fe-note-line-list .historia-grid.two .historia-field,
+#fe-action-modal #fe-note-line-list .historia-grid.two > .field,
+#fe-action-modal #fe-note-line-list .historia-grid.two > div:last-child {
+  margin-top: 0;
+}
+#fe-action-modal #fe-note-line-list .historia-grid.two .historia-field label,
+#fe-action-modal #fe-note-line-list .historia-grid.two > div:last-child label {
+  margin-bottom: 8px;
+}
+#fe-action-modal #fe-note-line-list .historia-grid.two input[type="number"],
+#fe-action-modal #fe-note-line-list .historia-grid.two .form-control,
+#fe-action-modal #fe-note-line-list .historia-grid.two .catalog-input,
+#fe-action-modal #fe-note-line-list .historia-grid.two .historia-field .flex.items-center,
+#fe-action-modal #fe-note-line-list .historia-grid.two .historia-field .flex.items-start {
+  min-height: 48px;
+}
+@media (max-width: 768px) {
+  #fe-action-modal #fe-note-line-list {
+    gap: 14px;
+  }
+  #fe-action-modal #fe-note-line-list .historia-grid.two {
+    grid-template-columns: 1fr;
+    padding: 14px;
+    row-gap: 12px;
+  }
+  #fe-action-modal #fe-note-line-list label.text-sm {
+    padding-right: 0;
+  }
+}
+
+
+#fe-action-modal .historia-grid > * { min-width: 0; }
+
+/* Resumen diario: scroll natural, encabezado visible y paginación exterior. */
+#fi-root #fe-summary-panel .fe-summary-scroll {
+  max-height: min(560px, 60vh);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+#fi-root #fe-summary-panel .pacientes-table { width: 100%; table-layout: auto; }
+#fi-root #fe-summary-panel .pacientes-table :is(th,td) { white-space: normal; overflow-wrap: anywhere; }
+#fi-root #fe-summary-panel .pacientes-table thead th { position: sticky; top: 0; z-index: 1; background: #eef2f7; }
+:is(.dark,.dark-mode) #fi-root #fe-summary-panel .pacientes-table thead th { background: #1e293b; }
+#fi-root #fe-summary-panel tr[hidden] { display: none; }
+#fi-root #fe-summary-panel .fe-summary-scroll::-webkit-scrollbar { width: 7px; height: 7px; }
+#fi-root #fe-summary-panel .table-footer-pagination { flex-wrap: wrap; gap: 10px; }
+#fi-root #fe-summary-toolbar form { margin: 0; }
+@media(max-width: 600px) { #fi-root #fe-summary-panel .pacientes-table { min-width: 620px; } }

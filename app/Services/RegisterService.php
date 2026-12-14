@@ -22,7 +22,7 @@ final class RegisterService
         $this->userRepo = new UserRepository($this->db);
     }
 
-    
+
     public function registerTenant(array $data): bool
     {
         if (!empty($data['ruc']) && $this->clinicRepo->existsByRuc($data['ruc'])) {
@@ -36,18 +36,11 @@ final class RegisterService
         try {
             $this->db->beginTransaction();
 
-            
             $clinicaId = $this->clinicRepo->create($data);
-
-            
             $sedeId = $this->branchRepo->create($data, $clinicaId);
-
-            
             $usuarioId = $this->userRepo->createTenantUser($data, $clinicaId, $sedeId);
 
-            
             $this->userRepo->assignOwnerToClinic($usuarioId, $clinicaId);
-
             $this->db->commit();
 
             return true;

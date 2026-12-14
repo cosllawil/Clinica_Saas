@@ -1,0 +1,10 @@
+.catalog-stock {display:inline-flex;align-items:center;justify-content:center;min-width:30px;font-weight:600;}
+.catalog-stock.stock-zero {background:#fee2e2;color:#b91c1c;}
+.catalog-stock.stock-one {background:#fef3c7;color:#92400e;}
+.dark-mode .catalog-stock.stock-zero {background:#542630;color:#fecaca;}
+.dark-mode .catalog-stock.stock-one {background:#503b19;color:#fde68a;}
+
+.catalog-stock.stock-many {background:#dcfce7;color:#166534;}
+.dark-mode .catalog-stock.stock-many {background:#174b35;color:#bbf7d0;}
+.catalog-stock.stock-reference {background:#dbeafe;color:#1d4ed8;}
+.dark-mode .catalog-stock.stock-reference {background:#213e70;color:#bfdbfe;}

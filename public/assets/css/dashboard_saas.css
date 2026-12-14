@@ -1,256 +1,250 @@
 .subs-btn,
 .backups-btn {
-    transition: all 0.2s ease;
+  transition: all 0.2s ease;
 }
 
 .subs-btn:hover:not(:disabled),
 .backups-btn:hover:not(:disabled) {
-    background-color: #eff6ff !important;
-    color: #1d4ed8 !important;
+  background-color: #eff6ff !important;
+  color: #1d4ed8 !important;
 }
 
 .subs-btn svg,
 .backups-btn svg {
-    transition: transform 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .subs-btn:hover:not(:disabled) svg,
 .backups-btn:hover:not(:disabled) svg {
-    transform: translateX(4px);
+  transform: translateX(4px);
 }
 
-
 .empty-state-text {
-    color: #475569;
+  color: #475569;
 }
 
 body.dark-mode .empty-state-text {
-    color: #cbd5e1;
+  color: #cbd5e1;
 }
 
 .empty-state-ellipse {
-    fill: #f1f5f9;
+  fill: #f1f5f9;
 }
 
 body.dark-mode .empty-state-ellipse {
-    fill: rgba(0, 0, 0, 0.2);
+  fill: rgba(0, 0, 0, 0.2);
 }
 
 .empty-state-folder-back {
-    fill: #e2e8f0;
+  fill: #e2e8f0;
 }
 
 body.dark-mode .empty-state-folder-back {
-    fill: #334155;
+  fill: #334155;
 }
 
 .empty-state-folder-front {
-    fill: #cbd5e1;
-    stroke: #ffffff;
+  fill: #cbd5e1;
+  stroke: #ffffff;
 }
 
 body.dark-mode .empty-state-folder-front {
-    fill: #475569;
-    stroke: #1e293b;
+  fill: #475569;
+  stroke: #1e293b;
 }
 
-
 body.dark-mode .stat-label {
-    color: #94a3b8 !important;
+  color: #94a3b8 !important;
 }
 
 body.dark-mode .stat-value {
-    color: #f1f5f9 !important;
+  color: #f1f5f9 !important;
 }
 
 body.dark-mode .stat-icon-saas-blue {
-    background-color: rgba(59, 130, 246, 0.15) !important;
-    color: #60a5fa !important;
+  background-color: rgba(59, 130, 246, 0.15) !important;
+  color: #60a5fa !important;
 }
 
 body.dark-mode .stat-icon-saas-green {
-    background-color: rgba(34, 197, 94, 0.15) !important;
-    color: #4ade80 !important;
+  background-color: rgba(34, 197, 94, 0.15) !important;
+  color: #4ade80 !important;
 }
 
 body.dark-mode .stat-icon-saas-purple {
-    background-color: rgba(168, 85, 247, 0.15) !important;
-    color: #c084fc !important;
+  background-color: rgba(168, 85, 247, 0.15) !important;
+  color: #c084fc !important;
 }
 
 body.dark-mode .stat-icon-saas-orange {
-    background-color: rgba(249, 115, 22, 0.15) !important;
-    color: #fb923c !important;
+  background-color: rgba(249, 115, 22, 0.15) !important;
+  color: #fb923c !important;
 }
 
-
 .clinicas-title {
-    color: #1e293b;
+  color: #1e293b;
 }
 
 .recent-clinics-table-container {
-    margin: 0 24px 24px;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    overflow: auto;
-    background: #fff;
-    flex: 0 1 auto;
+  margin: 0 24px 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: auto;
+  background: #fff;
+  flex: 0 1 auto;
 }
 
 .recent-clinics-table-container table {
-    min-width: 760px;
+  min-width: 760px;
 }
 
 .recent-clinics-table-container .table-footer-pagination {
-    background-color: #f8fafc;
+  background-color: #f8fafc;
 }
 
 body.dark-mode .recent-clinics-table-container {
-    border-color: #274365;
-    background: transparent;
+  border-color: #274365;
+  background: transparent;
 }
 
 body.dark-mode .recent-clinics-table-container .table-footer-pagination {
-    background-color: transparent;
+  background-color: transparent;
 }
 
 @media (max-width: 768px) {
-    .recent-clinics-table-container {
-        margin: 0 16px 16px;
-    }
+  .recent-clinics-table-container {
+    margin: 0 16px 16px;
+  }
 }
 
 body.dark-mode .clinicas-title {
-    color: #f1f5f9 !important;
+  color: #f1f5f9 !important;
 }
 
-
 body.dark-mode .chart-plan-name {
-    color: #e2e8f0 !important;
+  color: #e2e8f0 !important;
 }
 
 body.dark-mode .chart-bar-value {
-    color: #e2e8f0 !important;
+  color: #e2e8f0 !important;
 }
 
 body.dark-mode .chart-pct {
-    color: #94a3b8 !important;
+  color: #94a3b8 !important;
 }
 
 body.dark-mode .chart-axis-label {
-    color: #64748b !important;
+  color: #64748b !important;
 }
 
 body.dark-mode .chart-axis-line {
-    background-color: #334155 !important;
+  background-color: #334155 !important;
 }
 
-
 body.dark-mode .backup-label {
-    color: #e2e8f0 !important;
+  color: #e2e8f0 !important;
 }
 
 body.dark-mode .backup-value {
-    color: #cbd5e1 !important;
+  color: #cbd5e1 !important;
 }
 
 body.dark-mode .backup-icon-green {
-    background-color: rgba(16, 185, 129, 0.15) !important;
+  background-color: rgba(16, 185, 129, 0.15) !important;
 }
 
 body.dark-mode .backup-icon-blue {
-    background-color: rgba(59, 130, 246, 0.15) !important;
+  background-color: rgba(59, 130, 246, 0.15) !important;
 }
 
 body.dark-mode .backup-icon-red {
-    background-color: rgba(239, 68, 68, 0.15) !important;
+  background-color: rgba(239, 68, 68, 0.15) !important;
 }
 
 body.dark-mode .backups-btn {
-    background-color: rgba(37, 99, 235, 0.1) !important;
-    border-color: #334155 !important;
-    color: #60a5fa !important;
+  background-color: rgba(37, 99, 235, 0.1) !important;
+  border-color: #334155 !important;
+  color: #60a5fa !important;
 }
 
 body.dark-mode .backups-btn:hover {
-    background-color: rgba(37, 99, 235, 0.2) !important;
+  background-color: rgba(37, 99, 235, 0.2) !important;
 }
 
-
 body.dark-mode .subs-row {
-    border-bottom-color: #1e293b !important;
+  border-bottom-color: #1e293b !important;
 }
 
 body.dark-mode .subs-clinic-name {
-    color: #e2e8f0 !important;
+  color: #e2e8f0 !important;
 }
 
 body.dark-mode .subs-btn {
-    background-color: rgba(37, 99, 235, 0.1) !important;
-    border-color: #334155 !important;
-    color: #60a5fa !important;
+  background-color: rgba(37, 99, 235, 0.1) !important;
+  border-color: #334155 !important;
+  color: #60a5fa !important;
 }
 
 body.dark-mode .subs-btn:hover {
-    background-color: rgba(37, 99, 235, 0.2) !important;
+  background-color: rgba(37, 99, 235, 0.2) !important;
 }
 
 .table-header-row {
-    background-color: #f8fafc;
+  background-color: #f8fafc;
 }
 
 body.dark-mode .table-header-row {
-    background-color: transparent !important;
-    border-bottom-color: #274365 !important;
-    border-top-color: #274365 !important;
+  background-color: transparent !important;
+  border-bottom-color: #274365 !important;
+  border-top-color: #274365 !important;
 }
 
 .table-header-row th {
-    border-bottom-color: #f1f5f9 !important;
-    color: #475569;
+  border-bottom-color: #f1f5f9 !important;
+  color: #475569;
 }
 
 body.dark-mode .table-header-row th {
-    border-bottom-color: #274365 !important;
-    color: #8290a3 !important;
-    font-weight: 500 !important;
+  border-bottom-color: #274365 !important;
+  color: #8290a3 !important;
+  font-weight: 500 !important;
 }
 
 .table-row-item {
-    border-bottom-color: #f8fafc !important;
+  border-bottom-color: #f8fafc !important;
 }
 
 .table-row-item:hover {
-    background-color: #f8fafc !important;
+  background-color: #f8fafc !important;
 }
 
 body.dark-mode .table-row-item {
-    border-bottom-color: #274365 !important;
+  border-bottom-color: #274365 !important;
 }
 
 body.dark-mode .table-row-item td {
-    color: #e2e8f0 !important;
+  color: #e2e8f0 !important;
 }
 
 body.dark-mode .table-row-item:hover {
-    background-color: rgba(255, 255, 255, 0.02) !important;
+  background-color: rgba(255, 255, 255, 0.02) !important;
 }
 
 .table-text-muted {
-    color: #64748b !important;
+  color: #64748b !important;
 }
 
 body.dark-mode .table-text-muted {
-    color: #94a3b8 !important;
+  color: #94a3b8 !important;
 }
 
 .table-footer-pagination {
-    background-color: #ffffff;
+  background-color: #ffffff;
 }
 
 body.dark-mode .table-footer-pagination {
-    background-color: transparent !important;
-    border-top-color: #274365 !important;
+  background-color: transparent !important;
+  border-top-color: #274365 !important;
 }
 
 body.dark-mode .table-footer-pagination button,
@@ -258,26 +252,26 @@ body.dark-mode .table-footer-pagination div,
 body.dark-mode #btn-prev-clinicas,
 body.dark-mode #btn-next-clinicas,
 body.dark-mode #clinicas-page-display {
-    background-color: transparent !important;
-    border-color: #274365 !important;
+  background-color: transparent !important;
+  border-color: #274365 !important;
 }
 
 body.dark-mode .table-footer-pagination button:not(:disabled),
 body.dark-mode #btn-prev-clinicas:not(:disabled),
 body.dark-mode #btn-next-clinicas:not(:disabled) {
-    color: #e2e8f0 !important;
+  color: #e2e8f0 !important;
 }
 
 body.dark-mode .table-footer-pagination button:disabled,
 body.dark-mode #btn-prev-clinicas:disabled,
 body.dark-mode #btn-next-clinicas:disabled {
-    color: #475569 !important;
+  color: #475569 !important;
 }
 
 body.dark-mode #clinicas-page-display {
-    color: #e2e8f0 !important;
+  color: #e2e8f0 !important;
 }
 
 body.dark-mode #clinicas-display-text {
-    color: #94a3b8 !important;
+  color: #94a3b8 !important;
 }

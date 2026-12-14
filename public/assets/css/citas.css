@@ -1,0 +1,2524 @@
+.cita-wrapper {
+  padding-top: 1px;
+  padding-bottom: 24px;
+}
+
+#btn-editar-cita {
+  background-color: #dc2626;
+  color: white;
+}
+
+#btn-editar-cita[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#btn-editar-cita:not([disabled]):hover {
+  background-color: #b91c1c !important;
+}
+
+#btn-cancelar-cita {
+  background-color: #16a34a;
+  color: white;
+}
+
+#btn-cancelar-cita[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#btn-cancelar-cita:not([disabled]):hover {
+  background-color: #15803d !important;
+}
+
+.cita-panel {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin-top: 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background-color: #fff;
+}
+
+.cita-panel-heading {
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.cita-panel-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+  color: #1e293b;
+}
+
+.search-form {
+  position: relative;
+  margin: 0;
+}
+
+.search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  color: #94a3b8;
+}
+
+.search-input {
+  padding: 8px 12px 8px 32px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #1e293b;
+  width: 260px;
+  outline: none;
+  background: #fff;
+}
+
+.table-container {
+  flex: 1;
+  overflow-x: auto;
+  padding: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #e2e8f0 transparent;
+}
+
+.table-container::-webkit-scrollbar {
+  height: 5px;
+}
+
+.table-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 10px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.7);
+}
+
+#ticket-content-container,
+#ficha-content-container {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.4) transparent;
+}
+
+#ticket-content-container::-webkit-scrollbar,
+#ficha-content-container::-webkit-scrollbar {
+  width: 5px;
+}
+
+#ticket-content-container::-webkit-scrollbar-track,
+#ficha-content-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#ticket-content-container::-webkit-scrollbar-thumb,
+#ficha-content-container::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 10px;
+}
+
+#ticket-content-container::-webkit-scrollbar-thumb:hover,
+#ficha-content-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.7);
+}
+
+body.dark-mode .table-container {
+  scrollbar-color: #334155 transparent;
+}
+
+body.dark-mode #ticket-content-container,
+body.dark-mode #ficha-content-container {
+  scrollbar-color: #334155 transparent;
+}
+
+.citas-table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.table-header-row {
+  border-bottom: 1px solid #e2e8f0;
+  background-color: #f1f5f9;
+}
+
+.table-header-cell {
+  padding: 12px 24px;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.cita-item {
+  border-bottom: 1px solid #f8fafc;
+  cursor: default;
+  transition: background-color 0.2s ease;
+}
+
+.cita-item:hover {
+  background-color: #f8fafc;
+}
+
+.cita-item.selected {
+  background-color: #e2e8f0 !important;
+}
+
+.table-cell {
+  padding: 14px 24px;
+  color: #475569;
+}
+
+.table-cell.muted {
+  color: #64748b;
+}
+
+.badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badge-particular {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge-vigente {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.badge-vencido {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.badge-revision {
+  background: #fef9c3;
+  color: #a16207;
+}
+
+.patient-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #475569;
+}
+
+.patient-doc {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.empty-state-cell {
+  padding: 25px 20px;
+  text-align: center;
+}
+
+.empty-state-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-state-icon {
+  margin-bottom: 12px;
+}
+
+.empty-state-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: #475569;
+}
+
+.table-footer-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-top: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+}
+
+.pagination-info {
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.pagination-controls {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.btn-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.btn-page-link {
+  color: #334155;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-page-disabled {
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.page-current {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #475569;
+}
+
+/* DARK MODE OVERRIDES */
+.dark-mode .cita-panel {
+  background-color: transparent;
+  border-color: #274365;
+}
+
+.dark-mode .cita-panel-heading {
+  background-color: transparent;
+  border-bottom-color: #274365;
+}
+
+.dark-mode .cita-panel-title {
+  color: #f4f8ff;
+}
+
+.dark-mode .search-input {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: #274365;
+  color: #f4f8ff;
+}
+
+.dark-mode .table-header-row {
+  background-color: transparent !important;
+  border-bottom-color: #274365 !important;
+}
+
+.dark-mode .table-header-cell {
+  color: #8290a3;
+}
+
+.dark-mode .cita-item {
+  border-bottom-color: #274365 !important;
+}
+
+.dark-mode .cita-item:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.dark-mode .cita-item.selected {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.dark-mode .table-cell {
+  color: #f4f8ff;
+}
+
+.dark-mode .table-cell.muted {
+  color: #8290a3;
+}
+
+.dark-mode .patient-name {
+  color: #f4f8ff;
+}
+
+.dark-mode .patient-doc {
+  color: #8290a3;
+}
+
+.dark-mode .empty-state-cell {
+  background-color: transparent;
+}
+
+.dark-mode .empty-state-text {
+  color: #8290a3;
+}
+
+.dark-mode .table-footer-pagination {
+  background-color: transparent;
+  border-top-color: #274365;
+}
+
+.dark-mode .btn-page,
+.dark-mode .page-current {
+  background-color: transparent;
+  border-color: #274365;
+  color: #8290a3;
+}
+
+.dark-mode .btn-page-link:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #f4f8ff;
+}
+
+.dark-mode .btn-page-disabled {
+  color: #475569;
+}
+
+.dark-mode .empty-state-icon path[fill="#f1f5f9"] {
+  fill: #122442;
+}
+
+.dark-mode .empty-state-icon path[fill="#e2e8f0"] {
+  fill: #274365;
+}
+
+.dark-mode .empty-state-icon path[fill="#cbd5e1"] {
+  fill: #3b567a;
+  stroke: #122442;
+}
+
+.dark-mode .empty-state-icon ellipse[fill="#f1f5f9"] {
+  fill: #122442 !important;
+}
+
+.fw-600 {
+  font-weight: 600;
+}
+
+.badge-sede {
+  background-color: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+.badge-masculino {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.badge-femenino {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.badge-na {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.cita-search-wrapper {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.mb-6-custom {
+  padding-bottom: 1.5rem;
+}
+
+#btn-imprimir-ticket-detalle,
+.btn-print-custom {
+  background-color: #475569 !important;
+  color: #ffffff !important;
+  min-width: 120px;
+  justify-content: center;
+}
+
+#btn-imprimir-ticket-detalle:hover,
+.btn-print-custom:hover {
+  background-color: #334155 !important;
+}
+
+/* Agenda y Citas: distribución compacta del calendario. */
+@media (min-width: 1024px) {
+  .cita-wrapper .citas-schedule-layout {
+    grid-template-columns: 260px minmax(0, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  .cita-wrapper .citas-schedule-sidebar {
+    grid-column: 1 !important;
+  }
+
+  .cita-wrapper .citas-schedule-main {
+    grid-column: 2 !important;
+    min-width: 0;
+  }
+}
+
+.cita-wrapper .citas-schedule-sidebar > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 16px;
+  margin-bottom: 0;
+}
+
+.cita-wrapper .citas-schedule-main > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+.cita-wrapper .citas-filter-card,
+.cita-wrapper .citas-professionals-card,
+.cita-wrapper .citas-calendar,
+.cita-wrapper .citas-day-card,
+.cita-wrapper .citas-summary-card {
+  border-radius: 8px;
+}
+
+.cita-wrapper .citas-day-card,
+.cita-wrapper .citas-summary-card {
+  padding: 12px;
+}
+
+.cita-wrapper .citas-professionals-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.cita-wrapper .citas-professionals-card .space-y-2 {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.cita-wrapper .citas-filter-card .select2-container {
+  width: 100% !important;
+}
+
+.cita-wrapper
+  .citas-filter-card
+  .select2-container--citas-select
+  .select2-selection--single {
+  background-color: transparent !important;
+  border: none !important;
+  height: 100% !important;
+}
+
+.cita-wrapper
+  .citas-filter-card
+  .select2-container--citas-select
+  .select2-selection--single
+  .select2-selection__rendered {
+  color: #243b5e !important;
+  line-height: 42px !important;
+  padding-left: 0 !important;
+  font-family: Inter, Arial, sans-serif !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+}
+
+.cita-wrapper
+  .citas-filter-card
+  .select2-container--citas-select
+  .select2-selection--single
+  .select2-selection__arrow {
+  display: none !important;
+}
+
+.select2-container--citas-select .select2-dropdown {
+  overflow: hidden;
+  border-color: #dbe4ee;
+  border-radius: 8px;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+}
+
+.select2-container--citas-select .select2-search--dropdown {
+  padding: 10px !important;
+}
+
+.select2-container--citas-select .select2-search__field {
+  border: 1.5px solid #d7e0eb !important;
+  border-radius: 6px !important;
+  padding: 8px 12px !important;
+  font-size: 14px !important;
+  color: #243b5e !important;
+  outline: none !important;
+  transition: all 0.2s;
+}
+
+.select2-container--citas-select .select2-search__field:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2) !important;
+}
+
+/* Mantiene los menús de filtros compactos cuando hay muchos resultados. */
+.select2-container--citas-select .select2-results__options {
+  max-height: 250px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.select2-container--citas-select .select2-results__option {
+  padding: 9px 12px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: Inter, Arial, sans-serif !important;
+}
+
+.select2-container--citas-select
+  .select2-results__option--highlighted.select2-results__option--selectable {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+body.dark-mode
+  .cita-wrapper
+  .citas-filter-card
+  .select2-container--citas-select
+  .select2-selection--single
+  .select2-selection__rendered {
+  color: #e2e8f0 !important;
+}
+
+body.dark-mode .select2-container--citas-select .select2-dropdown {
+  border-color: #274365;
+  background: #122442;
+}
+
+body.dark-mode .select2-container--citas-select .select2-results__option {
+  color: #e2e8f0;
+}
+
+body.dark-mode .select2-container--citas-select .select2-search__field {
+  background-color: #1e293b !important;
+  border-color: #475569 !important;
+  color: #e2e8f0 !important;
+}
+
+body.dark-mode .select2-container--citas-select .select2-search__field:focus {
+  border-color: #3b82f6 !important;
+}
+
+.cita-wrapper .citas-summary-card {
+  display: none;
+}
+
+.cita-wrapper .citas-row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #94a3b8;
+}
+
+.cita-wrapper .citas-row-actions svg {
+  width: 16px;
+  height: 16px;
+}
+
+.cita-wrapper .citas-row-actions svg:hover {
+  color: #2563eb;
+}
+
+.cita-wrapper .citas-day-card {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.cita-wrapper .citas-table-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.cita-wrapper .citas-table-content > h4 {
+  margin: 0;
+  padding: 16px 24px;
+  border-bottom: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+}
+
+.cita-wrapper .citas-table-content .table-container {
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+}
+
+.cita-wrapper .citas-table-content .citas-table {
+  width: 100%;
+  min-width: max-content;
+  table-layout: auto;
+}
+
+.cita-wrapper .citas-table-content .citas-table :is(.table-header-cell, .table-cell, .patient-name, .patient-doc, .badge) {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.cita-wrapper .citas-table-content .citas-table .badge {
+  display: inline-block;
+}
+
+.cita-wrapper .citas-table-content .empty-state-cell {
+  padding: 42px 20px;
+}
+
+body.dark-mode .cita-wrapper .citas-table-content {
+  border-color: #274365;
+  background: #122442;
+}
+
+body.dark-mode .cita-wrapper .citas-table-content > h4 {
+  border-bottom-color: #274365;
+  background-color: #122442;
+}
+
+.cita-wrapper .citas-professional-card {
+  border-left-width: 0;
+}
+
+.cita-wrapper .citas-professional-card--blue {
+  background-color: #eaf3ff;
+}
+
+.cita-wrapper .citas-professional-card--green {
+  background-color: #e9fbf3;
+}
+
+.cita-wrapper .citas-professional-card--amber {
+  background-color: #fff6df;
+}
+
+.cita-wrapper .citas-professional-card--purple {
+  background-color: #f4edff;
+}
+
+.cita-wrapper .citas-professional-card--rose {
+  background-color: #ffedf2;
+}
+
+.cita-wrapper .citas-filter-card .flex.gap-3 > button:last-child {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.cita-wrapper .citas-filter-card .flex.gap-3 > button:last-child:hover {
+  background-color: #b91c1c;
+}
+
+body.dark-mode .cita-wrapper .citas-professional-card--blue {
+  background-color: rgba(30, 58, 138, 0.28);
+}
+
+body.dark-mode .cita-wrapper .citas-professional-card--green {
+  background-color: rgba(6, 78, 59, 0.28);
+}
+
+body.dark-mode .cita-wrapper .citas-professional-card--amber {
+  background-color: rgba(120, 53, 15, 0.28);
+}
+
+body.dark-mode .cita-wrapper .citas-professional-card--purple {
+  background-color: rgba(88, 28, 135, 0.28);
+}
+
+body.dark-mode .cita-wrapper .citas-professional-card--rose {
+  background-color: rgba(136, 19, 55, 0.28);
+}
+
+.cita-wrapper .citas-calendar {
+  height: 526px;
+}
+
+.cita-wrapper .citas-calendar-header {
+  min-height: 68px;
+  padding: 12px;
+}
+
+.cita-wrapper .citas-calendar-header > div:first-child > button:first-child,
+.cita-wrapper .citas-calendar-header > div:first-child > button:last-child {
+  width: 40px;
+  height: 40px;
+}
+
+.cita-wrapper .citas-calendar-header > div:first-child > button:nth-child(2) {
+  height: 40px;
+  padding-right: 16px;
+  padding-left: 16px;
+}
+
+.cita-wrapper .citas-calendar-header > div:last-child > div {
+  padding: 4px;
+}
+
+.cita-wrapper .citas-calendar-header > div:last-child > div button {
+  min-height: 32px;
+  padding-right: 14px;
+  padding-left: 14px;
+}
+
+.cita-wrapper .citas-calendar-header > div:last-child > button {
+  height: 40px;
+  padding-right: 16px;
+  padding-left: 16px;
+}
+
+.cita-wrapper .citas-calendar-summary {
+  display: grid;
+  gap: 10px;
+}
+
+.cita-wrapper .citas-calendar-summary__details {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.cita-wrapper .citas-calendar-summary__details span + span {
+  margin-left: 10px;
+  padding-left: 10px;
+  border-left: 1px solid #94a3b8;
+}
+
+.cita-wrapper .citas-calendar-summary__details strong {
+  color: #243b5e;
+  font-weight: 700;
+}
+
+.cita-wrapper .citas-calendar-summary__stats {
+  display: flex;
+  gap: 10px;
+}
+
+.cita-wrapper .citas-calendar-stat {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  grid-template-rows: 22px 18px;
+  column-gap: 10px;
+  align-items: center;
+  min-height: 56px;
+  padding: 7px 12px;
+  border-radius: 6px;
+}
+
+.cita-wrapper .citas-calendar-stat__icon {
+  display: flex;
+  grid-row: 1 / -1;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+}
+
+.cita-wrapper .citas-calendar-stat__icon svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 2.5;
+}
+
+.cita-wrapper .citas-calendar-stat__value {
+  align-self: end;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.cita-wrapper .citas-calendar-stat__label {
+  align-self: start;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #526783;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.cita-wrapper .citas-calendar-stat--blue {
+  background: #eaf5ff;
+}
+
+.cita-wrapper .citas-calendar-stat--blue .citas-calendar-stat__icon {
+  background: #d6ebff;
+  color: #1682ed;
+}
+
+.cita-wrapper .citas-calendar-stat--blue .citas-calendar-stat__value {
+  color: #1871d9;
+}
+
+.cita-wrapper .citas-calendar-stat--green {
+  background: #e8fcf2;
+}
+
+.cita-wrapper .citas-calendar-stat--green .citas-calendar-stat__icon {
+  background: #cef8e3;
+  color: #16a874;
+}
+
+.cita-wrapper .citas-calendar-stat--green .citas-calendar-stat__value {
+  color: #09895b;
+}
+
+.cita-wrapper .citas-calendar-stat--amber {
+  background: #fff7e7;
+}
+
+.cita-wrapper .citas-calendar-stat--amber .citas-calendar-stat__icon {
+  background: #ffefbd;
+  color: #e5a000;
+}
+
+.cita-wrapper .citas-calendar-stat--amber .citas-calendar-stat__value {
+  color: #d67d00;
+}
+
+.cita-wrapper .citas-calendar-stat--purple {
+  background: #f1ecff;
+}
+
+.cita-wrapper .citas-calendar-stat--purple .citas-calendar-stat__icon {
+  background: #e3d9ff;
+  color: #7c4ee5;
+}
+
+.cita-wrapper .citas-calendar-stat--purple .citas-calendar-stat__value {
+  color: #6935d8;
+}
+
+body.dark-mode .cita-wrapper .citas-calendar-stat__label {
+  color: #94a3b8;
+}
+
+/* Blue */
+body.dark-mode .cita-wrapper .citas-calendar-stat--blue {
+  background: rgba(59, 130, 246, 0.1) !important;
+}
+
+body.dark-mode
+  .cita-wrapper
+  .citas-calendar-stat--blue
+  .citas-calendar-stat__icon {
+  background: rgba(59, 130, 246, 0.2) !important;
+  color: #60a5fa !important;
+}
+
+body.dark-mode
+  .cita-wrapper
+  .citas-calendar-stat--blue
+  .citas-calendar-stat__value {
+  color: #93c5fd !important;
+}
+
+/* Green */
+body.dark-mode .cita-wrapper .citas-calendar-stat--green {
+  background: rgba(16, 185, 129, 0.1) !important;
+}
+
+body.dark-mode
+  .cita-wrapper
+  .citas-calendar-stat--green
+  .citas-calendar-stat__icon {
+  background: rgba(16, 185, 129, 0.2) !important;
+  color: #34d399 !important;
+}
+
+body.dark-mode
+  .cita-wrapper
+  .citas-calendar-stat--green
+  .citas-calendar-stat__value {
+  color: #6ee7b7 !important;
+}
+
+/* Amber */
+body.dark-mode .cita-wrapper .citas-calendar-stat--amber {
+  background: rgba(245, 158, 11, 0.1) !important;
+}
+
+body.dark-mode
+  .cita-wrapper
+  .citas-calendar-stat--amber
+  .citas-calendar-stat__icon {
+  background: rgba(245, 158, 11, 0.2) !important;
+  color: #fbbf24 !important;
+}
+
+body.dark-mode
+  .cita-wrapper
+  .citas-calendar-stat--amber
+  .citas-calendar-stat__value {
+  color: #fcd34d !important;
+}
+
+/* Purple */
+body.dark-mode .cita-wrapper .citas-calendar-stat--purple {
+  background: rgba(139, 92, 246, 0.1) !important;
+}
+
+body.dark-mode
+  .cita-wrapper
+  .citas-calendar-stat--purple
+  .citas-calendar-stat__icon {
+  background: rgba(139, 92, 246, 0.2) !important;
+  color: #a78bfa !important;
+}
+
+body.dark-mode
+  .cita-wrapper
+  .citas-calendar-stat--purple
+  .citas-calendar-stat__value {
+  color: #c4b5fd !important;
+}
+
+body.dark-mode .cita-wrapper .citas-calendar-summary__details {
+  border-color: #274365;
+  background: #172b49;
+  color: #b8c7dc;
+}
+
+body.dark-mode .cita-wrapper .citas-calendar-summary__details strong {
+  color: #f4f8ff;
+}
+
+body.dark-mode .cita-wrapper .citas-calendar-summary__details span + span {
+  border-left-color: #547090;
+}
+
+.cita-wrapper .citas-days-header > div {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+@media (max-width: 720px) {
+  .cita-wrapper .citas-calendar-summary__details {
+    flex-wrap: wrap;
+    gap: 6px 0;
+  }
+
+  .cita-wrapper .citas-calendar-summary__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cita-wrapper .citas-time-grid > div:nth-child(3) > div {
+  height: 60px;
+}
+
+.cita-wrapper .citas-bottom-layout {
+  gap: 12px;
+}
+
+.cita-wrapper .citas-day-card th,
+.cita-wrapper .citas-day-card td {
+  padding: 8px 10px;
+}
+
+@media (min-width: 1024px) {
+  .cita-wrapper .citas-day-card {
+    grid-column: 1 / -1;
+  }
+
+  .cita-wrapper .citas-calendar-scroll {
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .cita-wrapper .citas-calendar-content {
+    min-width: 0;
+  }
+
+  .cita-wrapper .citas-time-grid,
+  .cita-wrapper .citas-time-grid > div:first-child,
+  .cita-wrapper .citas-time-grid > div:nth-child(2) {
+    grid-template-rows: repeat(12, minmax(42px, 1fr));
+  }
+}
+
+.citas-professionals-list::-webkit-scrollbar,
+.citas-calendar-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.citas-professionals-list::-webkit-scrollbar-track,
+.citas-calendar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.citas-professionals-list::-webkit-scrollbar-thumb,
+.citas-calendar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 10px;
+}
+
+.citas-professionals-list::-webkit-scrollbar-thumb:hover,
+.citas-calendar-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.7);
+}
+
+.citas-calendar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #e2e8f0 transparent;
+}
+
+body.dark-mode .citas-calendar-scroll {
+  scrollbar-color: #334155 transparent;
+}
+
+/* Panel de profesionales: lista compacta de agenda. */
+.cita-wrapper .citas-professionals-card {
+  border: 1px solid #dce7f2 !important;
+  border-radius: 10px !important;
+  background: linear-gradient(145deg, #fbfdff 0%, #ffffff 58%) !important;
+  box-shadow: 0 1px 5px rgba(30, 64, 110, 0.08) !important;
+}
+
+.cita-wrapper .citas-professionals-card__header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #e2e8f0;
+  /* Mismo fondo del encabezado de "Filtros de Búsqueda" (.card-header-bg). */
+  background: #f1f5f9;
+}
+
+.cita-wrapper .citas-professionals-card__header h4 {
+  margin: 0;
+  color: #1e293b;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: normal;
+  line-height: 1.25;
+}
+
+.cita-wrapper .citas-professionals-search {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 48px;
+  margin: 12px 10px 12px;
+  padding: 0 14px;
+  border: 1px solid #d5e1ed;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 55, 95, 0.05);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.cita-wrapper .citas-professionals-search:focus-within {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.cita-wrapper .citas-professionals-search > svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  color: #54709a;
+  stroke-width: 2.5;
+}
+
+.cita-wrapper .citas-professionals-search__input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #1d3963;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.cita-wrapper .citas-professionals-search__input::placeholder {
+  color: #637ca2;
+  opacity: 1;
+}
+
+.cita-wrapper .citas-professionals-card__body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  padding: 0 10px 10px;
+}
+
+.cita-wrapper .citas-professionals-list {
+  width: 100%;
+  padding: 0;
+}
+
+.cita-wrapper .citas-professional-item {
+  display: block;
+  margin: 0;
+}
+
+.cita-wrapper .citas-professional-item.hidden {
+  display: none;
+}
+
+.cita-wrapper .citas-professional-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 14px;
+  border: 0;
+  border-bottom: 1px solid #e4ebf3;
+  outline: 0;
+  box-sizing: border-box;
+  background: transparent;
+  color: #17345d;
+  cursor: pointer;
+  font-family: Inter, Arial, sans-serif;
+  text-align: left;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.cita-wrapper .citas-professional-row:hover {
+  background: #f1f7ff;
+}
+
+.cita-wrapper .citas-professional-row:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+}
+
+.cita-wrapper .citas-professional-item:last-of-type .citas-professional-row {
+  border-bottom-color: transparent;
+}
+
+.cita-wrapper .citas-professional-card__status {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 12px;
+  margin-right: 18px;
+  border-radius: 999px;
+}
+
+.cita-wrapper .citas-professional-card__content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cita-wrapper .citas-professional-card__name {
+  overflow: hidden;
+  color: #334155;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cita-wrapper .citas-professional-card__specialty {
+  overflow: hidden;
+  color: #64748b;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cita-wrapper .citas-professional-row.is-selected {
+  border-bottom-color: transparent;
+  border-radius: 5px;
+  background: #f1f7ff;
+  box-shadow: none;
+  color: #17345d;
+}
+
+.cita-wrapper .citas-professional-row.is-selected:hover {
+  background: #eaf3fe;
+}
+
+.cita-wrapper
+  .citas-professional-row.is-selected
+  .citas-professional-card__specialty {
+  color: #526783;
+}
+
+.cita-wrapper
+  .citas-professional-row.is-selected
+  .citas-professional-card__name {
+  color: #17345d;
+}
+
+.cita-wrapper .citas-professionals-no-results {
+  display: flex;
+  min-height: 220px;
+  padding: 42px 20px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.cita-wrapper .citas-professionals-no-results.hidden {
+  display: none;
+}
+
+body.dark-mode .cita-wrapper .citas-professionals-card {
+  border-color: #294a70 !important;
+  background: #122442 !important;
+}
+
+body.dark-mode .cita-wrapper .citas-professionals-card__header h4 {
+  color: #f1f5f9;
+}
+
+body.dark-mode .cita-wrapper .citas-professionals-card__header {
+  border-bottom-color: #334155;
+  background: rgba(15, 23, 42, 0.5);
+}
+
+body.dark-mode .cita-wrapper .citas-professionals-search {
+  border-color: #385879;
+  background: #0f1f38;
+}
+
+body.dark-mode .cita-wrapper .citas-professionals-search > svg,
+body.dark-mode .cita-wrapper .citas-professionals-search__input::placeholder {
+  color: #9bb2d0;
+}
+
+body.dark-mode .cita-wrapper .citas-professionals-search__input {
+  color: #e2e8f0;
+}
+
+body.dark-mode .cita-wrapper .citas-professional-row {
+  border-bottom-color: #294a70;
+  color: #e7eef8;
+}
+
+body.dark-mode .cita-wrapper .citas-professional-row:hover {
+  background: #1a3556;
+}
+
+body.dark-mode .cita-wrapper .citas-professional-card__name {
+  color: #e2e8f0;
+}
+
+body.dark-mode .cita-wrapper .citas-professional-row.is-selected {
+  background: #1e3a5f !important;
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .cita-wrapper .citas-professional-row.is-selected:hover {
+  background: #234673 !important;
+}
+
+body.dark-mode
+  .cita-wrapper
+  .citas-professional-row.is-selected
+  .citas-professional-card__name {
+  color: #ffffff !important;
+}
+
+body.dark-mode
+  .cita-wrapper
+  .citas-professional-row.is-selected
+  .citas-professional-card__specialty,
+body.dark-mode .cita-wrapper .citas-professional-card__specialty {
+  color: #aac0db;
+}
+
+/* Agenda semanal por profesional: cuadrícula y cupos compactos. */
+.cita-wrapper .citas-calendar {
+  height: 640px;
+  border-color: #dbe6f1;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(31, 61, 100, 0.06);
+}
+
+.cita-wrapper .citas-calendar-header {
+  min-height: 74px;
+  padding: 12px 16px;
+  /* Mismo fondo del encabezado de "Filtros de Búsqueda" (.card-header-bg). */
+  background: #f1f5f9;
+  border-bottom-color: #dbe6f1;
+}
+
+.cita-wrapper .citas-calendar-scroll {
+  background: #ffffff;
+}
+
+.cita-wrapper .citas-calendar-content {
+  background: #ffffff;
+}
+
+.cita-wrapper .citas-days-header {
+  min-height: 74px;
+  background: #f8fbff;
+  border-bottom-color: #dbe6f1;
+  box-shadow: 0 1px 3px rgba(30, 64, 110, 0.04);
+}
+
+.cita-wrapper .citas-days-header__time {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #25436b;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cita-wrapper .citas-days-header__day {
+  display: flex;
+  min-height: 73px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-color: #dbe6f1;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.cita-wrapper .citas-days-header__day > div:first-child {
+  font-size: 14px;
+  line-height: 1.1;
+}
+
+.cita-wrapper .citas-days-header__day > div:last-child {
+  font-size: 12px;
+  line-height: 1.1;
+}
+
+.cita-wrapper .citas-days-header__day.is-today {
+  background: #dbeafe !important;
+}
+
+.cita-wrapper .citas-time-labels > div {
+  padding-top: 12px;
+  border-bottom-color: #e6edf5;
+  background: #ffffff;
+}
+
+.cita-wrapper .citas-time-labels span {
+  color: #6681a7;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cita-wrapper .citas-grid-surface {
+  opacity: 1;
+}
+
+.cita-wrapper .citas-grid-surface > div {
+  border-color: #e1e9f2;
+  background: rgba(248, 251, 255, 0.52);
+}
+
+.cita-wrapper .citas-calendar-event-wrap {
+  padding: 4px 5px;
+}
+
+.cita-wrapper .citas-calendar-event {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 7px 9px;
+  border-left: 5px solid;
+  border-radius: 5px;
+  box-shadow: 0 1px 3px rgba(40, 71, 110, 0.12);
+  cursor: pointer;
+  font-family: Inter, Arial, sans-serif;
+  line-height: 1.22;
+  transition:
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+
+.cita-wrapper .citas-calendar-event:hover {
+  box-shadow: 0 4px 10px rgba(40, 71, 110, 0.2);
+  transform: translateY(-1px);
+}
+
+.cita-wrapper .citas-calendar-event.is-available {
+  border-left-color: #10b981;
+  background: linear-gradient(100deg, #dff8ed, #c7f2df);
+  color: #087a53;
+}
+
+.cita-wrapper .citas-calendar-event.is-booked {
+  border-left-color: #1682ed;
+  background: linear-gradient(100deg, #e1f1ff, #cbe7ff);
+  color: #155995;
+}
+
+.cita-wrapper .citas-calendar-event__time,
+.cita-wrapper .citas-calendar-event__title,
+.cita-wrapper .citas-calendar-event__service {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cita-wrapper .citas-calendar-event__time {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cita-wrapper .citas-calendar-event__title {
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cita-wrapper .citas-calendar-event__service {
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.88;
+}
+
+.cita-wrapper .citas-calendar-event.is-compact {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+}
+
+.cita-wrapper .citas-calendar-event.is-compact .citas-calendar-event__time {
+  display: block;
+  flex: 0 0 auto;
+  font-size: 9px;
+  line-height: 1;
+}
+
+.cita-wrapper .citas-calendar-event.is-compact .citas-calendar-event__title {
+  display: block;
+  min-width: 0;
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.cita-wrapper .citas-calendar-event.is-compact .citas-calendar-event__service {
+  display: none;
+}
+
+.cita-wrapper
+  .citas-calendar-event.is-availability
+  .citas-calendar-event__service {
+  display: none;
+}
+
+body.dark-mode .cita-wrapper .citas-calendar,
+body.dark-mode .cita-wrapper .citas-calendar-scroll,
+body.dark-mode .cita-wrapper .citas-calendar-content,
+body.dark-mode .cita-wrapper .citas-time-labels > div {
+  border-color: #274365;
+  background: #122442;
+}
+
+body.dark-mode .cita-wrapper .citas-calendar-header,
+body.dark-mode .cita-wrapper .citas-days-header {
+  border-color: #274365;
+  background: #10203b;
+}
+
+body.dark-mode .cita-wrapper .citas-grid-surface > div {
+  border-color: #294a70;
+  background: rgba(15, 32, 59, 0.42);
+}
+
+body.dark-mode .cita-wrapper .citas-days-header__time,
+body.dark-mode .cita-wrapper .citas-time-labels span {
+  color: #aec4df;
+}
+
+body.dark-mode .cita-wrapper .citas-days-header__day.is-today {
+  background: #183b67 !important;
+}
+
+body.dark-mode .cita-wrapper .citas-calendar-event.is-available {
+  background: #104b3c;
+  color: #c4f8dd;
+}
+
+body.dark-mode .cita-wrapper .citas-calendar-event.is-booked {
+  background: #123e68;
+  color: #cfe9ff;
+}
+
+/* Vista mensual de cupos por profesional. */
+.cita-wrapper .citas-month-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 245px) minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.cita-wrapper .citas-month-layout .citas-calendar {
+  height: 450px;
+  min-height: 0;
+}
+
+.cita-wrapper .citas-month-layout .citas-calendar {
+  min-width: 0;
+}
+
+.cita-wrapper .citas-available-slots-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  height: 0;
+  min-height: 100%;
+  overflow: hidden;
+  border: 1px solid #dbe6f1;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(31, 61, 100, 0.06);
+}
+
+.cita-wrapper .citas-available-slots-card__header {
+  display: flex;
+  min-height: 56px;
+  padding: 16px 20px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #dbe6f1;
+  /* Mismo fondo del encabezado de "Filtros de Búsqueda" (.card-header-bg). */
+  background: #f1f5f9;
+}
+
+.cita-wrapper .citas-available-slots-card__header h3 {
+  margin: 0;
+  color: #1e293b;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.cita-wrapper .citas-available-slots-card__count {
+  display: inline-flex;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #e0efff;
+  color: #1871d9;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cita-wrapper .citas-available-slots-card__list {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  gap: 7px;
+  overflow-y: auto;
+  padding: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.4) transparent;
+}
+
+.cita-wrapper .citas-available-slots-card__list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.cita-wrapper .citas-available-slots-card__list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.cita-wrapper .citas-available-slots-card__list::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.4);
+  border-radius: 10px;
+}
+
+.cita-wrapper .citas-available-slots-card__list::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(148, 163, 184, 0.7);
+}
+
+.cita-wrapper .citas-available-slot {
+  display: flex;
+  gap: 3px;
+  padding: 8px 9px;
+  flex-direction: column;
+  border-left: 4px solid #f59e0b;
+  border-radius: 4px;
+  background: linear-gradient(110deg, #fff7e8, #ffebc9);
+  color: #334155;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 11px;
+  line-height: 1.18;
+}
+
+.cita-wrapper .citas-available-slot__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.cita-wrapper .citas-available-slot__top strong {
+  color: #19375e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cita-wrapper .citas-available-slot__top span {
+  padding: 4px 7px;
+  border-radius: 4px;
+  background: #c9f5df;
+  color: #078556;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.cita-wrapper .citas-available-slots-card__empty {
+  display: flex;
+  min-height: 180px;
+  padding: 20px;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #64748b;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.cita-wrapper .citas-available-slots-card__empty svg {
+  width: 30px;
+  height: 30px;
+  color: #9fb1c8;
+}
+
+.cita-wrapper .citas-month-layout .citas-calendar-header {
+  min-height: 62px;
+  padding: 9px 11px;
+}
+
+.cita-wrapper .citas-month-layout .citas-calendar-header > div:last-child {
+  display: none;
+}
+
+.cita-wrapper .citas-calendar-period {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #536b8f;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.cita-wrapper .citas-calendar-period__field {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.cita-wrapper .citas-calendar-period__select {
+  display: block;
+  min-width: 86px;
+  height: 32px;
+  padding: 0 28px 0 8px;
+  border: 1px solid #d7e3ef;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #294466;
+  font-size: 11px;
+  font-weight: 700;
+  appearance: none;
+  cursor: pointer;
+}
+
+.cita-wrapper .citas-calendar-period__field svg {
+  position: absolute;
+  right: 8px;
+  width: 13px;
+  height: 13px;
+  pointer-events: none;
+}
+
+.cita-wrapper .citas-calendar-period__field .select2-container {
+  width: 86px !important;
+}
+
+.cita-wrapper .citas-calendar-period__field--month .select2-container {
+  width: 126px !important;
+}
+
+.cita-wrapper .citas-calendar-period__field .select2-selection--single {
+  height: 32px !important;
+  border: 1px solid #d7e3ef !important;
+  border-radius: 5px !important;
+  background: #ffffff !important;
+}
+
+.cita-wrapper .citas-calendar-period__field .select2-selection__rendered {
+  padding-left: 8px !important;
+  padding-right: 26px !important;
+  color: #294466 !important;
+  font-family: Inter, Arial, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 30px !important;
+}
+
+.cita-wrapper .citas-calendar-period__field .select2-selection__arrow {
+  height: 30px !important;
+  right: 4px !important;
+}
+
+.cita-wrapper .citas-month-layout .citas-calendar-content {
+  min-width: 0 !important;
+  padding: 0;
+}
+
+.cita-wrapper .citas-month-grid {
+  min-height: 100%;
+  border-color: #dbe6f1;
+}
+
+.cita-wrapper .citas-month-weekday {
+  padding: 10px 4px;
+  border-color: #dbe6f1;
+  background: #e8f3ff;
+  color: #244166;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cita-wrapper .citas-month-cell {
+  min-height: 52px !important;
+  border-color: #dfe8f2;
+  background: #ffffff;
+  transition: background-color 0.18s ease;
+}
+
+.cita-wrapper .citas-month-cell.is-outside-month {
+  background: #fafcff;
+}
+
+.cita-wrapper .citas-month-cell.is-selected {
+  background: #1985ec;
+}
+
+.cita-wrapper .citas-month-day-form,
+.cita-wrapper .citas-month-day-button {
+  width: 100%;
+  height: 100%;
+}
+
+.cita-wrapper .citas-month-day-button {
+  display: block;
+  text-align: left;
+  padding: 7px 8px;
+  border: 0;
+  background: transparent;
+  color: #2e4b71;
+  cursor: pointer;
+  font-family: Inter, Arial, sans-serif;
+  width: 100%;
+  height: 100%;
+}
+
+.cita-wrapper .citas-month-day-button:hover {
+  background: #f1f7ff;
+}
+
+.cita-wrapper .citas-month-cell.is-selected .citas-month-day-button:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.cita-wrapper .citas-month-day-button__number {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.cita-wrapper
+  .citas-month-cell.is-outside-month
+  .citas-month-day-button__number {
+  color: #b4c1d1;
+}
+
+.cita-wrapper .citas-month-cell.is-selected .citas-month-day-button__number {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.cita-wrapper .citas-month-capacity {
+  display: inline-flex;
+  min-width: 31px;
+  padding: 3px 6px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  margin-top: -5px;
+}
+
+.cita-wrapper .citas-month-capacity--disponibles {
+  background: #d7f8e7;
+  color: #078557;
+}
+
+.cita-wrapper .citas-month-capacity--limitados {
+  background: #fff0ca;
+  color: #c77600;
+}
+
+.cita-wrapper .citas-month-capacity--sin-cupos {
+  background: #ffe0e2;
+  color: #d72d35;
+}
+
+body.dark-mode .cita-wrapper .citas-available-slots-card,
+body.dark-mode .cita-wrapper .citas-month-cell,
+body.dark-mode .cita-wrapper .citas-calendar-period__select {
+  border-color: #294a70;
+  background: #122442;
+}
+
+body.dark-mode .cita-wrapper .citas-available-slots-card__header,
+body.dark-mode .cita-wrapper .citas-month-weekday {
+  border-color: #294a70;
+  background: #10203b;
+  color: #edf5ff;
+}
+
+body.dark-mode .cita-wrapper .citas-available-slots-card__header h3,
+body.dark-mode .cita-wrapper .citas-month-layout .citas-calendar-header h2 {
+  color: #edf5ff;
+}
+
+body.dark-mode .cita-wrapper .citas-month-cell.is-outside-month {
+  background: #0e1d34;
+}
+
+body.dark-mode .cita-wrapper .citas-month-cell.is-selected {
+  background: #176ac0;
+}
+
+body.dark-mode .cita-wrapper .citas-available-slot {
+  background: #1e293b !important;
+  background-image: none !important;
+  color: #cbd5e1 !important;
+}
+
+body.dark-mode .cita-wrapper .citas-available-slot__top strong {
+  color: #f8fafc !important;
+}
+
+body.dark-mode .cita-wrapper .citas-occupied-slot.border-l-red-500 {
+  background: #450a0a !important;
+  /* Red for occupied */
+  background-image: none !important;
+}
+
+body.dark-mode .cita-wrapper .citas-occupied-slot.border-l-orange-500 {
+  background: #7c2d12 !important;
+  /* Orange for additional */
+  background-image: none !important;
+}
+
+body.dark-mode .cita-wrapper .citas-available-slot span.font-semibold {
+  color: #ffffff !important;
+}
+
+@media (max-width: 900px) {
+  .cita-wrapper .citas-month-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cita-wrapper .citas-month-layout .citas-calendar,
+  .cita-wrapper .citas-available-slots-card {
+    height: 450px;
+  }
+
+  .cita-wrapper .citas-available-slots-card__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    align-content: start;
+    overflow-y: auto;
+  }
+}
+
+.cita-wrapper .citas-month-turn-label {
+  font-size: 8.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #64748b;
+  background: transparent;
+}
+
+.cita-wrapper .citas-month-cell.is-selected .citas-month-turn-label {
+  color: #ffffff;
+}
+
+body.dark-mode .cita-wrapper .citas-month-turn-label {
+  color: #94a3b8;
+}
+
+body.dark-mode
+  .cita-wrapper
+  .citas-month-cell.is-selected
+  .citas-month-turn-label {
+  color: #ffffff;
+}
+
+/* CSS Separated from citas.php inline styles */
+
+.cita-wrapper .calendar-legend {
+  color: #526783;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Clases para reemplazar cuadrículas dinámicas sin usar Tailwind no compilado */
+.citas-form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.citas-form-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+}
+
+.cita-wrapper .calendar-legend__dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.cita-wrapper .status-dot--available {
+  background-color: #10b981;
+}
+
+.cita-wrapper .status-dot--limited {
+  background-color: #f59e0b;
+}
+
+.cita-wrapper .status-dot--full {
+  background-color: #ef4444;
+}
+
+.cita-wrapper .status-dot--none {
+  background-color: #94a3b8;
+}
+
+.cita-wrapper .citas-calendar-summary__details {
+  justify-content: space-between;
+  display: flex;
+  width: 100%;
+}
+
+.cita-wrapper .citas-calendar-summary__details-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cita-wrapper .citas-calendar-summary__placeholder {
+  color: #94a3b8;
+}
+
+.cita-wrapper .empty-state-container--calendar {
+  min-height: 180px;
+}
+
+.cita-wrapper .empty-state-cell--table {
+  padding: 15px;
+}
+
+.cita-wrapper .empty-state-container--table {
+  min-height: 80px;
+}
+
+/* Menú contextual para citas */
+.cita-ctx-menu {
+  font-family: Inter, system-ui, sans-serif;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  padding: 4px 0;
+  min-width: 220px;
+}
+
+.cita-ctx-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 16px;
+  color: #334155;
+  font-size: 13.5px;
+  font-weight: 600;
+  background: transparent;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.cita-ctx-item:hover {
+  background-color: #f1f5f9;
+}
+
+.cita-ctx-item i {
+  stroke-width: 2.5;
+  width: 18px;
+  height: 18px;
+  color: #4b6b88;
+}
+
+.cita-ctx-divider {
+  height: 1px;
+  background-color: #e5e7eb;
+  margin: 2px 12px;
+}
+
+/* Context Menu Dark Mode */
+body.dark-mode .cita-ctx-menu {
+  background-color: #122442 !important;
+  border-color: #274365 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .cita-ctx-item {
+  color: #e2e8f0;
+}
+
+body.dark-mode .cita-ctx-item:hover {
+  background-color: #1e3a5f;
+}
+
+body.dark-mode .cita-ctx-item i {
+  color: #94a3b8;
+}
+
+body.dark-mode .cita-ctx-divider {
+  background-color: #274365;
+}
+
+/* Fixes for Select2 in Dark Mode */
+body.dark-mode
+  .cita-wrapper
+  .select2-container--citas-select
+  .select2-selection--single {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+
+body.dark-mode
+  .cita-wrapper
+  .select2-container--citas-select
+  .select2-selection--single
+  .select2-selection__rendered {
+  color: #e2e8f0 !important;
+}
+
+body.dark-mode .select2-dropdown {
+  background-color: #122442 !important;
+  border-color: #294a70 !important;
+}
+
+body.dark-mode .select2-search__field {
+  background-color: #0e1d34 !important;
+  border-color: #294a70 !important;
+  color: #e2e8f0 !important;
+}
+
+body.dark-mode .select2-container--citas-select .select2-results__option {
+  color: #cbd5e1 !important;
+}
+
+body.dark-mode
+  .select2-container--citas-select
+  .select2-results__option--highlighted[aria-selected],
+body.dark-mode
+  .select2-container--citas-select
+  .select2-results__option--highlighted {
+  background-color: #1e3a5f !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode
+  .select2-container--citas-select
+  .select2-results__option[aria-selected="true"] {
+  background-color: #176ac0 !important;
+  color: #ffffff !important;
+}
+
+.cita-ctx-item.hidden,
+.cita-ctx-divider.hidden {
+  display: none !important;
+}
+
+/* Ocultar el icono nativo de reloj en los inputs type time */
+input[type="time"]::-webkit-calendar-picker-indicator {
+  display: none;
+  -webkit-appearance: none;
+}
+
+/* Cancellation history remains visible without occupying a calendar slot. */
+.cita-item--cancelada .patient-name { color: #b91c1c; }
+.dark-mode .cita-item--cancelada .patient-name { color: #fca5a5; }
+
+/* Interconsultas C.E.: estructura del modal de ficha y tabla de Citas. */
+#cita-interconsultas-dialog { position: fixed; inset: 0; margin: auto; padding: 0; width: min(820px, calc(100vw - 32px)); max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); overflow: hidden; }
+#cita-interconsultas-dialog[open] { display: flex; flex-direction: column; }
+#cita-interconsultas-dialog::backdrop { background: rgba(15, 23, 42, .6); backdrop-filter: blur(4px); }
+#cita-interconsultas-dialog .cita-interconsultas-body { min-height: 0; }
+#cita-interconsultas-dialog .cita-interconsultas-patient { padding: 12px; gap: 12px; }
+#cita-interconsultas-avatar { width: 64px; height: 64px; flex: 0 0 64px; }
+#cita-interconsultas-avatar img { width: 100%; height: 100%; object-fit: cover; }
+#cita-interconsultas-dialog .cita-panel { margin: 0; border-radius: 8px; overflow: hidden; }
+#cita-interconsultas-dialog .cita-panel-heading { gap: 12px; flex-wrap: wrap; }
+#cita-interconsultas-dialog .citas-table { min-width: 690px; white-space: nowrap; }
+#cita-interconsultas-dialog .table-header-cell, #cita-interconsultas-dialog .table-cell { padding-left: 14px; padding-right: 14px; }
+#cita-interconsultas-dialog .table-footer-pagination { flex-wrap: wrap; gap: 12px; }
+#cita-interconsultas-dialog .search-input { max-width: 100%; }
+@media (max-width: 600px) { #cita-interconsultas-dialog .cita-interconsultas-body { padding: 14px; } #cita-interconsultas-dialog .cita-panel-heading, #cita-interconsultas-dialog .table-footer-pagination { padding: 12px; } #cita-interconsultas-dialog .search-form, #cita-interconsultas-dialog .search-input { width: 100%; } }
+
+/* Distribución exclusiva de la búsqueda de pacientes en nueva cita. */
+#nueva-cita-container .cita-filtros-nombres {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+#nueva-cita-container .cita-filtros-nombres > *,
+#nueva-cita-container .cita-filtros-identidad > * { min-width: 0; }
+#nueva-cita-container .cita-filtro-opciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 60px;
+  padding: 16px 17px;
+  border: 1px solid #e2e2e2;
+  border-radius: 14px;
+  background: #eef2f7;
+  margin-bottom: 16px;
+}
+#nueva-cita-container .cita-filtro-opcion {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #334155;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#nueva-cita-container .cita-filtro-check {
+  appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  place-content: center;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  border: 1.5px solid #94a3b8;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+  margin: 0;
+}
+#nueva-cita-container .cita-filtro-check:checked {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+#nueva-cita-container .cita-filtro-check:checked::after {
+  content: '';
+  width: 5px;
+  height: 9px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+#nueva-cita-container .cita-filtro-check:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+body.dark-mode #nueva-cita-container .cita-filtro-opciones {
+  background: #1e293b;
+  border-color: #475569;
+}
+body.dark-mode #nueva-cita-container .cita-filtro-opcion {
+  color: #cbd5e1;
+}
+body.dark-mode #nueva-cita-container .cita-filtro-check:not(:checked) {
+  background: #0f172a;
+}
+@media (max-width: 900px) {
+  #nueva-cita-container .cita-filtros-nombres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 540px) {
+  #nueva-cita-container .cita-filtros-nombres { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Afiliación SIS: tres campos compactos bajo una sola etiqueta. */
+#nueva-cita-container .cita-filtros-afiliacion {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 450px);
+  justify-content: start;
+}
+#nueva-cita-container .cita-afiliacion-campos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#nueva-cita-container .cita-afiliacion-campos > *,
+#nueva-cita-container .cita-afiliacion-grupo { min-width: 0; }
+@media (max-width: 700px) {
+  #nueva-cita-container .cita-filtros-afiliacion { grid-template-columns: minmax(0, 1fr); }
+  #nueva-cita-container .cita-afiliacion-grupo { max-width: 450px; }
+}
+
+/* Dimensiones específicas del modal SIS; estructura visual estándar del sistema. */
+.cita-sis-content { width: min(800px, calc(100% - 32px)); max-height: calc(100dvh - 32px); }
+#cita-sis-captcha-img { max-width: 100%; max-height: 110px; object-fit: contain; }
+#cita-sis-resultados button { text-align: left; white-space: normal; }
+
+/* Primera fila: los tres controles permanecen juntos en todas las modalidades. */
+#nueva-cita-container .cita-filtros-primera-fila {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  min-width: 0;
+  padding: 3px;
+  margin: -3px;
+}
+#nueva-cita-container #cita-sis-modalidad-wrap {
+  display: flex;
+  flex: 0 1 420px;
+  min-width: 240px;
+  align-items: flex-end;
+}
+#nueva-cita-container #cita-sis-modalidad-wrap.hidden { display: none; }
+#nueva-cita-container #cita-sis-modalidad-wrap:has(#cita-buscar-personal-slot:not(.hidden)) {
+  flex-basis: 520px;
+  min-width: 330px;
+}
+#nueva-cita-container #cita-sis-modalidad-wrap > :first-child {
+  flex: 1 1 0;
+  max-width: 420px;
+  min-width: 0;
+}
+#nueva-cita-container #cita-buscar-personal-slot { flex: 0 0 auto; }
+#nueva-cita-container .cita-filtros-primera-fila > .cita-filtros-identidad {
+  display: grid;
+  flex: 1 1 100%;
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  min-width: 0;
+  width: 100%;
+}
+#nueva-cita-container .cita-filtros-primera-fila input { min-width: 0; }
+
+@media (max-width: 900px) {
+  #nueva-cita-container .cita-filtros-primera-fila > .cita-filtros-identidad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 540px) {
+  #nueva-cita-container .cita-filtros-primera-fila > .cita-filtros-identidad { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Consulta SIS: distribución propia, conservando los controles compartidos. */
+#cita-sis-faltantes .cita-sis-fields {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 22px 20px;
+  padding: 24px 24px 32px;
+  box-sizing: border-box;
+  align-items: start;
+}
+#cita-sis-faltantes .cita-sis-fields > *,
+#cita-sis-faltantes .cita-sis-fields > * > div { min-width: 0; }
+#cita-sis-faltantes .cita-sis-fields > .hidden { display: none; }
+#cita-sis-dialog .cita-sis-fields label,
+#cita-sis-dialog .cita-sis-security-grid label { display: block; margin: 0 0 8px; line-height: 20px; }
+#cita-sis-dialog .cita-sis-fields label + div,
+#cita-sis-dialog .cita-sis-security-grid label + div { height: 45px; box-sizing: border-box; min-width: 0; }
+#cita-sis-dialog .cita-sis-fields input,
+#cita-sis-dialog .cita-sis-security-grid input { min-width: 0; flex: 1 1 0; }
+/* Los campos de solo lectura conservan la apariencia de los editables. */
+#cita-sis-dialog .cita-sis-fields label + div { background-color: #fff !important; }
+#cita-sis-dialog .cita-sis-fields input { background-color: transparent !important; color: #243b5e !important; opacity: 1 !important; -webkit-text-fill-color: #243b5e; }
+body.dark-mode #cita-sis-dialog .cita-sis-fields label + div,
+.dark #cita-sis-dialog .cita-sis-fields label + div { background-color: #0f172a !important; }
+body.dark-mode #cita-sis-dialog .cita-sis-fields input,
+.dark #cita-sis-dialog .cita-sis-fields input { color: #e2e8f0 !important; -webkit-text-fill-color: #e2e8f0; }
+#cita-sis-dialog .cita-sis-fields input::placeholder { -webkit-text-fill-color: initial; }
+#cita-sis-dialog .cita-sis-fields input[readonly] { cursor: default; }
+#cita-sis-faltantes .cita-sis-fields > * { grid-column: span 2; }
+#cita-sis-faltantes .cita-sis-fields > #cita-sis-busqueda-wrap,
+#cita-sis-faltantes .cita-sis-fields > #cita-sis-tipo-wrap { grid-column: span 3; }
+#cita-sis-faltantes .cita-sis-fields[data-modo="ce"] > #cita-sis-documento-wrap,
+#cita-sis-faltantes .cita-sis-fields[data-modo="ce"] > #cita-sis-fecha-wrap { grid-column: span 3; }
+#cita-sis-faltantes .cita-sis-fields[data-modo="personal"] > #cita-sis-busqueda-wrap { grid-column: span 4; }
+#cita-sis-dialog #cita-sis-fecha { margin-left: 0; }
+#cita-sis-dialog [hidden] { display: none !important; }
+#cita-sis-dialog .cita-sis-security-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+#cita-sis-dialog .cita-sis-security-grid > * { min-width: 0; }
+@media (max-width: 600px) {
+  #cita-sis-faltantes .cita-sis-fields,
+  #cita-sis-dialog .cita-sis-security-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  #cita-sis-faltantes .cita-sis-fields { padding: 20px; }
+  #cita-sis-faltantes .cita-sis-fields[data-modo] > * { grid-column: 1 / -1 !important; }
+}
+
+#cita-sis-dialog #cita-sis-faltantes > .cita-sis-fields { padding-bottom: 32px !important; }
+
+/* SIS: evitar compresión de las tarjetas al cargar el CAPTCHA. */
+#cita-sis-dialog .cita-sis-content > .overflow-y-auto {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: auto;
+}
+#cita-sis-dialog .cita-sis-content > .overflow-y-auto > section {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+/* CAPTCHA compacto: mantener su espacio durante la carga, sin filas vacías. */
+#cita-sis-dialog .cita-sis-content > .overflow-y-auto {
+  padding: 16px 18px;
+  gap: 16px;
+  scrollbar-gutter: auto;
+}
+#cita-sis-dialog .cita-sis-content > .overflow-y-auto > section:has(.cita-sis-security-grid) > .card-header-bg {
+  padding: 10px 20px;
+}
+#cita-sis-dialog .cita-sis-content > .overflow-y-auto > section:has(.cita-sis-security-grid) > .card-header-bg + div {
+  padding: 18px 20px;
+  gap: 8px;
+}
+#cita-sis-dialog .cita-sis-security-grid > :first-child {
+  position: relative;
+  padding-top: 64px;
+  min-width: 0;
+}
+#cita-sis-dialog #cita-sis-captcha-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 160px;
+  height: 64px;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+#cita-sis-dialog #cita-sis-renovar { margin-top: 4px; }
+#cita-sis-dialog #cita-sis-mensaje { margin: 0; }
+#cita-sis-dialog #cita-sis-mensaje:empty,
+#cita-sis-dialog #cita-sis-resultados:empty { display: none; }
+
+/* Cita: distribución de programación y financiamiento. */
+#cita-panel-cita .cita-datos-card{background:transparent;}
+#cita-panel-cita .cita-datos-finanzas{border-color:#93c5fd;}
+.dark-mode #cita-panel-cita .cita-datos-finanzas,.dark #cita-panel-cita .cita-datos-finanzas{border-color:#3b82f6;}
+.cita-datos-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:start;}
+.cita-datos-grid-1,.cita-datos-grid-2,.cita-datos-grid-3,.cita-datos-grid-5,.cita-datos-grid-half,.cita-datos-grid-consulta{display:grid;align-items:end;grid-template-columns:minmax(0,1fr);}
+.cita-datos-grid-2{grid-template-columns:repeat(2,minmax(0,1fr));}
+.cita-datos-grid-3{grid-template-columns:repeat(3,minmax(0,1fr));}
+.cita-datos-check{display:flex;align-items:center;gap:8px;min-height:45px;color:inherit;font-size:13.5px;}
+.cita-datos-grid-5{grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr)) minmax(0,1.15fr);}
+.cita-datos-grid-half{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+.cita-datos-grid-consulta{grid-template-columns:minmax(0,2fr) minmax(0,1fr);}
+.cita-datos-layout :is(.cita-datos-grid-5,.cita-datos-grid-half,.cita-datos-grid-consulta,.cita-datos-grid-2)>*{min-width:0;}
+.cita-datos-grid-5 input{min-width:0;}
+@media(max-width:1250px){.cita-datos-grid-5{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:1100px){.cita-datos-layout{grid-template-columns:minmax(0,1fr);}}
+@media(max-width:640px){.cita-datos-grid-2,.cita-datos-grid-3,.cita-datos-grid-5,.cita-datos-grid-half,.cita-datos-grid-consulta{grid-template-columns:minmax(0,1fr);}}
+
+/* Citas: separación simétrica de las pestañas respecto a los cards. */
+#nueva-cita-container .ce-tabs-scroll-wrapper {
+  padding-bottom: 0;
+}
+
+/* RENIPRESS: únicamente distribución del selector; la tabla usa los estilos existentes. */
+#cita-estab-dialog .cita-estab-body { flex: 0 1 auto; min-height: 0; overflow: hidden; }
+#cita-estab-dialog .cita-estab-fields { display: grid; grid-template-columns: minmax(120px, 1fr) minmax(0, 1.9fr) max-content; gap: 12px; max-width: 90%; }
+#cita-estab-dialog .cita-estab-fields > div { min-width: 0; }
+#cita-estab-dialog .cita-panel { flex: 0 1 auto; min-height: 0; margin: 0; }
+
+@media (max-width: 760px) {
+  #cita-estab-dialog .cita-estab-fields { max-width: 100%; grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Distribución de datos complementarios: número de hijo de dos dígitos. */
+@media (min-width: 769px) {
+  #nueva-cita-container .cita-complementarios-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(120px, .55fr) minmax(0, 1.45fr);
+  }
+  #nueva-cita-container .cita-complementarios-grid > * { min-width: 0; }
+}

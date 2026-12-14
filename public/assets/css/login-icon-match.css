@@ -1,36 +1,37 @@
 .login-card .input-icon {
-    width: 28px;
-    height: 22px;
-    flex: 0 0 28px;
-    background-position: center;
-    background-size: 22px 22px;
-    background-repeat: no-repeat;
+  width: 28px;
+  height: 22px;
+  flex: 0 0 28px;
+  background-position: center;
+  background-size: 22px 22px;
+  background-repeat: no-repeat;
 }
 
 .login-card .input-icon svg {
-    visibility: hidden;
+  visibility: hidden;
 }
 
 .login-card .input-wrap:has(input[name="username"]) .input-icon {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='8' r='3.5' fill='none' stroke='%23647892' stroke-width='1.8'/%3E%3Cpath d='M4.5 20c.7-3.4 3.1-5.2 7.5-5.2s6.8 1.8 7.5 5.2' fill='none' stroke='%23647892' stroke-width='1.8'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='8' r='3.5' fill='none' stroke='%23647892' stroke-width='1.8'/%3E%3Cpath d='M4.5 20c.7-3.4 3.1-5.2 7.5-5.2s6.8 1.8 7.5 5.2' fill='none' stroke='%23647892' stroke-width='1.8'/%3E%3C/svg%3E");
 }
 
 .login-card .input-wrap:has(input[name="password"]) .input-icon,
 .login-card .input-wrap:has(input[name="password_confirmation"]) .input-icon {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='10' width='14' height='10' rx='2' fill='none' stroke='%23647892' stroke-width='1.8'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3' fill='none' stroke='%23647892' stroke-width='1.8'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='10' width='14' height='10' rx='2' fill='none' stroke='%23647892' stroke-width='1.8'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3' fill='none' stroke='%23647892' stroke-width='1.8'/%3E%3C/svg%3E");
 }
 
 .login-card .input-wrap input {
-    padding-left: 0;
+  padding-left: 0;
 }
 
 .login-card .toggle-password {
-    width: 28px;
-    height: 22px;
-    padding: 0;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.5 12s3.4-5 9.5-5 9.5 5 9.5 5-3.4 5-9.5 5-9.5-5-9.5-5Z' fill='none' stroke='%23647892' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='12' r='2.5' fill='none' stroke='%23647892' stroke-width='1.8'/%3E%3C/svg%3E") center/22px 22px no-repeat;
+  width: 28px;
+  height: 22px;
+  padding: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.5 12s3.4-5 9.5-5 9.5 5 9.5 5-3.4 5-9.5 5-9.5-5-9.5-5Z' fill='none' stroke='%23647892' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='12' r='2.5' fill='none' stroke='%23647892' stroke-width='1.8'/%3E%3C/svg%3E")
+    center/22px 22px no-repeat;
 }
 
 .login-card .toggle-password svg {
-    visibility: hidden;
+  visibility: hidden;
 }

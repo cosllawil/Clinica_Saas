@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../components/form_components.php';
 // En DashboardController.php lo llame $sedesData
 ?>
-<div class="sede-wrapper" id="perfil-container" data-is-superadmin="<?= ($_SESSION['tipo_usuario'] ?? '') === 'SUPERADMIN' ? 'true' : 'false' ?>">
+<div class="sede-wrapper" id="perfil-container" data-flash-error="<?= htmlspecialchars(json_encode($flashError ?? null, JSON_INVALID_UTF8_SUBSTITUTE), ENT_QUOTES, 'UTF-8') ?>" data-is-superadmin="<?= ($_SESSION['tipo_usuario'] ?? '') === 'SUPERADMIN' ? 'true' : 'false' ?>">
     <div class="perfil-page-banner">
         <div class="perfil-page-banner__pattern" aria-hidden="true"></div>
         <div class="perfil-page-banner__content">
@@ -37,7 +37,8 @@ require_once __DIR__ . '/../components/form_components.php';
                 <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Visualiza y gestiona las sucursales registradas en el sistema.</p>
             </div>
 
-            <div class="mb-6 flex items-center gap-3">
+            <div class="border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-[#0f172a] p-4 min-w-0">
+<div class="table-action-toolbar mb-6 flex items-center gap-3">
                 <a href="/Clinica_Saas/sedes/crear-nueva" id="btn-crear-sede" class="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-[14.5px] font-bold py-2 px-4 rounded-lg shadow-lg shadow-blue-500/40 transition-all">
                     <i data-lucide="plus-circle" class="w-[18px] h-[18px] stroke-[2.5]"></i>
                     Crear Sede
@@ -173,6 +174,7 @@ require_once __DIR__ . '/../components/form_components.php';
                 </div>
 
             </article>
+</div>
 
         </div>
     </div>

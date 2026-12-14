@@ -7,7 +7,6 @@ $data = $view['data'];
 $errors = $view['errors'];
 $complete = $view['complete'];
 ?>
-
 <!doctype html>
 <html lang="es">
 
@@ -16,18 +15,18 @@ $complete = $view['complete'];
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>CliniSaaS | Sistema Clínico</title>
     <link rel="icon" href="/Clinica_Saas/public/assets/img/favicon.png">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/login.css?v=4">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/icons.css?v=3">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/particles.css?v=3">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/register-wizard.css?v=11">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/auth-form.css?v=7">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/register-layout-fix.css?v=1">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/page-loader.css">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/ruc-lookup.css?v=2">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/validation-modal.css?v=1">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/autofill-fix.css?v=1">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/app.css?v=2.0">
-    <script defer src="/Clinica_Saas/public/assets/js/register-wizard.js?v=213"></script>
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/login.css?v=<?= assetVersion('public/assets/css/login.css') ?>">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/icons.css?v=<?= assetVersion('public/assets/css/icons.css') ?>">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/particles.css?v=<?= assetVersion('public/assets/css/particles.css') ?>">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/register-wizard.css?v=<?= assetVersion('public/assets/css/register-wizard.css') ?>">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/auth-form.css?v=<?= assetVersion('public/assets/css/auth-form.css') ?>">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/register-layout-fix.css?v=<?= assetVersion('public/assets/css/register-layout-fix.css') ?>">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/page-loader.css?v=<?= assetVersion('public/assets/css/page-loader.css') ?>">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/ruc-lookup.css?v=<?= assetVersion('public/assets/css/ruc-lookup.css') ?>">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/validation-modal.css?v=<?= assetVersion('public/assets/css/validation-modal.css') ?>">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/autofill-fix.css?v=<?= assetVersion('public/assets/css/autofill-fix.css') ?>">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/app.css?v=<?= assetVersion('public/assets/css/app.css') ?>">
+    <script defer src="/Clinica_Saas/public/assets/js/register-wizard.js?v=<?= assetVersion('public/assets/js/register-wizard.js') ?>"></script>
 </head>
 
 <body>
@@ -62,7 +61,6 @@ $complete = $view['complete'];
                     ?>
                     <h1 class="mb-1 font-semibold text-gray-800 text-title-xm dark:text-white/90 sm:text-title-md">¡Tu clínica ha sido creada <span style="color: #145a9e;">con éxito!</span></h1>
                     <p>Tu prueba gratuita de <span style="color: #0d9488; font-weight: 600;">15 días</span> ya está activa.</p>
-
                     <div style="display: flex; align-items: center; justify-content: center; gap: 16px; background-color: #f0fdfa; border: 1px solid #ccfbf1; border-radius: 12px; padding: 16px 24px; max-width: 480px; margin: 25px auto 15px auto;">
                         <div style="flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; background-color: #ccfbf1; border-radius: 50%; color: #0d9488;">
                             <svg style="width: 24px; height: 24px;" fill="currentColor" viewBox="0 0 20 20">
@@ -74,7 +72,6 @@ $complete = $view['complete'];
                             <p style="margin: 0; padding: 0; font-size: 13px; color: inherit;">Te avisaremos antes de que termine.</p>
                         </div>
                     </div>
-
                     <div class="auth-form" style="overflow: visible !important; padding-bottom: 10px;">
                         <button class="submit" type="button" onclick="window.location.href='/Clinica_Saas/'" style="width: 100%;">
                             Ingresar al Portal <span style="position: relative; top: -1px;">→</span>
@@ -96,8 +93,8 @@ $complete = $view['complete'];
                         });
                     </script>
                 <?php endif; ?>
-
                 <form class="auth-form step-<?= $step ?>" method="post" autocomplete="off" data-register-form>
+                    <input type="hidden" name="_csrf" value="<?= htmlspecialchars(Csrf::token(), ENT_QUOTES, 'UTF-8') ?>">
                     <input type="hidden" name="step" value="<?= $step ?>">
                     <?php if ($step === 1): ?>
                         <div class="wizard-grid">
@@ -157,10 +154,9 @@ $complete = $view['complete'];
                             <span>Módulos: <strong>Todos los módulos</strong></span>
                         </div>
                     <?php endif; ?>
-
                     <button class="wizard-button" type="submit">
                         <?= $step === 4 ? 'Activar prueba gratuita' : 'Continuar' ?>
-                        <span>→</span>
+                        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
                     </button>
                 </form>
             <?php endif; ?>
@@ -188,8 +184,8 @@ $complete = $view['complete'];
             </div>
         </div>
     </div>
-    <script src="/Clinica_Saas/public/assets/js/particles.js"></script>
-    <script src="/Clinica_Saas/public/assets/js/page-loader.js"></script>
+    <script src="/Clinica_Saas/public/assets/js/particles.js?v=<?= assetVersion('public/assets/js/particles.js') ?>"></script>
+    <script src="/Clinica_Saas/public/assets/js/page-loader.js?v=<?= assetVersion('public/assets/js/page-loader.js') ?>"></script>
 </body>
 
 </html>

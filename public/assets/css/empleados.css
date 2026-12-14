@@ -1,0 +1,471 @@
+#btn-crear-empleado {
+    text-decoration: none;
+}
+
+#desactivar-empleado-modal-content .employee-status-icon--danger {
+    background-color: #fef2f2;
+    border-color: #fecaca;
+    color: #ef4444;
+}
+
+#desactivar-empleado-modal-content .employee-status-icon--success {
+    background-color: #ecfdf5;
+    border-color: #a7f3d0;
+    color: #059669;
+}
+
+body.dark-mode #desactivar-empleado-modal-content .employee-status-icon--danger {
+    background-color: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.3);
+    color: #f87171;
+}
+
+body.dark-mode #desactivar-empleado-modal-content .employee-status-icon--success {
+    background-color: rgba(16, 185, 129, 0.1);
+    border-color: rgba(16, 185, 129, 0.3);
+    color: #34d399;
+}
+
+#btn-editar-empleado,
+#btn-editar-area {
+    color: white;
+    box-shadow: none;
+    border: none;
+}
+
+#btn-editar-empleado {
+    background-color: #f59e0b;
+}
+
+#btn-editar-area {
+    background-color: #f59e0b;
+}
+
+#btn-editar-empleado:not([disabled]):hover {
+    background-color: #d97706 !important;
+}
+
+#btn-editar-area:not([disabled]):hover {
+    background-color: #d97706 !important;
+}
+
+#btn-editar-empleado[disabled],
+#btn-editar-area[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+
+.dark-mode #btn-editar-empleado,
+.dark-mode #btn-editar-area {
+    background-color: #f59e0b;
+}
+
+.dark-mode #btn-editar-area {
+    background-color: #f59e0b;
+}
+
+.dark-mode #btn-editar-empleado:not([disabled]):hover {
+    background-color: #d97706;
+}
+
+.dark-mode #btn-editar-area:not([disabled]):hover {
+    background-color: #d97706 !important;
+}
+
+.dark-mode #btn-editar-empleado[disabled],
+.dark-mode #btn-editar-area[disabled] {
+    opacity: 0.4;
+}
+
+#btn-desactivar-area {
+    background-color: #dc2626;
+    color: white;
+    box-shadow: none;
+}
+
+#btn-desactivar-area[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#btn-desactivar-area:not([disabled]):hover {
+    background-color: #b91c1c !important;
+}
+
+#btn-activar-area {
+    background-color: #059669;
+    color: white;
+    box-shadow: none;
+}
+
+#btn-activar-area[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#btn-activar-area:not([disabled]):hover {
+    background-color: #047857 !important;
+}
+
+/* Servicios: mismo grupo de acciones que Áreas. */
+#btn-editar-empleado,
+#btn-desactivar-empleado,
+#btn-activar-empleado,
+#btn-editar-medico,
+#btn-editar-servicio,
+#btn-desactivar-medico,
+#btn-desactivar-servicio,
+#btn-activar-medico,
+#btn-activar-servicio,
+#btn-editar-consultorio,
+#btn-desactivar-consultorio,
+#btn-activar-consultorio,
+#btn-editar-tarifa,
+#btn-editar-tipo-prestacion,
+#btn-desactivar-tarifa,
+#btn-activar-tarifa,
+#btn-editar-turno,
+#btn-desactivar-turno,
+#btn-activar-turno,
+#btn-editar-programacion,
+#btn-cancelar-programacion,
+#btn-reactivar-programacion {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 0.5rem;
+    color: #fff;
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    box-shadow: none;
+}
+
+#btn-editar-empleado,
+#btn-editar-medico,
+#btn-editar-servicio,
+#btn-editar-consultorio,
+#btn-editar-tarifa,
+#btn-editar-tipo-prestacion,
+#btn-editar-turno,
+#btn-editar-programacion {
+    background: #f59e0b;
+}
+
+#btn-desactivar-empleado,
+#btn-desactivar-medico,
+#btn-desactivar-servicio,
+#btn-desactivar-consultorio,
+#btn-desactivar-tarifa,
+#btn-desactivar-turno,
+#btn-cancelar-programacion {
+    background: #dc2626;
+}
+
+#btn-activar-empleado,
+#btn-activar-medico,
+#btn-activar-servicio,
+#btn-activar-consultorio,
+#btn-activar-tarifa,
+#btn-activar-turno,
+#btn-reactivar-programacion {
+    background: #059669;
+}
+
+#btn-editar-empleado[disabled],
+#btn-desactivar-empleado[disabled],
+#btn-activar-empleado[disabled],
+#btn-editar-medico[disabled],
+#btn-desactivar-medico[disabled],
+#btn-activar-medico[disabled],
+#btn-editar-servicio[disabled],
+#btn-desactivar-servicio[disabled],
+#btn-activar-servicio[disabled],
+#btn-editar-consultorio[disabled],
+#btn-desactivar-consultorio[disabled],
+#btn-activar-consultorio[disabled],
+#btn-editar-tarifa[disabled],
+#btn-editar-tipo-prestacion[disabled],
+#btn-desactivar-tarifa[disabled],
+#btn-activar-tarifa[disabled] {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#btn-editar-turno[disabled],
+#btn-desactivar-turno[disabled],
+#btn-activar-turno[disabled],
+#btn-editar-programacion[disabled],
+#btn-cancelar-programacion[disabled],
+#btn-reactivar-programacion[disabled] {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#btn-editar-empleado:not([disabled]):hover,
+#btn-editar-medico:not([disabled]):hover,
+#btn-editar-servicio:not([disabled]):hover,
+#btn-editar-consultorio:not([disabled]):hover,
+#btn-editar-tarifa:not([disabled]):hover,
+#btn-editar-tipo-prestacion:not([disabled]):hover,
+#btn-editar-turno:not([disabled]):hover,
+#btn-editar-programacion:not([disabled]):hover {
+    background: #d97706;
+}
+
+#btn-desactivar-empleado:not([disabled]):hover,
+#btn-desactivar-medico:not([disabled]):hover,
+#btn-desactivar-servicio:not([disabled]):hover,
+#btn-desactivar-consultorio:not([disabled]):hover,
+#btn-desactivar-tarifa:not([disabled]):hover,
+#btn-desactivar-turno:not([disabled]):hover,
+#btn-cancelar-programacion:not([disabled]):hover {
+    background: #b91c1c;
+}
+
+#btn-activar-empleado:not([disabled]):hover,
+#btn-activar-medico:not([disabled]):hover,
+#btn-activar-servicio:not([disabled]):hover,
+#btn-activar-consultorio:not([disabled]):hover,
+#btn-activar-tarifa:not([disabled]):hover,
+#btn-activar-turno:not([disabled]):hover,
+#btn-reactivar-programacion:not([disabled]):hover {
+    background: #047857;
+}
+
+#btn-editar-cargo,
+#btn-desactivar-cargo,
+#btn-activar-cargo {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: .5rem 1rem;
+    border: none;
+    border-radius: .5rem;
+    color: white;
+    font-size: 14.5px;
+    font-weight: 700;
+}
+
+#btn-editar-cargo {
+    background: #f59e0b;
+}
+
+#btn-desactivar-cargo {
+    background: #dc2626;
+}
+
+background: #047857;
+}
+
+#btn-editar-cargo,
+#btn-desactivar-cargo,
+#btn-activar-cargo {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: .5rem 1rem;
+    border: none;
+    border-radius: .5rem;
+    color: white;
+    font-size: 14.5px;
+    font-weight: 700;
+}
+
+#btn-editar-cargo {
+    background: #f59e0b;
+}
+
+#btn-desactivar-cargo {
+    background: #dc2626;
+}
+
+#btn-activar-cargo {
+    background: #059669;
+}
+
+#btn-editar-cargo[disabled],
+#btn-desactivar-cargo[disabled],
+#btn-activar-cargo[disabled] {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* Médico seleccionado: se diferencia claramente del resto de la tabla. */
+#medicos-list .paciente-item.selected>.table-cell {
+    background-color: #dbeafe !important;
+    color: #1e3a8a !important;
+}
+
+body.dark-mode #medicos-list .paciente-item.selected>.table-cell {
+    background-color: rgba(37, 99, 235, 0.22) !important;
+    color: #dbeafe !important;
+}
+
+/* Especialidad seleccionada: mismo resaltado, sin barra lateral. */
+#especialidades-list .paciente-item.selected>.table-cell {
+    background-color: #dbeafe !important;
+    color: #1e3a8a !important;
+}
+
+body.dark-mode #especialidades-list .paciente-item.selected>.table-cell {
+    background-color: rgba(37, 99, 235, 0.22) !important;
+    color: #dbeafe !important;
+}
+
+/* Programación médica seleccionada: mismo resaltado, sin barra lateral. */
+#programaciones-list .paciente-item.selected>.table-cell {
+    background-color: #dbeafe !important;
+    color: #1e3a8a !important;
+}
+
+body.dark-mode #programaciones-list .paciente-item.selected>.table-cell {
+    background-color: rgba(37, 99, 235, 0.22) !important;
+    color: #dbeafe !important;
+}
+
+/* Turno seleccionado: mismo resaltado, sin barra lateral. */
+#turnos-list .paciente-item.selected>.table-cell {
+    background-color: #dbeafe !important;
+    color: #1e3a8a !important;
+}
+
+body.dark-mode #turnos-list .paciente-item.selected>.table-cell {
+    background-color: rgba(37, 99, 235, 0.22) !important;
+    color: #dbeafe !important;
+}
+
+/* Consultorio seleccionado: mismo resaltado, sin barra lateral. */
+#consultorios-list .paciente-item.selected>.table-cell {
+    background-color: #dbeafe !important;
+    color: #1e3a8a !important;
+}
+
+body.dark-mode #consultorios-list .paciente-item.selected>.table-cell {
+    background-color: rgba(37, 99, 235, 0.22) !important;
+    color: #dbeafe !important;
+}
+
+/* Empleado y cargo seleccionados: mismo resaltado, sin barra lateral. */
+#empleados-list .paciente-item.selected>.table-cell,
+#cargos-list .paciente-item.selected>.table-cell {
+    background-color: #dbeafe !important;
+    color: #1e3a8a !important;
+}
+
+body.dark-mode #empleados-list .paciente-item.selected>.table-cell,
+body.dark-mode #cargos-list .paciente-item.selected>.table-cell {
+    background-color: rgba(37, 99, 235, 0.22) !important;
+    color: #dbeafe !important;
+}
+
+/* Área, servicio y tarifa seleccionados: mismo resaltado, sin barra lateral. */
+#areas-list .paciente-item.selected>.table-cell,
+#servicios-list .paciente-item.selected>.table-cell,
+#tarifas-list .paciente-item.selected>.table-cell {
+    background-color: #dbeafe !important;
+    color: #1e3a8a !important;
+}
+
+body.dark-mode #areas-list .paciente-item.selected>.table-cell,
+body.dark-mode #servicios-list .paciente-item.selected>.table-cell,
+body.dark-mode #tarifas-list .paciente-item.selected>.table-cell {
+    background-color: rgba(37, 99, 235, 0.22) !important;
+    color: #dbeafe !important;
+}
+
+/* --- Botones y estilos para Procedimientos y Diagnósticos --- */
+#btn-editar-procedimiento,
+#btn-editar-medicamento,
+#btn-desactivar-procedimiento,
+#btn-desactivar-medicamento,
+#btn-activar-procedimiento,
+#btn-activar-medicamento,
+#btn-editar-diagnostico,
+#btn-desactivar-diagnostico,
+#btn-activar-diagnostico {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 0.5rem;
+    color: #fff;
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    box-shadow: none;
+}
+
+#btn-editar-procedimiento,
+#btn-editar-medicamento,
+#btn-editar-diagnostico {
+    background: #f59e0b;
+}
+
+#btn-desactivar-procedimiento,
+#btn-desactivar-medicamento,
+#btn-desactivar-diagnostico {
+    background: #dc2626;
+}
+
+#btn-activar-procedimiento,
+#btn-activar-medicamento,
+#btn-activar-diagnostico {
+    background: #059669;
+}
+
+#btn-editar-procedimiento[disabled],
+#btn-editar-medicamento[disabled],
+#btn-desactivar-procedimiento[disabled],
+#btn-desactivar-medicamento[disabled],
+#btn-activar-procedimiento[disabled],
+#btn-activar-medicamento[disabled],
+#btn-editar-diagnostico[disabled],
+#btn-desactivar-diagnostico[disabled],
+#btn-activar-diagnostico[disabled] {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#btn-editar-procedimiento:not([disabled]):hover,
+#btn-editar-medicamento:not([disabled]):hover,
+#btn-editar-diagnostico:not([disabled]):hover {
+    background: #d97706;
+}
+
+#btn-desactivar-procedimiento:not([disabled]):hover,
+#btn-desactivar-medicamento:not([disabled]):hover,
+#btn-desactivar-diagnostico:not([disabled]):hover {
+    background: #b91c1c;
+}
+
+#btn-activar-procedimiento:not([disabled]):hover,
+#btn-activar-medicamento:not([disabled]):hover,
+#btn-activar-diagnostico:not([disabled]):hover {
+    background: #047857;
+}
+
+#procedimientos-list .paciente-item.selected>.table-cell,
+#medicamentos-list .paciente-item.selected>.table-cell,
+#diagnosticos-list .paciente-item.selected>.table-cell,
+#reniec-admin-list .paciente-item.selected>.table-cell {
+    background-color: #dbeafe !important;
+    color: #1e3a8a !important;
+}
+
+body.dark-mode #procedimientos-list .paciente-item.selected>.table-cell,
+body.dark-mode #medicamentos-list .paciente-item.selected>.table-cell,
+body.dark-mode #diagnosticos-list .paciente-item.selected>.table-cell,
+body.dark-mode #reniec-admin-list .paciente-item.selected>.table-cell {
+    background-color: rgba(37, 99, 235, 0.22) !important;
+    color: #dbeafe !important;
+}

@@ -63,7 +63,6 @@ final class RegisterController
                     require_once __DIR__ . '/../Services/MailService.php';
                     $mailService = new MailService();
                     $mailService->sendVerificationCode($data['email'], $code);
-
                     $session['register_step'] = 2;
                     header('Location: /Clinica_Saas/register');
                     exit;
@@ -85,7 +84,6 @@ final class RegisterController
                 try {
                     $service = new RegisterService();
                     $service->registerTenant($data);
-
                     $session['register_step'] = 4;
                     $session['register_complete'] = true;
                     header('Location: /Clinica_Saas/register');
@@ -106,5 +104,28 @@ final class RegisterController
             'errors' => $errors,
             'complete' => !empty($session['register_complete']),
         ];
+    }
+
+    public function consultaRUC(): void
+    {
+        header('Content-Type: application/json; charset=utf-8');
+
+        $input = json_decode(file_get_contents('php://input'), true);
+        $ruc = $input['ruc'] ?? $_POST['ruc'] ?? $_GET['ruc'] ?? '';
+
+        if (empty($ruc)) {
+            echo json_encode(['success' => false, 'message' => 'RUC no proporcionado.']);
+            return;
+        }
+
+        require_once __DIR__ . '/../Services/RucService.php';
+        $rucService = new RucService();
+
+        try {
+            $data = $rucService->consultarRuc($ruc);
+            echo json_encode(['success' => true, 'data' => $data]);
+        } catch (\Exception $e) {
+            echo json_encode(['success' => false, 'message' => $e->getMessage()]);
+        }
     }
 }

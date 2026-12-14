@@ -1,0 +1,85 @@
+.badge-pendiente {
+  background-color: #fef9c3;
+  color: #854d0e;
+}
+
+.badge-reembolsado {
+  background-color: #ede9fe;
+  color: #5b21b6;
+}
+
+.pagos-stats-section {
+  margin-bottom: 20px !important;
+}
+
+.pagos-stats-section .stat-card {
+  border: 0 !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+
+.pagos-stats-section .stat-card:nth-child(1) {
+  background: linear-gradient(135deg, #35b79e 0%, #079669 100%);
+}
+
+.pagos-stats-section .stat-card:nth-child(2) {
+  background: linear-gradient(135deg, #4f7df0 0%, #2854c7 100%);
+}
+
+.pagos-stats-section .stat-card:nth-child(3) {
+  background: linear-gradient(135deg, #ffb52e 0%, #f97316 100%);
+}
+
+.pagos-stats-section .stat-card:nth-child(4) {
+  background: linear-gradient(135deg, #8b7cf6 0%, #6536d7 100%);
+}
+
+.pagos-stats-section .stat-card small,
+.pagos-stats-section .stat-card strong,
+.pagos-stats-section .stat-card p {
+  color: #fff !important;
+}
+
+.pagos-stats-section .stat-card .stat-icon {
+  color: #fff !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.stat-icon-size {
+  width: 17px;
+  height: 17px;
+}
+
+.stat-text-paid {
+  color: #10b981;
+  font-weight: 500;
+}
+
+.stat-text-tx {
+  color: #3b82f6;
+  font-weight: 500;
+}
+
+.stat-text-pending {
+  color: #f59e0b;
+  font-weight: 500;
+}
+
+.stat-text-plan {
+  color: #8b5cf6;
+  font-weight: 500;
+}
+
+.stat-plan-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 20px;
+}
+
+.btn-admin-suscripcion {
+  text-decoration: none !important;
+}

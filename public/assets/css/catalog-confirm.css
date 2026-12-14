@@ -1,0 +1,36 @@
+/* Shared catalog confirmation dialogs. Scoped to avoid changing other alerts. */
+.catalog-overlay { background: rgba(31,41,55,.50); padding: 16px; }
+.catalog-overlay .catalog-dialog { box-sizing:border-box; width:100%; max-width:460px; padding:24px; background:#fff; border:1px solid #e2e8f0; border-radius:16px; color:#111827; max-height:calc(100vh - 32px); overflow:auto; }
+.catalog-dialog h3 {color:#111827;}
+.catalog-dialog .service-status-description {color:#6b7280;}
+.catalog-dialog .service-status-icon--danger {background:#fef2f2;border-color:#fecaca;color:#ef4444;}
+.catalog-dialog .service-status-icon--success {background:#ecfdf5;border-color:#a7f3d0;color:#059669;}
+.catalog-dialog .service-status-note {background:#fff8eb;border-color:#fde5b9;color:#b57c15;}
+.catalog-dialog .service-status-note p {color:#b57c15;}
+.catalog-dialog button {display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 24px;border-radius:8px;color:white;font-weight:500;white-space:nowrap;}
+.catalog-dialog button:disabled {opacity:.6;cursor:not-allowed;}
+.catalog-dialog .catalog-cancel {background:#0e5bc5;}
+.catalog-dialog .catalog-continue {background:#d1242f;}
+.catalog-dialog button svg {width:18px;height:18px;flex-shrink:0;}
+body.dark-mode .catalog-overlay .catalog-dialog {background:#122442;border-color:#274365;color:#f1f5f9;}
+body.dark-mode .catalog-dialog h3 {color:#f1f5f9;}
+body.dark-mode .catalog-dialog .service-status-description {color:#cbd5e1;}
+body.dark-mode .catalog-dialog .service-status-note {background:#382b18;border-color:#72501f;color:#fbbf24;}
+body.dark-mode .catalog-dialog .service-status-note p {color:#fbbf24;}
+@media(max-width:420px){.catalog-overlay .catalog-dialog{padding:18px}.catalog-dialog button{padding:8px 12px}.catalog-dialog .service-status-icon{width:42px;height:42px}}
+
+.catalog-dialog .catalog-state-confirm--active { background-color: #059669 !important; }
+.catalog-dialog .catalog-state-confirm--inactive { background-color: #d1242f !important; }
+
+/* Shared confirmation fields: preserve native checkbox semantics and keyboard access. */
+.catalog-dialog .catalog-confirm-fields {display:flex;flex-direction:column;gap:12px;}
+.catalog-dialog .catalog-confirm-fields > :first-child {margin-bottom:4px;}
+.catalog-dialog .catalog-confirm-fields > [hidden] {display:none !important;}
+.catalog-dialog .catalog-confirm-option {display:flex;align-items:flex-start;gap:12px;padding:12px;border:1px solid #d7e0eb;border-radius:10px;background:#f8fafc;color:#334155;font-size:14px;line-height:1.5;cursor:pointer;transition:background-color .15s,border-color .15s;}
+.catalog-dialog .catalog-confirm-option:hover {border-color:#93b4df;}
+.catalog-dialog .catalog-confirm-option:has(input:checked) {background:#eff6ff;border-color:#93c5fd;}
+.catalog-dialog .catalog-confirm-checkbox {appearance:auto;flex:0 0 18px;width:18px;height:18px;margin:2px 0 0;accent-color:#2563eb;cursor:pointer;}
+.catalog-dialog .catalog-confirm-checkbox:focus-visible {outline:2px solid #2563eb;outline-offset:3px;}
+body.dark-mode .catalog-dialog .catalog-confirm-option {background:#172d4b;border-color:#355173;color:#e2e8f0;}
+body.dark-mode .catalog-dialog .catalog-confirm-option:hover {border-color:#6597d3;}
+body.dark-mode .catalog-dialog .catalog-confirm-option:has(input:checked) {background:#1b3b61;border-color:#6098de;}

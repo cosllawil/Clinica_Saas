@@ -6,17 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/png" href="/Clinica_Saas/public/assets/img/favicon.png">
     <title>Recuperar Contraseña | CliniSaaS</title>
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/login.css?v=48">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/auth-bundle.css?v=<?= assetVersion('public/assets/css/auth-bundle.css') ?>">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/icons.css?v=3">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/login-icon-match.css?v=1">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/security-card.css?v=8">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/font-sizes.css">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/goodhope-style.css">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/reference-compact.css">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/particles.css">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/brand-link.css">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/auth-form.css?v=4">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/login-focus.css?v=2">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/register-prompt.css">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/page-loader.css">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/validation-modal.css?v=1">
@@ -43,6 +38,7 @@
                 <p class="login-subtitle">Ingresa tu correo para recuperar tu contraseña.</p>
             </div>
             <form class="auth-form" action="/Clinica_Saas/forgot-password" method="post" autocomplete="off" novalidate>
+                <input type="hidden" name="_csrf" value="<?= htmlspecialchars(Csrf::token(), ENT_QUOTES, 'UTF-8') ?>">
                 <label for="username">Correo electrónico</label>
                 <div class="input-wrap">
                     <span class="input-icon" aria-hidden="true">
@@ -53,13 +49,8 @@
                     </span>
                     <input id="username" name="username" type="email" autocomplete="off" placeholder="Ingresa tu correo electrónico" required>
                 </div>
-
-                <button class="submit" type="submit" style="margin-top: 20px;">
-                    Enviar enlace de recuperación <span>→</span>
-                </button>
-                <p class="register-prompt">
-                    <a href="/Clinica_Saas/">Volver al inicio de sesión</a>
-                </p>
+                <button class="submit" type="submit" style="margin-top: 20px;">Enviar enlace de recuperación <span>→</span></button>
+                <p class="register-prompt"><a href="/Clinica_Saas/">Volver al inicio de sesión</a></p>
             </form>
         </section>
         <footer>
@@ -85,7 +76,6 @@
             </div>
         </div>
     </div>
-
     <div id="login-loader" class="login-loader" style="display: none;">
         <div class="loader-card">
             <div class="loader-icon-container">
@@ -103,7 +93,6 @@
             </div>
             <h2 id="loader-title">Procesando solicitud</h2>
             <p id="loader-text">Por favor, espera un momento...</p>
-
             <div class="progress-wrapper">
                 <div class="progress-track">
                     <div class="progress-fill" id="progress-bar">
@@ -112,7 +101,6 @@
                 </div>
                 <div class="progress-percentage" id="progress-text">0%</div>
             </div>
-
             <div class="status-section" id="status-section">
                 <div class="status-content">
                     <div class="status-icon-success">
@@ -124,14 +112,11 @@
                         <h4>¡Enviado!</h4>
                         <p>Revisa tu bandeja de entrada...</p>
                     </div>
-                    <div class="status-dots">
-                        <span></span><span></span><span></span>
-                    </div>
+                    <div class="status-dots"><span></span><span></span><span></span></div>
                 </div>
             </div>
         </div>
     </div>
-
     <script src="/Clinica_Saas/public/assets/js/forgot-password.js?v=2"></script>
     <script src="/Clinica_Saas/public/assets/js/particles.js"></script>
     <script src="/Clinica_Saas/public/assets/js/page-loader.js"></script>

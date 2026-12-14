@@ -17,17 +17,16 @@ final class BranchRepository
     {
         $stmtUuid = $this->db->query("SELECT UUID() AS uuid");
         $uuid = $stmtUuid->fetchColumn();
-
-
-        $stmtCount = $this->db->prepare("SELECT COUNT(*) FROM sedes WHERE clinica_id = ?");
+        $stmtCount = $this->db->prepare("SELECT COUNT(*) FROM sedes WHERE clinica_id = ? AND deleted_at IS NULL");
         $stmtCount->execute([$clinicaId]);
-        $count = (int) $stmtCount->fetchColumn() + 1;
+        $existingCount = (int) $stmtCount->fetchColumn();
+        $count = $existingCount + 1;
         $codigo = 'SED-' . str_pad((string) $count, 3, '0', STR_PAD_LEFT);
 
         $sql = "INSERT INTO sedes (
             clinica_id, uuid, codigo, nombre, direccion, telefono, correo, principal, estado
         ) VALUES (
-            :clinica_id, :uuid, :codigo, :nombre, :direccion, :telefono, :correo, 1, 1
+            :clinica_id, :uuid, :codigo, :nombre, :direccion, :telefono, :correo, :principal, 1
         )";
 
         $stmt = $this->db->prepare($sql);
@@ -39,6 +38,7 @@ final class BranchRepository
             ':direccion' => $data['direccion'] ?? null,
             ':telefono' => $data['clinica_telefono'] ?? null,
             ':correo' => $data['clinica_email'] ?? null,
+            ':principal' => $existingCount === 0 ? 1 : 0,
         ]);
 
         return (int) $this->db->lastInsertId();

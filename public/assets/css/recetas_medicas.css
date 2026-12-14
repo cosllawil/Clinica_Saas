@@ -1,0 +1,61 @@
+#ticket-content-container,
+#ficha-content-container {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.4) transparent;
+}
+
+#ticket-content-container::-webkit-scrollbar,
+#ficha-content-container::-webkit-scrollbar {
+  width: 5px;
+}
+
+#ticket-content-container::-webkit-scrollbar-track,
+#ficha-content-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#ticket-content-container::-webkit-scrollbar-thumb,
+#ficha-content-container::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 10px;
+}
+
+#ticket-content-container::-webkit-scrollbar-thumb:hover,
+#ficha-content-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.7);
+}
+
+body.dark-mode .table-container {
+  scrollbar-color: #334155 transparent;
+}
+
+body.dark-mode #ticket-content-container,
+body.dark-mode #ficha-content-container {
+  scrollbar-color: #334155 transparent;
+}
+
+#btn-imprimir-ticket-detalle,
+.btn-print-custom {
+  background-color: #475569 !important;
+  color: #ffffff !important;
+  min-width: 120px;
+  justify-content: center;
+}
+
+#btn-imprimir-ticket-detalle:hover,
+.btn-print-custom:hover {
+  background-color: #334155 !important;
+}
+
+
+.receta-action:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Estados de recetas médicas. */
+#recetas-container .receta-estado-pendiente{background:#fef3c7;color:#92400e}
+#recetas-container .receta-estado-parcial{background:#dbeafe;color:#1e40af}
+#recetas-container .receta-estado-atendida{background:#dcfce7;color:#166534}
+#recetas-container .receta-estado-anulada{background:#fee2e2;color:#991b1b}
+:is(.dark,.dark-mode) #recetas-container .receta-estado-pendiente{background:#78350f;color:#fde68a}
+:is(.dark,.dark-mode) #recetas-container .receta-estado-parcial{background:#1e3a8a;color:#bfdbfe}
+:is(.dark,.dark-mode) #recetas-container .receta-estado-atendida{background:#14532d;color:#bbf7d0}
+:is(.dark,.dark-mode) #recetas-container .receta-estado-anulada{background:#7f1d1d;color:#fecaca}

@@ -1,0 +1,162 @@
+.odontograma-wrapper {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.arch-row {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.arch-quadrant {
+  display: flex;
+  gap: 6px;
+}
+
+.tooth-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 32px;
+}
+
+.tooth-label {
+  font-size: 12px;
+  font-weight: bold;
+  color: #475569;
+}
+
+.tooth-svg {
+  width: 100%;
+  height: 50px;
+  cursor: pointer;
+  overflow: visible;
+}
+
+.tooth-part,
+.tooth-root {
+  fill: white;
+  stroke: #94a3b8;
+  stroke-width: 2.5;
+  transition:
+    fill 0.2s,
+    stroke 0.2s;
+}
+
+.tooth-part:hover,
+.tooth-root:hover {
+  fill: #e2e8f0;
+}
+
+.tooth-part.state-caries,
+.tooth-root.state-caries {
+  fill: #ef4444;
+  stroke: #b91c1c;
+}
+
+.tooth-part.state-restored,
+.tooth-root.state-restored {
+  fill: #3b82f6;
+  stroke: #1d4ed8;
+}
+
+.odontograma-toolbar {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 25px;
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.toolbar-label {
+  font-size: 12px;
+  font-weight: bold;
+  color: #64748b;
+  text-transform: uppercase;
+  margin-right: 10px;
+  min-width: 100px;
+}
+
+.tool-btn {
+  padding: 6px 12px;
+  font-size: 12px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #334155;
+  transition: all 0.2s;
+}
+
+.tool-btn:hover {
+  background: #f1f5f9;
+}
+
+.tool-btn.active {
+  background: #eff6ff;
+  border-color: #3b82f6;
+  color: #1d4ed8;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.tooth-part.state-sealant-good,
+.tooth-root.state-sealant-good {
+  fill: #dbeafe;
+  stroke: #1d4ed8;
+}
+
+.tooth-part.state-sealant-bad,
+.tooth-root.state-sealant-bad {
+  fill: #fee2e2;
+  stroke: #b91c1c;
+}
+
+.tooth-container.state-absent .tooth-part,
+.tooth-container.state-absent .tooth-root {
+  fill: #1e293b;
+  stroke: #0f172a;
+}
+
+.tooth-container.state-extracted .tooth-part,
+.tooth-container.state-extracted .tooth-root {
+  fill: #3b82f6;
+  stroke: #1e40af;
+  opacity: 0.6;
+}
+
+.tooth-container.state-to-extract .tooth-part,
+.tooth-container.state-to-extract .tooth-root {
+  fill: #ef4444;
+  stroke: #991b1b;
+  opacity: 0.6;
+}
+
+.tooth-container.state-crown-good .tooth-part,
+.tooth-container.state-crown-good .tooth-root {
+  fill: white;
+  stroke: #3b82f6;
+  stroke-width: 4;
+}
+
+.tooth-container.state-crown-bad .tooth-part,
+.tooth-container.state-crown-bad .tooth-root {
+  fill: white;
+  stroke: #ef4444;
+  stroke-width: 4;
+}

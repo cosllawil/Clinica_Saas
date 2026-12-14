@@ -1,0 +1,10 @@
+/* Distribución local del filtro mensual; los controles y la tabla conservan sus estilos globales. */
+#reniec-admin .paciente-panel-heading,
+#reniec-admin .reniec-table-tools { flex-wrap: wrap; }
+#reniec-admin .reniec-table-tools { max-width: 100%; }
+#reniec-admin .reniec-period-control { width: 190px; max-width: 100%; }
+#reniec-admin .reniec-period-control > div > label:empty { display: none; }
+#reniec-admin .reniec-table-tools .search-form { max-width: 100%; }
+#reniec-admin .reniec-table-tools .search-input { max-width: 100%; }
+#reniec-admin .paciente-results-scroll { overflow-x: auto; }
+#reniec-admin .pacientes-table th, #reniec-admin .pacientes-table td { white-space: nowrap; }

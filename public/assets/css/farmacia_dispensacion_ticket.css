@@ -1,0 +1,9 @@
+/* Solo componentes propios de dispensación. El diseño base se comparte con Ticket de Cita. */
+.fd-ticket-number { text-align: center; font-size: 12px; font-weight: 800; margin-bottom: 10px; }
+.fd-ticket-items { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 11px; line-height: 1.35; }
+.fd-ticket-items th, .fd-ticket-items td { text-align: left; vertical-align: top; padding: 4px 0; overflow-wrap: anywhere; }
+.fd-ticket-items th { font-weight: 800; border-bottom: 1px solid #666; }
+.fd-ticket-items th:last-child, .fd-ticket-items td:last-child { width: 38px; text-align: right; white-space: nowrap; padding-left: 4px; }
+.fd-ticket-footer { margin-top: 12px; }
+.fd-ticket-footer .print-date + .print-date { margin-top: 3px; }
+@media print { .fd-ticket-items tr { break-inside: avoid; } }

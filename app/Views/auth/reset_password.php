@@ -6,17 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/png" href="/Clinica_Saas/public/assets/img/favicon.png">
     <title>Nueva Contraseña | CliniSaaS</title>
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/login.css?v=48">
+    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/auth-bundle.css?v=<?= assetVersion('public/assets/css/auth-bundle.css') ?>">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/icons.css?v=3">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/login-icon-match.css?v=2">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/security-card.css?v=8">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/font-sizes.css">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/goodhope-style.css">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/reference-compact.css">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/particles.css">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/brand-link.css">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/auth-form.css?v=4">
-    <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/login-focus.css?v=2">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/register-prompt.css">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/page-loader.css">
     <link rel="stylesheet" href="/Clinica_Saas/public/assets/css/validation-modal.css?v=1">
@@ -43,12 +38,11 @@
                 <p class="login-subtitle">Ingresa tu nueva contraseña para acceder a tu cuenta.</p>
             </div>
             <form class="auth-form" action="/Clinica_Saas/reset-password" method="post" autocomplete="off" novalidate>
+                <input type="hidden" name="_csrf" value="<?= htmlspecialchars(Csrf::token(), ENT_QUOTES, 'UTF-8') ?>">
                 <input type="hidden" name="token" value="<?= htmlspecialchars($token, ENT_QUOTES, 'UTF-8') ?>">
                 <input type="hidden" name="usuario_id" value="<?= htmlspecialchars((string) $usuario_id, ENT_QUOTES, 'UTF-8') ?>">
-
                 <input style="display:none" type="text" name="fakeusernameremembered">
                 <input style="display:none" type="password" name="fakepasswordremembered">
-
                 <label for="password">Nueva contraseña</label>
                 <div class="input-wrap">
                     <span class="input-icon" aria-hidden="true">
@@ -66,7 +60,6 @@
                         </svg>
                     </button>
                 </div>
-
                 <label for="password_confirmation">Confirmar contraseña</label>
                 <div class="input-wrap">
                     <span class="input-icon" aria-hidden="true">
@@ -84,7 +77,6 @@
                         </svg>
                     </button>
                 </div>
-
                 <button class="submit" type="submit" style="margin-top: 20px;">
                     Actualizar contraseña <span>→</span>
                 </button>
@@ -113,7 +105,6 @@
             </div>
         </div>
     </div>
-
     <div id="login-loader" class="login-loader" style="display: none;">
         <div class="loader-card">
             <div class="loader-icon-container">
@@ -131,7 +122,6 @@
             </div>
             <h2 id="loader-title">Actualizando...</h2>
             <p id="loader-text">Por favor, espera un momento...</p>
-
             <div class="progress-wrapper">
                 <div class="progress-track">
                     <div class="progress-fill" id="progress-bar">
@@ -140,7 +130,6 @@
                 </div>
                 <div class="progress-percentage" id="progress-text">0%</div>
             </div>
-
             <div class="status-section" id="status-section">
                 <div class="status-content">
                     <div class="status-icon-success">
@@ -159,7 +148,6 @@
             </div>
         </div>
     </div>
-
     <script src="/Clinica_Saas/public/assets/js/reset-password.js?v=1"></script>
     <script src="/Clinica_Saas/public/assets/js/particles.js"></script>
     <script src="/Clinica_Saas/public/assets/js/page-loader.js"></script>

@@ -1,84 +1,84 @@
 html,
 body {
-    height: 100%;
-    margin: 0;
-    overflow: auto !important;
+  height: 100%;
+  margin: 0;
+  overflow: auto !important;
 }
 
 .security {
-    display: flex !important;
-    gap: 0 !important;
-    padding: 16px 18px !important;
-    margin-top: 20px !important;
+  display: flex !important;
+  gap: 0 !important;
+  padding: 16px 18px !important;
+  margin-top: 20px !important;
 }
 
 .shield {
-    display: none !important;
+  display: none !important;
 }
 
 .security p {
-    max-width: 100%;
+  max-width: 100%;
 }
 
 footer {
-    display: flex !important;
-    margin-top: 14px !important;
+  display: flex !important;
+  margin-top: 14px !important;
 }
 
 footer small {
-    margin-top: 0 !important;
+  margin-top: 0 !important;
 }
 
 footer small a {
-    text-decoration: none !important;
-    color: inherit !important;
+  text-decoration: none !important;
+  color: inherit !important;
 }
 
 .login-shell {
-    min-height: 100dvh;
-    overflow: auto;
-    padding: 20px 20px !important;
+  min-height: 100dvh;
+  overflow: auto;
+  padding: 20px 20px !important;
 }
 
 .login-card {
-    width: min(460px, 100%) !important;
-    padding: 30px 34px 38px !important;
+  width: min(460px, 100%) !important;
+  padding: 30px 34px 38px !important;
 }
 
 .brand-mark {
-    transform: scale(.88);
+  transform: scale(0.88);
 }
 
 .brand-name {
-    font-size: 34px;
-    text-decoration: none !important;
+  font-size: 34px;
+  text-decoration: none !important;
 }
 
 .brand p {
-    font-size: 12px;
+  font-size: 12px;
 }
 
 .intro {
-    margin: 27px 0 22px;
+  margin: 27px 0 22px;
 }
 
 .intro h1 {
-    font-size: 26px;
+  font-size: 26px;
 }
 
 .intro p {
-    font-size: 14px;
+  font-size: 14px;
 }
 
 .input-wrap {
-    height: 49px;
-    margin-bottom: 17px;
+  height: 49px;
+  margin-bottom: 17px;
 }
 
 .form-options {
-    margin-bottom: 22px;
+  margin-bottom: 22px;
 }
 
 .submit {
-    height: 50px;
+  height: 50px;
 }

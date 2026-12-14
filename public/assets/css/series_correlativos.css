@@ -1,0 +1,36 @@
+/* Conserva la tabla institucional y habilita el desplazamiento horizontal. */
+#series-catalog .table-container {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+#series-catalog .table-container > .pacientes-table {
+    width: max-content;
+    min-width: 100%;
+    max-width: none;
+    table-layout: auto;
+}
+#series-catalog .pacientes-table :is(.table-header-cell, .table-cell) {
+    white-space: nowrap !important;
+    overflow-wrap: normal;
+    word-break: normal;
+    max-width: none;
+}
+
+/* Mismo tratamiento de scroll horizontal que las tablas institucionales. */
+#series-catalog .table-container { overflow-y:hidden; scrollbar-width:thin; scrollbar-color:#a8b8ca #eef2f7; }
+#series-catalog .table-container::-webkit-scrollbar { height:7px; }
+#series-catalog .table-container::-webkit-scrollbar-track { background:#eef2f7; border-radius:10px; }
+#series-catalog .table-container::-webkit-scrollbar-thumb { background:#a8b8ca; border-radius:10px; }
+#series-catalog .table-container::-webkit-scrollbar-thumb:hover { background:#8296ad; }
+#series-catalog .table-container::-webkit-scrollbar-button { display:none; }
+:is(.dark,.dark-mode) #series-catalog .table-container { scrollbar-color:#64748b #1e293b; }
+:is(.dark,.dark-mode) #series-catalog .table-container::-webkit-scrollbar-track { background:#1e293b; }
+:is(.dark,.dark-mode) #series-catalog .table-container::-webkit-scrollbar-thumb { background:#64748b; }
+#series-catalog #fe-action-modal .historia-grid.two { grid-template-columns:repeat(2,minmax(0,1fr)); }
+#series-catalog #fe-action-modal [data-series-close], #series-catalog #series-save { white-space:nowrap; flex-shrink:0; }
+@media(max-width:600px){#series-catalog #fe-action-modal .historia-grid.two{grid-template-columns:minmax(0,1fr)}}
